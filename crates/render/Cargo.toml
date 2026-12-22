@@ -1,0 +1,49 @@
+[package]
+name = "fhs-render"
+description = "FastHairStrand rendering: scene import, textures, PBR/IBL viewport, strand renderer, bake."
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+fhs-core.workspace = true
+wgpu.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+log.workspace = true
+ufbx.workspace = true
+gltf.workspace = true
+mikktspace.workspace = true
+memmap2.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+image.workspace = true
+half.workspace = true
+ddsfile.workspace = true
+
+[features]
+default = ["strands", "hair"]
+# Strand renderer and bake (`src/strands`, `src/bake`). A feature so that the viewport part of
+# the crate can still be built alone (`--no-default-features`).
+strands = []
+# Hair shader of the 3D viewport, live maps with mip chains, sample head (`src/hair`). Needs the
+# strand renderer for the maps.
+hair = ["strands"]
+
+[[example]]
+name = "bake_sample"
+required-features = ["strands"]
+
+[[example]]
+name = "make_head_hair"
+required-features = ["hair"]
+
+[[example]]
+name = "make_strand_mesh"
+required-features = ["hair"]
+
+[[example]]
+name = "hair_views"
+required-features = ["hair"]

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FastHairStrand – UI Mockup</title>
+<style>
+:root{--bg:#161617;--panel:#1f1f21;--panel2:#19191b;--line:#303033;--text:#d9d9d9;--dim:#8a8a8e;--acc:#0b6a93;--acc2:#27aee6;--strand:#ffd34d;--warn:#e7b43a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:12.5px/1.35 "Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+body{display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}
+button{background:#2a2a2d;border:0;border-radius:3px;padding:4px 9px;cursor:pointer}
+button:hover{background:#38383c}
+button.on{background:var(--acc);color:#fff}
+button.pri{background:var(--acc);color:#fff}
+button.pri:hover{background:#0f7eae}
+button:disabled{opacity:.35;cursor:default}
+select,input[type=text],input[type=number]{background:#111113;border:1px solid var(--line);border-radius:3px;padding:3px 5px;min-width:0}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=color]{width:38px;height:22px;padding:0;border:1px solid var(--line);background:none;border-radius:3px}
+/* menu bar */
+#menubar{height:34px;flex:none;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--panel2);border-bottom:1px solid var(--line);padding:0 6px}
+.mbl{display:flex;align-items:center;gap:2px}
+.mbc{display:flex;align-items:center;gap:6px}
+.mbr{display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;white-space:nowrap}
+.logo{font-weight:600;color:#fff;margin-right:12px;display:flex;align-items:center;gap:6px}
+.logo svg{color:var(--acc2)}
+.menu{position:relative;padding:5px 9px;border-radius:3px;cursor:default}
+.menu:hover,.menu.open{background:#2c2c30}
+.dd{display:none;position:absolute;top:27px;left:0;min-width:240px;background:#242427;border:1px solid #3a3a3f;border-radius:4px;padding:4px;z-index:50;box-shadow:0 8px 24px #0009}
+.menu.open .dd{display:block}
+.dd div{display:flex;justify-content:space-between;gap:24px;padding:5px 10px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.dd div:hover{background:var(--acc)}
+.dd div kbd{color:var(--dim);font:inherit}
+.dd div:hover kbd{color:#cfe9f5}
+.dd hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+#projName{color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.badge{margin-left:10px;font-size:10.5px;letter-spacing:.08em;color:#111;background:var(--warn);border-radius:3px;padding:1px 6px;font-weight:600;flex:none}
+.seg{display:flex;background:#111113;border-radius:5px;padding:2px;gap:2px}
+.seg button{background:transparent;padding:3px 8px;white-space:nowrap}
+.seg button:hover{background:#333338}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button kbd,.tb kbd{font:inherit;font-size:10px;color:#8b8b90;margin-left:3px}
+.seg button.on kbd,.tb.on kbd{color:#bfe6f7}
+.mbc select{background:#111113;border:0;border-radius:5px;padding:5px 6px}
+.mbc>button{background:#111113;padding:5px 9px;border-radius:5px}
+.mbc>button:hover{background:#333338}
+.mbc>button.on{background:var(--acc)}
+/* layout */
+#main{flex:1;display:flex;min-height:0}
+#left{width:282px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#right{width:322px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#center{flex:1;position:relative;min-width:0;background:#242426}
+#views{position:absolute;inset:0;display:flex}
+.vp{flex:1;position:relative;min-width:0;overflow:hidden}
+.vp canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.vplabel{position:absolute;left:10px;bottom:8px;color:#a9a9ad;font-size:11.5px;pointer-events:none;text-shadow:0 1px 2px #000;white-space:nowrap}
+#splitter{flex:0 0 6px;background:#0b0b0c;cursor:col-resize;z-index:6;position:relative}
+#splitter::after{content:"";position:absolute;left:2px;top:calc(50% - 16px);width:2px;height:32px;background:#55555a;border-radius:1px}
+#splitter:hover,#splitter.drag{background:var(--acc)}
+#glPane{flex:1;display:flex;min-width:0}
+#meshPanel{width:200px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#meshPanel .vt{display:none}
+#meshPanel.col{width:24px}
+#meshPanel.col .tree,#meshPanel.col .sub,#meshPanel.col .ttl{display:none}
+#meshPanel.col .sh{flex-direction:column;height:100%;justify-content:flex-start;padding:5px 2px;gap:8px;border-bottom:0}
+#meshPanel.col .vt{display:block;writing-mode:vertical-rl;letter-spacing:.1em}
+.sub{padding:4px 8px;color:var(--dim);font-size:11px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dropHint{position:absolute;inset:10px;border:2px dashed var(--acc2);border-radius:8px;background:#0b6a9333;display:none;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#fff;z-index:20;pointer-events:none;line-height:1.7}
+body.filedrag #dropHint{display:flex}
+#status{height:24px;flex:none;display:flex;align-items:center;gap:14px;padding:0 10px;background:var(--panel2);border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden}
+#status .sp{flex:1}
+#hint{overflow:hidden;text-overflow:ellipsis}
+.pill{cursor:pointer;color:#7fd28a}
+body.noui #menubar,body.noui #left,body.noui #right,body.noui #status,body.noui #uvbar,body.noui #stats,body.noui #meshPanel{display:none}
+/* outliner */
+.sec{display:flex;flex-direction:column;min-height:0;flex:1}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 8px;color:var(--dim);font-size:11px;letter-spacing:.07em;background:var(--panel2);border-bottom:1px solid var(--line)}
+.sh .btns{display:flex;gap:3px}
+.sh button,.sh select{font-size:11px;padding:2px 6px;letter-spacing:0}
+.sh select{width:62px;background:#2a2a2d;border:0}
+.tree{overflow:auto;flex:1;padding:3px 0}
+.row{display:flex;align-items:center;gap:4px;height:23px;padding-right:6px;cursor:default;white-space:nowrap}
+.row:hover{background:#2a2a2d}
+.row.act{background:#1d2a31}
+.row.sel{background:var(--acc);color:#fff}
+.row.drop{outline:1px dashed #fff;outline-offset:-1px}
+.row.dim .nm,.row.dim .ic{opacity:.4}
+.tw{width:12px;color:var(--dim);font-size:10px;text-align:center;flex:none;cursor:pointer}
+.eye{width:16px;height:14px;flex:none;color:#b8b8bc;cursor:pointer;display:flex}
+.eye.off{color:#5a5a5f}
+.lk{width:12px;height:12px;flex:none;color:#55555a;cursor:pointer;display:flex}
+.lk.on{color:var(--warn)}
+.ic{width:14px;text-align:center;flex:none;font-size:11px}
+.ic.card{color:#58b9ee}.ic.spline{color:#ff7ad9}.ic.strand{color:var(--strand)}.ic.mod{color:#b79bff}.ic.mesh{color:#8fd19a}
+.row.sel .ic,.row.sel .eye,.row.sel .tw,.row.sel .ex,.row.sel .lk{color:#fff}
+.nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+.nm input{width:100%;padding:0 3px;height:19px}
+.ex{color:var(--dim);font-size:11px;flex:none}
+/* UV toolbar */
+#uvbar{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:5}
+#uvbar>div{display:flex;gap:4px;flex-wrap:wrap;pointer-events:auto}
+#uvbar .r{flex-wrap:nowrap}
+.tb{background:#151517ee;padding:5px 9px;border-radius:4px;display:flex;align-items:center;gap:2px;white-space:nowrap;min-height:27px}
+.tb:hover{background:#333338}
+.tb.on{background:var(--acc);color:#fff}
+.tbsep{width:6px}
+#stats{position:absolute;left:10px;bottom:30px;background:#151517dd;border-radius:5px;padding:6px 10px;color:#c9c9cd;font-size:11.5px;line-height:1.5;pointer-events:none;z-index:4}
+#stats b{color:#fff;font-weight:600}
+/* properties */
+#tabs{display:flex;background:var(--panel2);border-bottom:1px solid var(--line);flex:none}
+#tabs button{flex:1;background:transparent;border-radius:0;padding:7px 2px;color:var(--dim);border-bottom:2px solid transparent}
+#tabs button.on{color:#fff;border-bottom-color:var(--acc2);background:var(--panel)}
+#props{flex:1;overflow:auto;padding:8px 10px 20px}
+#props h4{margin:14px 0 6px;font-size:11px;letter-spacing:.07em;color:var(--dim);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:3px}
+#props h4:first-child{margin-top:2px}
+.f{display:flex;align-items:center;gap:6px;margin:4px 0;min-height:24px}
+.f>label{width:104px;flex:none;color:#bdbdc1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f input[type=text],.f select{flex:1}
+.f>label.chk{width:auto;flex:1;display:flex;gap:6px;align-items:center}
+.f .num{width:66px;flex:none;text-align:right}
+.f .seg{flex:1}
+.f .seg button{flex:1;padding:3px 4px}
+.sl{flex:1;height:18px;background:#111113;border:1px solid var(--line);border-radius:3px;position:relative;cursor:ew-resize;overflow:hidden;touch-action:none;min-width:0}
+.sl i{position:absolute;left:0;top:0;bottom:0;background:#0b6a93b0;border-right:2px solid var(--acc2);pointer-events:none}
+.sl:hover,.sl.drag{border-color:var(--acc2)}
+.note{color:var(--dim);font-size:11.5px;margin:4px 0 8px;line-height:1.45}
+.note b{color:#cfcfd3;font-weight:600}
+.ro{display:flex;justify-content:space-between;color:var(--dim);margin:2px 0}
+.ro span:last-child{color:#d9d9d9}
+.btnrow{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.btnrow button{flex:1;white-space:nowrap}
+.btnrow input[type=text]{flex:2;min-width:60px}
+.empty{color:var(--dim);padding:26px 8px;text-align:center;line-height:1.6}
+.modbox{border:1px solid var(--line);border-radius:4px;margin:6px 0;background:#1a1a1c}
+.modbox.sel{border-color:var(--acc2)}
+.modhead{display:flex;align-items:center;gap:6px;padding:4px 6px;background:#242427;border-radius:4px 4px 0 0;cursor:pointer}
+.modhead .nm{font-weight:600}
+.modhead button{padding:1px 6px;background:transparent;color:var(--dim)}
+.modhead button:hover{color:#fff;background:#3a3a3f}
+.modbody{padding:4px 8px 6px}
+.modbox.off .modbody{opacity:.4}
+.grad{height:16px;border-radius:3px;border:1px solid var(--line);margin:6px 0 2px}
+.gradlbl{display:flex;justify-content:space-between;color:var(--dim);font-size:11px}
+canvas.curve,canvas.tcurve{width:100%;height:92px;display:block;border:1px solid var(--line);border-radius:3px;background:#111113;cursor:ew-resize;touch-action:none;margin:4px 0}
+canvas.tcurve{cursor:crosshair}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chip{display:flex;align-items:center;gap:5px;background:#2a2a2d;border-radius:3px;padding:2px 3px 2px 2px;cursor:grab;border:1px solid transparent}
+.chip:hover{border-color:var(--acc2)}
+.chip i{width:34px;height:16px;border-radius:2px;border:1px solid #0008;display:block}
+.chip em{font-style:normal;color:var(--strand);padding:0 3px}
+.chip b{color:var(--dim);font-weight:400;padding:0 3px;cursor:pointer}
+.chip b:hover{color:#fff}
+.chrow{display:flex;align-items:center;gap:6px;margin:3px 0}
+.chrow label{flex:1;display:flex;gap:6px;align-items:center}
+.chrow input[type=text]{width:52px;flex:none}
+.bar{height:8px;background:#111;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc2);transition:width .15s}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.thumbs figure{margin:0;cursor:pointer;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#000}
+.thumbs figure.on{border-color:var(--acc2)}
+.thumbs canvas{display:block;width:100%}
+.thumbs figcaption{font-size:10.5px;color:var(--dim);padding:2px 4px;background:var(--panel2)}
+/* modal + toast */
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:100}
+#modal.show{display:flex}
+#modalBox{background:#222225;border:1px solid #3c3c41;border-radius:6px;width:min(780px,92vw);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #000c}
+#modalHead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+#modalBody{padding:12px 14px;overflow:auto;user-select:text}
+#modalBody pre{background:#111113;border:1px solid var(--line);border-radius:4px;padding:10px;font:11.5px/1.45 Consolas,monospace;white-space:pre-wrap;max-height:50vh;overflow:auto;margin:6px 0}
+#modalBody table{border-collapse:collapse;width:100%}
+#modalBody td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#modalBody td:first-child{color:var(--acc2);white-space:nowrap;font-family:Consolas,monospace}
+#modalFoot{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:6px}
+#toasts{position:fixed;right:340px;bottom:36px;display:flex;flex-direction:column;gap:6px;z-index:90;pointer-events:none}
+.toast{background:#101012ee;border-left:3px solid var(--acc2);padding:7px 12px;border-radius:3px;max-width:440px}
+</style>
+</head>
+<body>
+
+<div id="menubar">
+  <div class="mbl">
+    <div class="logo"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1c3 4-2 7 1 14M8 1c3 4-2 7 1 14M13 1c3 4-2 7 1 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>FastHairStrand</div>
+    <div class="menu">File<div class="dd">
+      <div data-act="newProject">New Project</div>
+      <div data-act="open">Open Project (.json)…<kbd>Ctrl+O</kbd></div>
+      <div data-act="save">Save Project (.json)<kbd>Ctrl+S</kbd></div><hr>
+      <div data-act="importMesh">Import Mesh (FBX / glTF)…<kbd>or drag &amp; drop</kbd></div>
+      <div data-act="gotoBake">Bake &amp; Export Textures…</div></div></div>
+    <div class="menu">Edit<div class="dd">
+      <div data-act="undo">Undo<kbd>Ctrl+Z</kbd></div>
+      <div data-act="redo">Redo<kbd>Ctrl+Y</kbd></div><hr>
+      <div data-act="cut">Cut<kbd>Ctrl+X</kbd></div>
+      <div data-act="copy">Copy<kbd>Ctrl+C</kbd></div>
+      <div data-act="paste">Paste<kbd>Ctrl+V</kbd></div>
+      <div data-act="duplicate">Duplicate<kbd>Ctrl+D</kbd></div>
+      <div data-act="del">Delete<kbd>Del</kbd></div><hr>
+      <div data-act="modeCard">Select Cards<kbd>1</kbd></div>
+      <div data-act="modeStrand">Select Strands<kbd>2</kbd></div>
+      <div data-act="modeSpline">Select Custom Splines<kbd>3</kbd></div>
+      <div data-act="selectAll">Select all<kbd>Ctrl+A</kbd></div><hr>
+      <div data-act="mirror">Mirror Card</div>
+      <div data-act="toggleVis">Show / Hide<kbd>H</kbd></div>
+      <div data-act="unhideAll">Unhide all<kbd>Alt+H</kbd></div></div></div>
+    <div class="menu">View<div class="dd">
+      <div data-act="viewUV">UV-Space<kbd>F1</kbd></div>
+      <div data-act="view3D">3D Viewport<kbd>F2</kbd></div>
+      <div data-act="viewSplit">Split (UV | 3D)<kbd>F3</kbd></div><hr>
+      <div data-act="frame">Frame selection / all<kbd>F</kbd></div>
+      <div data-act="noui">Viewport only<kbd>Tab</kbd></div></div></div>
+    <div class="menu">Tools<div class="dd">
+      <div data-act="mcp">MCP Server &amp; Headless…</div></div></div>
+  </div>
+  <div class="mbc">
+    <div class="seg" data-t="ui" data-k="view">
+      <button data-v="uv">UV-Space <kbd>F1</kbd></button><button data-v="3d">3D <kbd>F2</kbd></button><button data-v="split">Split <kbd>F3</kbd></button>
+    </div>
+    <div class="seg" data-t="ui" data-k="quality">
+      <button data-v="preview" title="25 % of the splines, 6 segments">Preview</button><button data-v="work" title="60 % of the splines, 12 segments">Work</button><button data-v="render" title="All splines, 24 segments – identical to the bake">Render</button>
+    </div>
+    <select id="chanSel" title="Render view shown in the viewports"></select>
+    <button data-tog="showMeshUV" title="Show the UVs of the selected meshes in the UV-Space">Mesh UVs</button>
+    <button data-act="help" title="Hotkeys">?</button>
+  </div>
+  <div class="mbr"><span id="projName">LongHair_A.fhs.json</span><span class="badge">UI MOCKUP</span></div>
+</div>
+
+<div id="main">
+  <aside id="left">
+    <div class="sec">
+      <div class="sh"><span>CARDS</span><span class="btns">
+        <button data-act="addCard" title="New card in the UV-Space">+ Card</button>
+        <button data-act="addSpline" id="btnAddSpline" title="New custom spline (Bezier curve) in the selected card">+ Spline</button>
+        <button data-act="addStrand" id="btnAddStrand" title="New strand in the selected card or on the selected custom spline">+ Strand</button>
+        <select id="addMod" title="Add modifier to the selected strand(s)"></select></span></div>
+      <div id="tree" class="tree"></div>
+    </div>
+  </aside>
+
+  <section id="center">
+    <div id="views">
+      <div id="uvWrap" class="vp"><canvas id="uv" tabindex="0"></canvas>
+        <div id="uvbar"><div class="l" id="tools"></div><div class="r">
+          <button class="tb" data-tog="snapBorder" title="Border snapping: cards snap to the UV-Space border, strands stay inside their card"><svg width="13" height="13" viewBox="0 0 13 13"><rect x="1.5" y="1.5" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button class="tb" data-tog="snapRot" title="Rotation snapping in 5° steps">5°</button>
+          <button class="tb" data-tog="snapUV" title="Snap cards to the UV edges of the selected meshes">UV</button></div></div>
+        <div id="stats"></div><div class="vplabel" id="uvLabel"></div></div>
+      <div id="splitter" title="Drag to resize · double-click: 50 / 50"></div>
+      <div id="glPane">
+        <div id="meshPanel"><div class="sh"><span class="ttl">MESHES</span><button data-act="toggleMeshPanel" id="meshTog" title="Collapse / expand the mesh outliner">◂</button><span class="vt">MESHES</span></div>
+          <div class="sub" id="meshFile"></div><div id="meshList" class="tree"></div></div>
+        <div id="glWrap" class="vp"><canvas id="gl" tabindex="0"></canvas><div class="vplabel" id="glLabel"></div></div>
+      </div>
+    </div>
+    <div id="dropHint"><div><b>Drop FBX / glTF</b> – replaces the mesh in the scene<br><b>Drop .json</b> – opens a FastHairStrand project</div></div>
+  </section>
+
+  <aside id="right">
+    <div id="tabs"></div>
+    <div id="props"></div>
+  </aside>
+</div>
+
+<div id="status"><span id="hint"></span><span class="sp"></span><span id="coords"></span><span id="zoom"></span><span id="undoInfo"></span><span class="pill" data-act="mcp" title="MCP server status">● MCP ready</span></div>
+<div id="modal"><div id="modalBox"><div id="modalHead"><span id="modalTitle"></span><button data-act="closeModal">✕</button></div><div id="modalBody"></div><div id="modalFoot"></div></div></div>
+<div id="toasts"></div>
+<input type="file" id="fileOpen" accept=".json,application/json" hidden>
+<input type="file" id="fileMesh" accept=".fbx,.gltf,.glb" hidden>
+
+<script>
+'use strict';
+/* ============================================================ helpers */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let _id=1;const uid=()=>'n'+(_id++).toString(36)+Math.random().toString(36).slice(2,5);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const last=a=>a.length?a[a.length-1]:null;
+const uniq=a=>[...new Set(a)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash1=x=>{const s=Math.sin(x*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const hashStr=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
+const vnoise=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash1(i)*(1-u)+hash1(i+1)*u};
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const fmt=(v,step)=>{const s=String(step);const d=s.includes('.')?s.split('.')[1].length:0;return (+v).toFixed(d)};
+const normRot=r=>((r+180)%360+360)%360-180;
+
+/* ============================================================ definitions */
+const CH=[['albedo','Albedo (Color)','_A'],['alpha','Alpha (Opacity)','_O'],['spec','Specular','_S'],['depth','Depth (Height)','_D'],['normal','Normal','_N'],['direction','Direction (Flow)','_F'],['roottip','Root-Tip','_RT'],['id','ID','_ID'],['ao','Ambient Occlusion','_AO']];
+const DISP=[['shaded','Shaded'],...CH.map(c=>[c[0],c[1]])];
+const CHBG={shaded:null,albedo:null,alpha:'#000',spec:'#000',depth:'#000',normal:'rgb(128,128,255)',direction:'rgb(128,128,0)',roottip:'#000',id:'#000',ao:'#000'};
+const TOOLS=[['select','Q','Select'],['move','W','Location'],['rotate','E','Rotation'],['scale','R','Scale'],['edit','T','Edit']];
+const MODS={ // [key, label, slider min, slider max, step, default, hint] – the number field accepts values above the slider maximum
+ clump:{label:'Clump',p:[['count','Clumps',1,40,1,6],['strength','Strength',0,1,.001,.7],['bias','Root→Tip bias',.2,4,.01,1.4],['rand','Randomness',0,1,.001,.3]]},
+ wave:{label:'Wave / Curl',p:[['amp','Amplitude',0,4,.001,.03,'Strength of the wave, in card widths'],['freq','Frequency',.2,20,.01,3,'Number of waves along the strand'],
+   ['phase','Phase',0,1,.001,0,'Moves the wave crests along the strand (1 = one whole wave)'],['phaseRand','Phase random',0,20,.001,1],['ampRand','Amp random',0,1,.001,.5],
+   ['pos','Position',0,1,.001,.5,'Where along the strand the wave acts: 0 = root, 1 = tip'],['range','Range',0,4,.001,2,'How far the wave reaches around Position. Position 0.5 with Range 2 = the whole strand']]},
+ frizz:{label:'Frizz (Noise)',p:[['amp','Amplitude',0,1,.001,.02,'In card widths'],['freq','Frequency',.5,40,.01,8],['tipBias','Tip bias',0,50,.01,1,'0 = everywhere · higher = only towards the tip'],
+   ['pos','Position',0,1,.001,.5,'Where along the strand the frizz acts: 0 = root, 1 = tip'],['range','Range',0,4,.001,2,'How far the frizz reaches around Position. Position 0.5 with Range 2 = the whole strand']]},
+ flyaway:{label:'Flyaway',p:[['percent','Strands',0,1,.001,.1],['amp','Amount',0,10,.001,.3]]},
+ cut:{label:'Length Cut',p:[['amount','Amount',0,10,.001,.25,'Above 1 more and more splines are cut away completely'],['rand','Randomness',0,1,.001,.8]]},
+ taper:{label:'Taper',p:[['start','Start',0,.99,.001,.6],['power','Power',.2,4,.01,1.2]]},
+ bend:{label:'Bend',note:'Bends the whole strand into an arc. It is always applied after the other modifiers of the stack.',
+   p:[['angle','Angle °',-360,360,.1,10,'Total bend between Start and the tip · negative = other side'],['start','Start',0,.99,.001,0,'Where along the strand the bend begins: 0 = root'],['rand','Randomness',0,1,.001,0,'Variation of the angle per spline']]}
+};
+const COLKEYS=['colRoot','colTip','gradPos','gradLen','valVar','hueVar','spec'];
+const SHAPEKEYS=['count','seed','fan','rootEnd','tipStart','rootBias','tipBias','thickRoot','thickTip','thickRand','thickPts'];
+function newMod(type,over){const m={id:uid(),type,visible:true};for(const p of MODS[type].p)m[p[0]]=p[5];return Object.assign(m,over||{})}
+function newStrand(name,over){return Object.assign({id:uid(),name,visible:true,open:true,lock:false,count:200,seed:1,
+  pos:.5,spread:.85,fan:1,offV:0,length:1,rot:0,ampK:1,rootEnd:0,tipStart:95,rootBias:1,tipBias:1,
+  thickRoot:2.2,thickTip:.6,thickRand:.3,thickPts:[],colRoot:'#2b1a10',colTip:'#b08352',gradPos:.5,gradLen:.9,valVar:.25,hueVar:.04,spec:.6,mods:[]},over||{})}
+function newCard(name,cx,cy,w,h,rot,strands){return {id:uid(),name,cx,cy,w,h,rot,mirror:false,visible:true,open:false,strands:strands||[],splines:[]}}
+/* custom spline: Bezier curve inside a card (points and handles in card units 0–1); strands placed on it follow the curve */
+function newSpline(name,strands,pts){return {id:uid(),name,visible:true,open:true,strands:strands||[],
+  pts:pts||[{u:.5,v:.04,iu:0,iv:0,ou:0,ov:.15,corner:false},{u:.5,v:.5,iu:0,iv:-.15,ou:0,ov:.15,corner:false},{u:.5,v:.96,iu:0,iv:-.15,ou:0,ov:0,corner:false}]}}
+function reid(o){o.id=uid();(o.strands||[]).forEach(reid);(o.splines||[]).forEach(reid);(o.mods||[]).forEach(reid);return o}
+const allStrands=c=>c.splines&&c.splines.length?c.strands.concat(...c.splines.map(s=>s.strands)):c.strands;
+
+/* mesh UV islands of the example mesh (base layout 2:1), same parametrisation as cards */
+const ISL=[
+ {cx:.75,cy:.125,w:.25,h:1.5,rot:-90},{cx:.75,cy:.375,w:.25,h:1.5,rot:-90},{cx:.75,cy:.625,w:.25,h:1.5,rot:-90},{cx:.75,cy:.875,w:.25,h:1.5,rot:-90},
+ {cx:1.625,cy:.3,w:.25,h:.6,rot:0},{cx:1.875,cy:.3,w:.25,h:.6,rot:0},{cx:1.625,cy:.8,w:.25,h:.4,rot:0},{cx:1.875,cy:.8,w:.25,h:.4,rot:0}];
+
+function defaultProject(){
+ const c=(i,name,strands)=>newCard(name,ISL[i].cx,ISL[i].cy,ISL[i].w,ISL[i].h,ISL[i].rot,strands);
+ const cards=[
+  c(0,'Card_Long_Base',[newStrand('Base Dense',{count:260,spread:.92,seed:3,tipStart:97,mods:[newMod('clump',{count:9,strength:.55}),newMod('frizz',{amp:.012})]}),
+                        newStrand('Highlights',{count:36,seed:9,spread:.8,colRoot:'#5a3a1e',colTip:'#e2c08c',thickRoot:1.8,mods:[newMod('wave',{amp:.025,freq:2.2})]})]),
+  c(1,'Card_Long_Clumpy',[newStrand('Clumps',{count:190,seed:5,tipStart:94,mods:[newMod('clump',{count:5,strength:.9,bias:1.1}),newMod('taper')]}),
+                          newStrand('Flyaways',{count:22,seed:12,thickRoot:1.2,thickTip:.4,mods:[newMod('flyaway',{percent:.6,amp:.45}),newMod('frizz',{amp:.03})]})]),
+  c(2,'Card_Long_Thin',[newStrand('Sparse',{count:80,seed:7,spread:.7,tipStart:88,mods:[newMod('wave',{amp:.04,freq:1.6}),newMod('cut',{amount:.3})]})]),
+  c(4,'Card_Fringe',[newStrand('Fringe',{count:170,seed:2,tipStart:90,mods:[newMod('clump',{count:4,strength:.8})]})]),
+  c(5,'Card_Fringe_Thin',[newStrand('Thin',{count:70,seed:4,spread:.75,tipStart:85,mods:[newMod('clump',{count:3,strength:.6}),newMod('frizz',{amp:.02})]})]),
+  c(6,'Card_Flyaway',[newStrand('Wisps',{count:22,seed:8,spread:.7,thickRoot:1.3,thickTip:.4,tipStart:70,mods:[newMod('frizz',{amp:.07,freq:5}),newMod('wave',{amp:.05,freq:2})]})])];
+ cards[0].open=true;
+ cards[3].splines.push(newSpline('CustomSpline 1',[newStrand('Swoosh',{count:40,seed:11,spread:.2,tipStart:85,thickRoot:1.8,colRoot:'#6b4423',colTip:'#f0d8a8',mods:[newMod('clump',{count:2,strength:.6})]})],
+  [{u:.25,v:.04,iu:0,iv:0,ou:0,ov:.16,corner:false},{u:.68,v:.48,iu:-.06,iv:-.16,ou:.06,ov:.16,corner:false},{u:.3,v:.96,iu:.14,iv:-.18,ou:0,ov:0,corner:false}]));
+ return {format:'FastHairStrand',version:3,
+  doc:{ratio:2,orient:'h',grid:true},
+  cards,
+  scene:{meshFile:'SK_Head_Hair.fbx'},
+  bake:{res:4096,ss:2,pad:8,fmt:'png',pack:'separate',out:'D:/Export/Hair/',pattern:'T_{project}{suffix}',ch:Object.fromEntries(CH.map(c=>[c[0],true])),suffix:Object.fromEntries(CH.map(c=>[c[0],c[2]]))}};
+}
+function migrate(j){ // older mockup files
+ if(j.doc&&j.doc.orient!=='v')j.doc.orient='h';
+ for(const c of j.cards||[]){if(!c.splines)c.splines=[];for(const L of allStrands(c)){
+  if(L.tipStart==null){const len=L.length||1;L.tipStart=clamp(100-(L.tipRand||0)/len*100,0,100);L.rootEnd=clamp((L.rootRand||0)/len*100,0,100);delete L.tipRand;delete L.rootRand}
+  const d={rot:0,ampK:1,rootBias:1,tipBias:1,lock:false};for(const k in d)if(L[k]==null)L[k]=d[k];if(!L.thickPts)L.thickPts=[];
+  for(const m of L.mods||[])for(const q of (MODS[m.type]||{p:[]}).p)if(m[q[0]]==null)m[q[0]]=q[5]}}
+ return j}
+
+/* preset library (application level, not part of the project file) */
+function defLib(){return {
+ colors:[['Brown','#2b1a10','#b08352'],['Blonde','#8a6a3a','#f1dcae'],['Black','#060606','#3a3632'],['Red','#4a140a','#d2703a'],['Grey','#55575c','#e4e6ea'],['Blue','#0e1f4a','#59c4e8']].map(p=>({name:p[0],v:{colRoot:p[1],colTip:p[2]}})),
+ strands:[
+  {name:'Dense clumps',v:{count:240,seed:3,fan:1,rootEnd:0,tipStart:95,rootBias:1,tipBias:1,thickRoot:2.2,thickTip:.6,thickRand:.3,mods:[{type:'clump',count:8,strength:.75,bias:1.3,rand:.3},{type:'frizz',amp:.012,freq:8,tipBias:1}]}},
+  {name:'Thin wisps',v:{count:28,seed:8,fan:1.3,rootEnd:4,tipStart:70,rootBias:1,tipBias:1.6,thickRoot:1.3,thickTip:.4,thickRand:.4,mods:[{type:'frizz',amp:.06,freq:5,tipBias:1},{type:'wave',amp:.04,freq:2,phaseRand:1,ampRand:.5}]}},
+  {name:'Wavy',v:{count:150,seed:6,fan:1,rootEnd:0,tipStart:90,rootBias:1,tipBias:1,thickRoot:2,thickTip:.6,thickRand:.3,mods:[{type:'wave',amp:.04,freq:2.4,phaseRand:.35,ampRand:.3},{type:'clump',count:5,strength:.5,bias:1.4,rand:.3}]}}]}}
+function loadLib(){try{const j=JSON.parse(localStorage.getItem('fhs_mockup_lib_v1'));if(j&&Array.isArray(j.colors)&&Array.isArray(j.strands))return j}catch(e){}return defLib()}
+function saveLib(){try{localStorage.setItem('fhs_mockup_lib_v1',JSON.stringify(lib))}catch(e){}}
+const lib=loadLib();
+
+/* ============================================================ state */
+let state=defaultProject();
+const ui={sel:{kind:null,ids:[]},memo:{card:[],strand:[],spline:[]},pts:[],mode:'card',anchor:null,selMeshes:['hair_back'],focus:'tree',view:'split',split:.5,quality:'work',channel:'shaded',tool:'select',
+  snapBorder:true,snapRot:true,snapUV:true,showMeshUV:true,tab:'card',meshVis:{},meshPanel:true,baking:null,baked:null,hover:'uv',dropHi:null};
+const view={x:0,y:0,s:300,auto:true};
+const undo=[],redo=[],und={k:null,t:0};
+const cache=new Map();
+let guides=[],drag=null,hoverEdge=null,clip=null,dnd=null;
+
+function docSize(){const r=state.doc.ratio;return state.doc.orient==='v'?[1,r]:[r,1]}
+function orientName(){const [w,h]=docSize();return w>h?'Horizontal':w<h?'Vertical':'Square'}
+function texSize(res){const [w,h]=docSize();const r=res||state.bake.res;return w>=h?[r,Math.round(r*h/w)]:[Math.round(r*w/h),r]}
+function ppu(){return state.bake.res/Math.max(...docSize())}
+
+const findCard=id=>state.cards.find(c=>c.id===id);
+function findStrand(id){for(const c of state.cards){let L=c.strands.find(s=>s.id===id);if(L)return {c,L,sp:null,list:c.strands};
+  for(const sp of c.splines){L=sp.strands.find(s=>s.id===id);if(L)return {c,L,sp,list:sp.strands}}}return null}
+function findSpline(id){for(const c of state.cards){const sp=c.splines.find(s=>s.id===id);if(sp)return {c,sp}}return null}
+function findModRef(id){for(const c of state.cards)for(const L of allStrands(c)){const m=L.mods.find(x=>x.id===id);if(m)return {c,L,m,sp:findStrand(L.id).sp}}return null}
+function objOf(kind,id){const f={card:i=>findCard(i),strand:i=>{const r=findStrand(i);return r&&r.L},spline:i=>{const r=findSpline(i);return r&&r.sp},mod:i=>{const r=findModRef(i);return r&&r.m}}[kind];return f&&f(id)||null}
+const REF={strand:findStrand,mod:findModRef,spline:findSpline};
+function selCards(){const s=ui.sel;if(s.kind==='card')return s.ids.map(findCard).filter(Boolean);const f=REF[s.kind];return f?uniq(s.ids.map(f).filter(Boolean).map(r=>r.c)):[]}
+function selStrands(){const s=ui.sel;if(s.kind==='strand')return s.ids.map(findStrand).filter(Boolean).map(r=>r.L);
+  if(s.kind==='mod')return uniq(s.ids.map(findModRef).filter(Boolean).map(r=>r.L));return []}
+function selSplines(){const s=ui.sel;if(s.kind==='spline')return s.ids.map(findSpline).filter(Boolean).map(r=>r.sp);
+  const f=s.kind==='strand'?findStrand:s.kind==='mod'?findModRef:null;return f?uniq(s.ids.map(f).filter(Boolean).map(r=>r.sp).filter(Boolean)):[]}
+function selMods(){return ui.sel.kind==='mod'?ui.sel.ids.map(findModRef).filter(Boolean).map(r=>r.m):[]}
+const primCard=()=>last(selCards()),primStrand=()=>last(selStrands());
+const primSpl=()=>ui.sel.kind==='spline'?findSpline(last(ui.sel.ids)):null;
+function colorTargets(){const k=ui.sel.kind;return k==='card'?selCards().flatMap(allStrands):k==='spline'?selSplines().flatMap(sp=>sp.strands):selStrands()}
+
+function snap(key){const now=performance.now();if(key&&key===und.k&&now-und.t<700){und.t=now;return}und.k=key||null;und.t=now;undo.push(JSON.stringify(state));if(undo.length>100)undo.shift();redo.length=0}
+function fixSel(){const s=ui.sel;s.ids=s.ids.filter(i=>objOf(s.kind,i));if(!s.ids.length)s.kind=null;for(const k of ['card','strand','spline'])ui.memo[k]=ui.memo[k].filter(i=>objOf(k,i));const pr=primSpl();ui.pts=pr?ui.pts.filter(i=>i<pr.sp.pts.length):[]}
+function doUndo(){if(!undo.length)return toast('Nothing to undo');redo.push(JSON.stringify(state));state=JSON.parse(undo.pop());und.k=null;fixSel();refresh()}
+function doRedo(){if(!redo.length)return toast('Nothing to redo');undo.push(JSON.stringify(state));state=JSON.parse(redo.pop());und.k=null;fixSel();refresh()}
+
+function setSel(kind,ids,keepTab){ids=Array.isArray(ids)?uniq(ids):ids?[ids]:[];if(!ids.length)kind=null;
+  if(!(kind==='spline'&&ui.sel.kind==='spline'&&last(ids)===last(ui.sel.ids)))ui.pts=[];
+  ui.sel={kind:kind||null,ids};ui.focus='tree';
+  if(kind==='card'||kind==='strand'||kind==='spline'){ui.mode=kind;ui.memo[kind]=ids.slice()}else if(kind==='mod')ui.mode='strand';else ui.memo[ui.mode]=[];
+  if(!keepTab){const ok={card:['card','color'],strand:['strand','mods','color'],spline:['spline','color'],mod:['mods']}[kind];if(ok&&!ok.includes(ui.tab))ui.tab=ok[0]}
+  if(kind&&kind!=='card')for(const c of selCards())c.open=true;
+  if(kind==='strand'||kind==='mod')for(const sp of selSplines())sp.open=true;if(kind==='mod')for(const L of selStrands())L.open=true;
+  refresh()}
+function setMode(m){if(ui.mode===m)return;let ids;
+  if(m==='card'){ids=selCards().map(c=>c.id);if(!ids.length)ids=ui.memo.card.filter(i=>findCard(i))}
+  else if(m==='spline'){ids=selSplines().map(x=>x.id);if(!ids.length)ids=ui.memo.spline.filter(i=>findSpline(i))}
+  else ids=ui.memo.strand.filter(i=>findStrand(i));
+  ui.mode=m;ui.pts=[];ui.sel=ids.length?{kind:m,ids}:{kind:null,ids:[]};ui.memo[m]=ids.slice();
+  const ok={card:['card','color'],strand:['strand','mods','color'],spline:['spline','color']}[m];if((m!=='strand'||ids.length)&&!ok.includes(ui.tab))ui.tab=ok[0];
+  refresh()}
+
+/* ============================================================ box geometry (cards live in document space, strands in the local space of their card) */
+function cardToDoc(c,u,v){let x=(u-.5)*c.w,y=(v-.5)*c.h;if(c.mirror)x=-x;const a=c.rot*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);return [c.cx+x*cs-y*sn,c.cy+x*sn+y*cs]}
+function docToCard(c,px,py){const a=-c.rot*Math.PI/180,dx=px-c.cx,dy=py-c.cy;let x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(c.mirror)x=-x;return [x/c.w+.5,y/c.h+.5]}
+function localDelta(c,dx,dy){const a=-c.rot*Math.PI/180;let x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(c.mirror)x=-x;return [x,y]}
+function localToDocVec(c,x,y){if(c.mirror)x=-x;const a=c.rot*Math.PI/180;return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
+function halfExt(c){const a=c.rot*Math.PI/180,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a));return [c.w/2*cs+c.h/2*sn,c.w/2*sn+c.h/2*cs]}
+function aabb(c){const [hx,hy]=halfExt(c);return [c.cx-hx,c.cy-hy,c.cx+hx,c.cy+hy]}
+function rootArrow(c){const r=((Math.round(c.rot/45)*45)%360+360)%360;return {0:'↑',45:'↗',90:'→',135:'↘',180:'↓',225:'↙',270:'←',315:'↖'}[r]||'↑'}
+const bx=b=>({cx:b.cx,cy:b.cy,w:b.w,h:b.h,rot:b.rot||0,mirror:!!b.mirror});
+function inBox(b,p){const [u,v]=docToCard(b,p[0],p[1]);return u>=0&&u<=1&&v>=0&&v<=1}
+function hitEdge(b,p){const [u,v]=docToCard(b,p[0],p[1]);const tu=7/view.s/b.w,tv=7/view.s/b.h,inU=u>-tu&&u<1+tu,inV=v>-tv&&v<1+tv;
+  if(inV&&Math.abs(u)<tu)return {l:[-1,0]};if(inV&&Math.abs(u-1)<tu)return {l:[1,0]};if(inU&&Math.abs(v)<tv)return {l:[0,-1]};if(inU&&Math.abs(v-1)<tv)return {l:[0,1]};return null}
+/* strand box in card-local units (origin = card corner at the root, same scale as the document) */
+function sBox(c,L){return {cx:L.pos*c.w,cy:(L.offV+L.length/2)*c.h,w:L.spread*c.w,h:L.length*c.h,rot:L.rot||0}}
+function setSBox(c,L,b){L.pos=b.cx/c.w;L.spread=b.w/c.w;L.length=b.h/c.h;L.offV=b.cy/c.h-L.length/2;L.rot=b.rot||0}
+function toCL(c,p){const [u,v]=docToCard(c,p[0],p[1]);return [u*c.w,v*c.h]}
+function clToDoc(c,p){return cardToDoc(c,p[0]/c.w,p[1]/c.h)}
+function clampToCard(c,b){const [hx,hy]=halfExt(b);b.cx=hx*2>=c.w?c.w/2:clamp(b.cx,hx,c.w-hx);b.cy=hy*2>=c.h?c.h/2:clamp(b.cy,hy,c.h-hy);return b}
+/* locked strands keep size, position and shape when their card is resized */
+function relock(c,oc){for(const L of c.strands){if(!L.lock)continue;const Lo=oc.strands.find(x=>x.id===L.id);if(!Lo)continue;
+  const b=sBox(oc,Lo),q=toCL(c,clToDoc(oc,[b.cx,b.cy]));setSBox(c,L,{cx:q[0],cy:q[1],w:b.w,h:b.h,rot:b.rot});L.ampK=Lo.ampK*oc.w/c.w}}
+
+function mkItem(kind,id){
+  if(kind==='card'){const c=findCard(id);return c?{kind,id,c,sgn:1,get:()=>c,set(b){c.cx=b.cx;c.cy=b.cy;c.w=b.w;c.h=b.h;c.rot=b.rot},pt:p=>p,vec:(x,y)=>[x,y],ctr:b=>[b.cx,b.cy],vis:()=>c.visible}:null}
+  const r=findStrand(id);if(!r)return null;const {c,L,sp}=r,base={kind,id,c,L,sgn:c.mirror?-1:1,pt:p=>toCL(c,p),vec:(x,y)=>localDelta(c,x,y),ctr:b=>clToDoc(c,[b.cx,b.cy])};
+  if(sp)return Object.assign(base,{sp,spl:true,poly:()=>splStrandOutline(c,sp,L),set(){},vis:()=>c.visible&&sp.visible&&L.visible,
+    get(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of splStrandOutline(c,sp,L)){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}return {cx:(x0+x1)/2,cy:(y0+y1)/2,w:Math.max(x1-x0,1e-4),h:Math.max(y1-y0,1e-4),rot:0}}});
+  return Object.assign(base,{get:()=>sBox(c,L),set:b=>setSBox(c,L,b),vis:()=>c.visible&&L.visible})}
+function selItems(){const s=ui.sel;return s.kind==='card'||s.kind==='strand'?s.ids.map(i=>mkItem(s.kind,i)).filter(Boolean):[]}
+function itemAABB(it){const b=it.get();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){let p=cardToDoc(b,u,v);if(it.kind==='strand')p=clToDoc(it.c,p);x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}return [x0,y0,x1,y1]}
+function inPoly(p,q){let ins=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])ins=!ins}return ins}
+function pickAt(d,mode){mode=mode||ui.mode;const out=[];
+  for(let i=state.cards.length-1;i>=0;i--){const c=state.cards[i];if(!c.visible)continue;
+    if(mode==='card'){if(inBox(c,d))out.push(c.id)}
+    else{const p=toCL(c,d);
+      for(let j=c.splines.length-1;j>=0;j--){const sp=c.splines[j];if(!sp.visible)continue;for(let k=sp.strands.length-1;k>=0;k--){const L=sp.strands[k];if(L.visible&&inPoly(p,splStrandOutline(c,sp,L)))out.push(L.id)}}
+      for(let j=c.strands.length-1;j>=0;j--){const L=c.strands[j];if(L.visible&&inBox(sBox(c,L),p))out.push(L.id)}}}
+  return out}
+function allIds(mode){const cs=state.cards.filter(c=>c.visible);if(mode==='card')return cs.map(c=>c.id);if(mode==='spline')return cs.flatMap(c=>c.splines.filter(x=>x.visible).map(x=>x.id));
+  return cs.flatMap(c=>c.strands.filter(L=>L.visible).map(L=>L.id).concat(...c.splines.filter(x=>x.visible).map(x=>x.strands.filter(L=>L.visible).map(L=>L.id))))}
+function edgeAt(items,d){for(let i=items.length-1;i>=0;i--){const it=items[i];if(it.spl||!it.vis())continue;const he=hitEdge(it.get(),it.pt(d));if(he)return {item:it,l:he.l}}return null}
+function groupBox(items){let b=[1e9,1e9,-1e9,-1e9];for(const it of items){const a=itemAABB(it);b=[Math.min(b[0],a[0]),Math.min(b[1],a[1]),Math.max(b[2],a[2]),Math.max(b[3],a[3])]}return {cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,w:b[2]-b[0],h:b[3]-b[1],rot:0}}
+
+/* --- custom spline geometry (card-local units) */
+const splCache=new Map();
+function splPts(c,sp){return sp.pts.map(q=>({x:q.u*c.w,y:q.v*c.h,ix:q.iu*c.w,iy:q.iv*c.h,ox:q.ou*c.w,oy:q.ov*c.h}))}
+function sampleSpline(c,sp){const key=c.w+','+c.h+JSON.stringify(sp.pts);let s=splCache.get(sp.id);if(s&&s.key===key)return s;
+  const P=splPts(c,sp),X=[],Y=[],SG=[],ST=[],n=24;
+  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],x0=a.x,y0=a.y,x1=a.x+a.ox,y1=a.y+a.oy,x2=b.x+b.ix,y2=b.y+b.iy,x3=b.x,y3=b.y;
+    for(let j=i?1:0;j<=n;j++){const t=j/n,m=1-t,w0=m*m*m,w1=3*m*m*t,w2=3*m*t*t,w3=t*t*t;X.push(w0*x0+w1*x1+w2*x2+w3*x3);Y.push(w0*y0+w1*y1+w2*y2+w3*y3);SG.push(i);ST.push(t)}}
+  const len=[0];for(let i=1;i<X.length;i++)len.push(len[i-1]+Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]));
+  s={key,X,Y,SG,ST,len,total:len[len.length-1]||1e-6};splCache.set(sp.id,s);return s}
+function splAt(s,a){ // a = fraction of the arc length → [x, y, tangent x, tangent y]; outside 0–1 the curve continues straight
+  const n=s.X.length,d=a*s.total;
+  if(d<=0||d>=s.total){const i=d<=0?0:n-2;let tx=s.X[i+1]-s.X[i],ty=s.Y[i+1]-s.Y[i];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const e=d<=0?d:d-s.total,k=d<=0?0:n-1;return [s.X[k]+tx*e,s.Y[k]+ty*e,tx,ty]}
+  let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(s.len[m]<=d)lo=m;else hi=m}
+  const f=(d-s.len[lo])/Math.max(1e-9,s.len[hi]-s.len[lo]),tx=s.X[hi]-s.X[lo],ty=s.Y[hi]-s.Y[lo],l=Math.hypot(tx,ty)||1;return [s.X[lo]+tx*f,s.Y[lo]+ty*f,tx/l,ty/l]}
+function splNearest(s,p){let bd=1e9,bi=0,bf=0;for(let i=0;i<s.X.length-1;i++){const ax=s.X[i],ay=s.Y[i],dx=s.X[i+1]-ax,dy=s.Y[i+1]-ay,l2=dx*dx+dy*dy||1e-12,f=clamp(((p[0]-ax)*dx+(p[1]-ay)*dy)/l2,0,1),d=Math.hypot(p[0]-ax-dx*f,p[1]-ay-dy*f);if(d<bd){bd=d;bi=i;bf=f}}
+  const t0=s.SG[bi]===s.SG[bi+1]?s.ST[bi]:0;return {d:bd,a:(s.len[bi]+(s.len[bi+1]-s.len[bi])*bf)/s.total,seg:s.SG[bi+1],t:t0+(s.ST[bi+1]-t0)*bf}}
+function splStrandOutline(c,sp,L){const S=sampleSpline(c,sp),A=[],B=[],n=32,o=(L.pos-.5)*c.w,h=L.spread*c.w/2;
+  for(let i=0;i<=n;i++){const q=splAt(S,L.offV+L.length*i/n);A.push([q[0]+q[3]*(o-h),q[1]-q[2]*(o-h)]);B.push([q[0]+q[3]*(o+h),q[1]-q[2]*(o+h)])}return A.concat(B.reverse())}
+function splInsert(c,sp,seg,t){const P=splPts(c,sp),a=P[seg],b=P[seg+1],lp=(p,q)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+  const p0=[a.x,a.y],p1=[a.x+a.ox,a.y+a.oy],p2=[b.x+b.ix,b.y+b.iy],p3=[b.x,b.y],q0=lp(p0,p1),q1=lp(p1,p2),q2=lp(p2,p3),r0=lp(q0,q1),r1=lp(q1,q2),m=lp(r0,r1),A=sp.pts[seg],B=sp.pts[seg+1];
+  A.ou=(q0[0]-p0[0])/c.w;A.ov=(q0[1]-p0[1])/c.h;B.iu=(q2[0]-p3[0])/c.w;B.iv=(q2[1]-p3[1])/c.h;
+  sp.pts.splice(seg+1,0,{u:m[0]/c.w,v:m[1]/c.h,iu:(r0[0]-m[0])/c.w,iv:(r0[1]-m[1])/c.h,ou:(r1[0]-m[0])/c.w,ov:(r1[1]-m[1])/c.h,corner:false});return seg+1}
+function splAuto(sp,idx){const P=sp.pts,n=P.length;for(const i of idx){const a=P[Math.max(i-1,0)],b=P[Math.min(i+1,n-1)],k=i===0||i===n-1?3:6,tu=(b.u-a.u)/k,tv=(b.v-a.v)/k,q=P[i];
+  q.ou=i<n-1?tu:0;q.ov=i<n-1?tv:0;q.iu=i>0?-tu:0;q.iv=i>0?-tv:0;q.corner=false}}
+function splAppend(c,sp,p){sp.pts.push({u:p[0]/c.w,v:p[1]/c.h,iu:0,iv:0,ou:0,ov:0,corner:false});const n=sp.pts.length;splAuto(sp,[n-2,n-1]);return n-1}
+function splHit(d){const tol=7/view.s,pr=primSpl();
+  if(pr&&pr.c.visible&&pr.sp.visible){const {c,sp}=pr,p=toCL(c,d),P=splPts(c,sp),n=P.length;
+    for(let i=n-1;i>=0;i--){const q=P[i];if(Math.hypot(p[0]-q.x,p[1]-q.y)<tol)return {c,sp,type:'pt',i}}
+    for(let i=n-1;i>=0;i--){const q=P[i];if(i<n-1&&Math.hypot(p[0]-q.x-q.ox,p[1]-q.y-q.oy)<tol)return {c,sp,type:'hout',i};if(i>0&&Math.hypot(p[0]-q.x-q.ix,p[1]-q.y-q.iy)<tol)return {c,sp,type:'hin',i}}
+    const near=splNearest(sampleSpline(c,sp),p);if(near.d<tol)return {c,sp,type:'curve',near}}
+  for(let i=state.cards.length-1;i>=0;i--){const c=state.cards[i];if(!c.visible)continue;const p=toCL(c,d);
+    for(let j=c.splines.length-1;j>=0;j--){const sp=c.splines[j];if(!sp.visible)continue;const near=splNearest(sampleSpline(c,sp),p);if(near.d<tol)return {c,sp,type:'curve',near}}}
+  return null}
+
+function islandCorners(isl){return [[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{const p=cardToDoc(isl,u,v);return [p[0]/2,p[1]]})} // normalised UV (base layout is 2x1)
+function meshIslandsDoc(){if(!ui.showMeshUV)return [];const [dw,dh]=docSize(),out=[],seen=new Set();
+  for(const m of SCENE){if(!ui.selMeshes.includes(m.id))continue;for(const i of m.islands){if(seen.has(i))continue;seen.add(i);out.push(islandCorners(ISL[i]).map(p=>[p[0]*dw,p[1]*dh]))}}return out}
+function snapVal(val,axis){const [dw,dh]=docSize();const cand=[];if(ui.snapBorder)cand.push(0,axis==='x'?dw:dh);
+  if(ui.snapUV)for(const q of meshIslandsDoc())for(const p of q)cand.push(p[axis==='x'?0:1]);
+  let best=null,bd=8/view.s;for(const c of cand){const d=Math.abs(c-val);if(d<bd){bd=d;best=c}}return best}
+
+/* ============================================================ strand generation
+   u = offset from the strand centre in card widths, v = 0 (root of the strand) … 1 (tip) */
+/* thickness profile along the strand: root value, optional points in between, tip value (smooth, linear with two points) */
+function thickProfile(L){const P=[{t:0,v:L.thickRoot},...(L.thickPts||[]).slice().sort((a,b)=>a.t-b.t),{t:1,v:L.thickTip}],n=P.length,m=[];
+  for(let i=0;i<n;i++){const a=P[Math.max(i-1,0)],b=P[Math.min(i+1,n-1)];m.push(b.t>a.t?(b.v-a.v)/(b.t-a.t):0)}
+  return t=>{let i=0;while(i<n-2&&t>P[i+1].t)i++;const a=P[i],b=P[i+1],h=b.t-a.t;if(h<=1e-6)return b.v;const x=clamp((t-a.t)/h,0,1),x2=x*x,x3=x2*x;
+    return Math.max(0,(2*x3-3*x2+1)*a.v+(x3-2*x2+x)*h*m[i]+(-2*x3+3*x2)*b.v+(x3-x2)*h*m[i+1])}}
+/* Position / Range of a modifier: full effect within half the range around the position, fading out to zero at the full range */
+function modEnv(m,t){const r=m.range/2,d=Math.abs(t-m.pos);if(d<=r*.5)return 1;if(d>=r)return 0;const x=(d-r*.5)/(r*.5);return 1-x*x*(3-2*x)}
+const GEO=['count','seed','spread','fan','ampK','rootEnd','tipStart','rootBias','tipBias','thickRoot','thickTip','thickRand'];
+function genStrand(L,q){
+  const key=q+'|'+GEO.map(k=>L[k]).join()+'|'+JSON.stringify(L.thickPts||[])+'|'+JSON.stringify(L.mods);
+  let c=cache.get(L.id);if(c&&c.key===key)return c;
+  const qf={preview:.25,work:.6,render:1}[q],K={preview:6,work:12,render:24}[q],A=L.ampK,tp=thickProfile(L);
+  const n=Math.max(1,Math.round(L.count*qf)),mods=L.mods.filter(m=>m.visible),list=[];
+  for(let i=0;i<n;i++){
+    const r=mulberry32((L.seed*7919+i*104729+17)|0);
+    const off=(r()-.5)*L.spread,rootV=L.rootEnd/100*Math.pow(r(),L.rootBias);let tipV=1-(1-L.tipStart/100)*Math.pow(r(),L.tipBias);
+    const s={u:new Float32Array(K+1),v:new Float32Array(K+1),th:new Float32Array(K+1),z:r(),id:r(),val:(r()-.5)*2,hue:(r()-.5)*2};
+    const thm=1+(r()-.5)*2*L.thickRand;let dead=false;
+    const mp=mods.map(m=>{const hs=hashStr(m.id)%1000,mr=mulberry32((L.seed*31+i*977+hs)|0),o={m,a:mr(),b:mr(),c:mr()};
+      if(m.type==='clump'){let best=0,bd=9;for(let j=0;j<m.count;j++){const cu=(hash1(j*13.37+L.seed+hs)-.5)*L.spread,d=Math.abs(cu-off);if(d<bd){bd=d;best=cu}}o.cu=best}
+      if(m.type==='cut'){const k=1-m.amount*(1-m.rand*o.a);if(k<=0)dead=true;else tipV=rootV+(tipV-rootV)*k}
+      if(m.type==='flyaway'&&o.a<m.percent)s.z=1;
+      return o});
+    if(dead)continue; // cut away completely
+    if(tipV<rootV+.01)tipV=rootV+.01;
+    for(let k=0;k<=K;k++){const t=k/K,fan=1+(L.fan-1)*t;let u=off*fan;let th=tp(t)*thm;
+      for(const o of mp){const m=o.m;switch(m.type){
+        case 'clump':u+=(o.cu*fan-u)*m.strength*Math.pow(t,m.bias)*(1-m.rand*o.b);break;
+        case 'wave':u+=A*m.amp*(1+(o.a-.5)*2*m.ampRand)*Math.sin(6.2832*(m.freq*t-m.phase+o.b*m.phaseRand))*Math.min(1,t*4)*modEnv(m,t);break;
+        case 'frizz':u+=A*m.amp*Math.pow(t,m.tipBias)*(vnoise(t*m.freq+o.a*100)-.5)*2*modEnv(m,t);break;
+        case 'flyaway':if(o.a<m.percent)u+=A*(o.b<.5?-1:1)*m.amp*t*t*(.4+.6*o.c);break;
+        case 'taper':if(t>m.start)th*=Math.pow(Math.max(0,1-(t-m.start)/(1-m.start+1e-6)),m.power);break;}}
+      s.u[k]=u;s.v[k]=rootV+(tipV-rootV)*t;s.th[k]=th}
+    list.push(s)}
+  list.sort((a,b)=>a.z-b.z);c={key,list,K};cache.set(L.id,c);return c}
+
+/* colour is evaluated per pixel along the UV length of each spline (0 = its root, 1 = its tip) – independent of the segment count */
+const gray=g=>{g=clamp(g,0,1)*255|0;return `rgb(${g},${g},${g})`};
+function albedoAt(L,s,t,cr,ct,shade){let k=clamp((t-(L.gradPos-L.gradLen/2))/Math.max(L.gradLen,.001),0,1);k=k*k*(3-2*k);const m=(1+s.val*L.valVar)*shade,h=s.hue*L.hueVar;
+  return `rgb(${(cr[0]+(ct[0]-cr[0])*k)*m*(1+h)|0},${(cr[1]+(ct[1]-cr[1])*k)*m|0},${(cr[2]+(ct[2]-cr[2])*k)*m*(1-h)|0})`}
+function gradStops(L){const a=L.gradPos-L.gradLen/2,b=L.gradPos+L.gradLen/2,ts=[0,1];for(const f of [0,.2,.4,.5,.6,.8,1]){const t=a+(b-a)*f;if(t>0&&t<1)ts.push(t)}return ts.sort((x,y)=>x-y)}
+function splineFill(ctx,ch,L,s,y0,y1,ts,cr,ct){
+  const deg=Math.abs(y1-y0)<1e-7;
+  if(ch==='shaded'||ch==='albedo'){const sh=ch==='shaded'?.58+.42*s.z:1;if(deg)return albedoAt(L,s,0,cr,ct,sh);const g=ctx.createLinearGradient(0,y0,0,y1);for(const t of ts)g.addColorStop(t,albedoAt(L,s,t,cr,ct,sh));return g}
+  if(ch==='roottip'||ch==='ao'){const k=ch==='ao'?.3+.7*s.z:1,a=ch==='ao'?.55*k:0;if(deg)return gray(a);const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,gray(a));g.addColorStop(1,gray(k));return g}
+  switch(ch){case 'alpha':return '#fff';case 'depth':return gray(.2+.8*s.z);case 'id':return gray(.12+.88*s.id);case 'spec':return gray(L.spec*(.5+.5*s.z)*(1+s.val*.3))}
+  return '#fff'}
+function chanAt(ch,L,s,t,cr,ct){if(ch==='shaded')return albedoAt(L,s,t,cr,ct,.58+.42*s.z);if(ch==='albedo')return albedoAt(L,s,t,cr,ct,1);if(ch==='roottip')return gray(t);return gray((.3+.7*s.z)*(.55+.45*t))}
+function dirColor(ch,c,rot,tx,ty){const a=rot*Math.PI/180;let x=tx*Math.cos(a)-ty*Math.sin(a);const y=tx*Math.sin(a)+ty*Math.cos(a);if(c.mirror)x=-x;
+  const r=c.rot*Math.PI/180,dx=x*Math.cos(r)-y*Math.sin(r),dy=x*Math.sin(r)+y*Math.cos(r);
+  return ch==='normal'?`rgb(${128-dy*100|0},${128+dx*100|0},230)`:`rgb(${128+dx*127|0},${128-dy*127|0},0)`}
+/* a spline is drawn as a ribbon mesh (two outlines) so thickness can change along its length */
+function ribbon(ctx,X,Y,th,k0,k1,minW){const n=k1-k0+1,K=X.length-1;ctx.beginPath();
+  for(let pass=0;pass<2;pass++)for(let j=0;j<n;j++){const k=pass?k1-j:k0+j,ka=Math.max(k-1,0),kb=Math.min(k+1,K);
+    const tx=X[kb]-X[ka],ty=Y[kb]-Y[ka],l=Math.hypot(tx,ty)||1,hw=Math.max(minW,th[k]*.001)*(pass?-.5:.5),x=X[k]-ty/l*hw,y=Y[k]+tx/l*hw;if(!pass&&!j)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+  ctx.closePath();ctx.fill()}
+
+const stat={splines:0,segs:0,ms:0};
+function drawStrandLayer(ctx,c,L,o,sp){ // ctx: card-local units · sp = custom spline the strand follows (or null: straight strand box)
+  const g=genStrand(L,o.quality),K=g.K,W=c.w,minW=o.minPx/o.ppu,ch=o.channel,cr=hex(L.colRoot),ct=hex(L.colTip),ts=gradStops(L),dir=ch==='normal'||ch==='direction',
+    grad=ch==='shaded'||ch==='albedo'||ch==='roottip'||ch==='ao',C=Math.min(K,8),X=new Float32Array(K+1),Y=new Float32Array(K+1),bends=L.mods.filter(m=>m.visible&&m.type==='bend');
+  let H=0,S=null,rot=0,lat0=0;ctx.save();
+  if(sp){S=sampleSpline(c,sp);lat0=(L.pos-.5)*W;H=L.length*S.total}else{const b=sBox(c,L);H=b.h;rot=b.rot;ctx.translate(b.cx,b.cy);ctx.rotate(rot*Math.PI/180)}
+  for(const s of g.list){
+    for(let k=0;k<=K;k++){let x=s.u[k]*W,y=s.v[k]*H; // x across, y along the strand (0 = its root), both in document units
+      for(const m of bends){const s0=m.start*H,len=H-s0;if(y<=s0||len<1e-9)continue;const kk=m.angle*Math.PI/180*(1+(s.id-.5)*2*m.rand)/len;if(Math.abs(kk)<1e-9)continue;
+        const ka=kk*(y-s0),cs=Math.cos(ka),sn=Math.sin(ka),nx=(1-cs)/kk+x*cs;y=s0+sn/kk-x*sn;x=nx}                       // circular arc from Start to the tip
+      if(S){const q=splAt(S,L.offV+y/S.total),lat=lat0+x;X[k]=q[0]+q[3]*lat;Y[k]=q[1]-q[2]*lat}else{X[k]=x;Y[k]=y-H/2}}
+    if(dir){for(let ci=0;ci<C;ci++){const k0=Math.floor(ci*K/C),k1=Math.floor((ci+1)*K/C),tx=X[k1]-X[k0],ty=Y[k1]-Y[k0],l=Math.hypot(tx,ty)||1;ctx.fillStyle=dirColor(ch,c,rot,tx/l,ty/l);ribbon(ctx,X,Y,s.th,k0,k1,minW)}}
+    else if((S||bends.length)&&grad){ // curved spline: the UV-length gradient is evaluated segment by segment along the curve
+      ctx.fillStyle=chanAt(ch,L,s,.5,cr,ct);ribbon(ctx,X,Y,s.th,0,K,minW);
+      for(let k=0;k<K;k++){if(Math.hypot(X[k+1]-X[k],Y[k+1]-Y[k])<1e-7)continue;const gr=ctx.createLinearGradient(X[k],Y[k],X[k+1],Y[k+1]);gr.addColorStop(0,chanAt(ch,L,s,k/K,cr,ct));gr.addColorStop(1,chanAt(ch,L,s,(k+1)/K,cr,ct));ctx.fillStyle=gr;ribbon(ctx,X,Y,s.th,k,k+1,minW)}}
+    else{ctx.fillStyle=splineFill(ctx,ch,L,s,Y[0],Y[K],ts,cr,ct);ribbon(ctx,X,Y,s.th,0,K,minW)}
+    stat.splines++;stat.segs+=K}
+  ctx.restore()}
+function cardXform(ctx,c){ctx.translate(c.cx,c.cy);ctx.rotate(c.rot*Math.PI/180);ctx.scale(c.mirror?-1:1,1);ctx.translate(-c.w/2,-c.h/2)}
+function drawCards(ctx,o){ // ctx is in document units
+  for(const c of state.cards){if(!c.visible)continue;ctx.save();cardXform(ctx,c);ctx.beginPath();ctx.rect(0,0,c.w,c.h);ctx.clip();
+    if(o.cardBg){ctx.fillStyle=CHBG[o.channel]||o.cardBg;ctx.fillRect(0,0,c.w,c.h)}
+    for(const L of c.strands)if(L.visible)drawStrandLayer(ctx,c,L,o,null);
+    for(const sp of c.splines)if(sp.visible)for(const L of sp.strands)if(L.visible)drawStrandLayer(ctx,c,L,o,sp);ctx.restore()}}
+
+/* ============================================================ UV viewport */
+const uvCv=$('#uv'),uvCtx=uvCv.getContext('2d');
+function fit(cv){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;return true}return false}
+const s2d=p=>[(p[0]-view.x)/view.s,(p[1]-view.y)/view.s],d2s=p=>[p[0]*view.s+view.x,p[1]*view.s+view.y];
+function frameRect(x0,y0,x1,y1){const w=uvCv.clientWidth,h=uvCv.clientHeight,noui=document.body.classList.contains('noui'),mt=noui?24:60,mb=noui?24:96,ml=24,mr=24;view.rect=[x0,y0,x1,y1];
+  view.s=Math.max(20,Math.min((w-ml-mr)/(x1-x0),(h-mt-mb)/(y1-y0)));view.x=ml+((w-ml-mr)-(x1-x0)*view.s)/2-x0*view.s;view.y=mt+((h-mt-mb)-(y1-y0)*view.s)/2-y0*view.s;view.auto=true;dirtyUV()}
+function frameUV(){const its=selItems();if(its.length){let b=[1e9,1e9,-1e9,-1e9];for(const it of its){const a=itemAABB(it);b=[Math.min(b[0],a[0]),Math.min(b[1],a[1]),Math.max(b[2],a[2]),Math.max(b[3],a[3])]}const m=.06;frameRect(b[0]-m,b[1]-m,b[2]+m,b[3]+m)}
+  else{const cs=selCards();if(cs.length){const a=aabb(last(cs)),m=.06;frameRect(a[0]-m,a[1]-m,a[2]+m,a[3]+m)}else{const [w,h]=docSize();frameRect(0,0,w,h)}}}
+
+function handles(ctx,b,id,px){ // box centred on the origin
+  if(ui.tool==='edit'){const hs=5*px,col=ctx.strokeStyle;for(const [lx,ly] of [[-1,0],[1,0],[0,-1],[0,1]]){const hov=hoverEdge&&hoverEdge.id===id&&hoverEdge.l[0]===lx&&hoverEdge.l[1]===ly;ctx.fillStyle=hov?'#fff':col;const x=lx*b.w/2,y=ly*b.h/2;
+      if(lx)ctx.fillRect(x-hs*.6,y-hs*2.4,hs*1.2,hs*4.8);else ctx.fillRect(x-hs*2.4,y-hs*.6,hs*4.8,hs*1.2)}}
+  else if(ui.tool==='scale'){const hs=4*px;ctx.fillStyle=ctx.strokeStyle;for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]])ctx.fillRect(u*b.w/2-hs,v*b.h/2-hs,hs*2,hs*2)}}
+
+function drawSpline(ctx,c,sp,px,sel,prim){const S=sampleSpline(c,sp),n=S.X.length,col='#ff7ad9',on=ui.mode==='spline';if(n<2)return;
+  ctx.beginPath();ctx.moveTo(S.X[0],S.Y[0]);for(let i=1;i<n;i++)ctx.lineTo(S.X[i],S.Y[i]);ctx.lineWidth=(sel?2.2:on?1.5:1)*px;ctx.strokeStyle=sel?col:on?'#ff7ad9b0':'#ff7ad960';ctx.stroke();
+  {let tx=S.X[n-1]-S.X[n-2],ty=S.Y[n-1]-S.Y[n-2];const l=Math.hypot(tx,ty)||1,a=8*px,ex=S.X[n-1],ey=S.Y[n-1];tx/=l;ty/=l;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ex+tx*a,ey+ty*a);ctx.lineTo(ex-ty*a*.55,ey+tx*a*.55);ctx.lineTo(ex+ty*a*.55,ey-tx*a*.55);ctx.fill()}
+  if(!prim||!on)return;const P=splPts(c,sp);
+  for(let i=0;i<P.length;i++){const q=P[i],sp_=ui.pts.includes(i);ctx.lineWidth=px;ctx.strokeStyle='#ffffffb0';ctx.fillStyle='#fff';
+    for(const [hx,hy,ok] of [[q.ox,q.oy,i<P.length-1],[q.ix,q.iy,i>0]]){if(!ok||(!hx&&!hy))continue;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+hx,q.y+hy);ctx.stroke();ctx.beginPath();ctx.arc(q.x+hx,q.y+hy,3.4*px,0,6.2832);ctx.fill()}
+    const hs=(sp_?5.5:4.2)*px;ctx.fillStyle=sp_?'#fff':'#1a1a1c';ctx.strokeStyle=col;ctx.lineWidth=1.7*px;ctx.fillRect(q.x-hs,q.y-hs,hs*2,hs*2);ctx.strokeRect(q.x-hs,q.y-hs,hs*2,hs*2)}}
+
+function drawUV(){
+  fit(uvCv);const ctx=uvCtx,dpr=devicePixelRatio||1,[dw,dh]=docSize(),t0=performance.now();stat.splines=stat.segs=0;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#242426';ctx.fillRect(0,0,uvCv.width,uvCv.height);
+  ctx.save();ctx.translate(view.x,view.y);ctx.scale(view.s,view.s);const px=1/view.s;
+  // document
+  ctx.fillStyle='#131315';ctx.fillRect(0,0,dw,dh);
+  if(state.doc.grid){ctx.lineWidth=px;for(let i=1;i<dw*8;i++){ctx.strokeStyle=i%8===0?'#3a3a40':i%2===0?'#25252a':'#1b1b1f';ctx.beginPath();ctx.moveTo(i/8,0);ctx.lineTo(i/8,dh);ctx.stroke()}
+    for(let i=1;i<dh*8;i++){ctx.strokeStyle=i%8===0?'#3a3a40':i%2===0?'#25252a':'#1b1b1f';ctx.beginPath();ctx.moveTo(0,i/8);ctx.lineTo(dw,i/8);ctx.stroke()}}
+  ctx.strokeStyle='#6a6a70';ctx.lineWidth=1.5*px;ctx.strokeRect(0,0,dw,dh);
+  // cards + strands
+  drawCards(ctx,{channel:ui.channel,quality:ui.quality,ppu:view.s,minPx:.75,cardBg:'#0c0c0e'});
+  // mesh UV overlay
+  const isl=meshIslandsDoc();if(isl.length){ctx.lineWidth=px;ctx.fillStyle='#8fd19a12';
+    for(const q of isl){ctx.strokeStyle='#8fd19acc';ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.beginPath();for(let k=1;k<8;k++){const f=k/8;ctx.moveTo(q[0][0]+(q[3][0]-q[0][0])*f,q[0][1]+(q[3][1]-q[0][1])*f);ctx.lineTo(q[1][0]+(q[2][0]-q[1][0])*f,q[1][1]+(q[2][1]-q[1][1])*f)}
+      ctx.strokeStyle='#8fd19a44';ctx.stroke()}}
+  // outlines: cards blue, strands yellow, custom splines pink
+  const s=ui.sel,selC=new Set(s.kind==='card'?s.ids:[]),parC=new Set(selCards().map(c=>c.id)),selS=new Set(selStrands().map(L=>L.id)),hi=ui.dropHi,prs=primSpl(),grp=ui.mode==='card'&&(ui.tool==='edit'||ui.tool==='scale')&&selC.size>1;
+  for(const c of state.cards){if(!c.visible)continue;const on=selC.has(c.id);ctx.save();cardXform(ctx,c);
+    ctx.lineWidth=(on?2.4:parC.has(c.id)?1.5:1)*px;ctx.strokeStyle=on||parC.has(c.id)?'#27aee6':'#2b6f96';ctx.strokeRect(0,0,c.w,c.h);
+    if(hi&&hi.kind==='card'&&hi.id===c.id){ctx.setLineDash([6*px,4*px]);ctx.strokeStyle='#fff';ctx.lineWidth=2*px;ctx.strokeRect(0,0,c.w,c.h);ctx.setLineDash([])}
+    for(const sp of c.splines)if(sp.visible)drawSpline(ctx,c,sp,px,s.kind==='spline'&&s.ids.includes(sp.id),!!prs&&prs.sp===sp);
+    if(ui.mode==='card'){if(on&&!grp){ctx.save();ctx.translate(c.w/2,c.h/2);ctx.strokeStyle='#27aee6';handles(ctx,c,c.id,px);ctx.restore()}}
+    else if(ui.mode==='strand'){
+      for(const L of c.strands){if(!L.visible)continue;const b=sBox(c,L),sel=selS.has(L.id),dh2=hi&&hi.kind==='strand'&&hi.id===L.id;ctx.save();ctx.translate(b.cx,b.cy);ctx.rotate(b.rot*Math.PI/180);
+        ctx.lineWidth=(sel||dh2?2.2:1)*px;ctx.strokeStyle=dh2?'#fff':sel?'#ffd34d':'#ffd34d66';ctx.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+        if(sel&&s.kind==='strand')handles(ctx,b,L.id,px);ctx.restore()}
+      for(const sp of c.splines){if(!sp.visible)continue;for(const L of sp.strands){if(!L.visible)continue;const q=splStrandOutline(c,sp,L),sel=selS.has(L.id),dh2=hi&&hi.kind==='strand'&&hi.id===L.id;
+        ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);ctx.closePath();ctx.lineWidth=(sel||dh2?2.2:1)*px;ctx.strokeStyle=dh2?'#fff':sel?'#ffd34d':'#ffd34d66';ctx.stroke()}}}
+    ctx.restore()}
+  if(grp){const gb=groupBox(selItems());ctx.save();ctx.translate(gb.cx,gb.cy);ctx.setLineDash([6*px,4*px]);ctx.lineWidth=1.3*px;ctx.strokeStyle='#27aee6';ctx.strokeRect(-gb.w/2,-gb.h/2,gb.w,gb.h);ctx.setLineDash([]);handles(ctx,gb,'group',px);ctx.restore()}
+  // gizmo of the primary item
+  const prim=last(selItems());
+  if(prim&&prim.vis()){const b=prim.get(),ct=prim.ctr(b);
+    if(ui.tool==='move'){const l=44*px;ctx.lineWidth=2*px;ctx.strokeStyle='#ff5a5a';ctx.beginPath();ctx.moveTo(ct[0],ct[1]);ctx.lineTo(ct[0]+l,ct[1]);ctx.stroke();ctx.strokeStyle='#7ddc5a';ctx.beginPath();ctx.moveTo(ct[0],ct[1]);ctx.lineTo(ct[0],ct[1]-l);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(ct[0]-4*px,ct[1]-4*px,8*px,8*px)}
+    if(ui.tool==='rotate'&&!prim.spl){const R=Math.min(b.w,b.h)*.5+18*px;ctx.lineWidth=1.5*px;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(ct[0],ct[1],R,0,6.2832);ctx.stroke();let p=cardToDoc(b,.5,0);if(prim.kind==='strand')p=clToDoc(prim.c,p);const a=Math.atan2(p[1]-ct[1],p[0]-ct[0]);ctx.beginPath();ctx.moveTo(ct[0],ct[1]);ctx.lineTo(ct[0]+Math.cos(a)*R,ct[1]+Math.sin(a)*R);ctx.stroke()}}
+  // snap guides
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.2*px;ctx.setLineDash([6*px,4*px]);for(const g of guides){ctx.beginPath();if(g.x!=null){ctx.moveTo(g.x,-.2);ctx.lineTo(g.x,dh+.2)}else{ctx.moveTo(-.2,g.y);ctx.lineTo(dw+.2,g.y)}ctx.stroke()}ctx.setLineDash([]);
+  ctx.restore();
+  // marquee
+  if(drag&&drag.kind==='marquee'&&drag.q){const a=drag.p,q=drag.q;ctx.fillStyle='#ffffff14';ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.fillRect(a[0],a[1],q[0]-a[0],q[1]-a[1]);ctx.strokeRect(a[0]+.5,a[1]+.5,q[0]-a[0],q[1]-a[1]);ctx.setLineDash([])}
+  // screen-space labels
+  ctx.font='11px "Segoe UI",sans-serif';ctx.textBaseline='bottom';
+  for(const c of state.cards){if(!c.visible)continue;const b=aabb(c),p=d2s([b[0],b[1]]);ctx.fillStyle=parC.has(c.id)?'#7fd4ff':'#8d9aa3';ctx.fillText(c.name+'  ·  Root '+rootArrow(c)+(c.mirror?'  ·  mirrored':''),p[0]+2,p[1]-3)}
+  const o=d2s([0,dh]);ctx.textBaseline='top';ctx.fillStyle='#77777d';const ts=texSize();ctx.fillText(`UV 0–1  ·  ${dw}:${dh}  ·  ${ts[0]} × ${ts[1]} px`,o[0]+2,o[1]+5);
+  stat.ms=performance.now()-t0;updateStats()}
+
+function updateStats(){const nL=state.cards.reduce((a,c)=>a+allStrands(c).length,0);
+  $('#stats').innerHTML=`<b>${state.cards.length}</b> Cards · <b>${nL}</b> Strands<br><b>${stat.splines.toLocaleString()}</b> Splines · <b>${stat.segs.toLocaleString()}</b> Segments<br>${ui.quality[0].toUpperCase()+ui.quality.slice(1)} · draw <b>${stat.ms.toFixed(1)}</b> ms`;
+  $('#zoom').textContent='Zoom '+Math.round(view.s/3)+'%';
+  $('#uvLabel').textContent=`UV-Space · ${state.doc.ratio}:1 ${orientName()} · ${DISP.find(c=>c[0]===ui.channel)[1]} · selecting ${{card:'Cards (1)',strand:'Strands (2)',spline:'Custom splines (3)'}[ui.mode]}`;
+  $('#undoInfo').textContent=`Undo ${undo.length} · Redo ${redo.length}`}
+
+/* --- pointer interaction */
+const mpos=e=>{const r=uvCv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+function startDrag(kind,p,d,primId,ex){const items=selItems().map(it=>{const x={it,o:bx(it.get()),oc:it.kind==='card'?clone(it.c):null,oA:it.L?it.L.ampK:1};
+    if(it.spl){const S=sampleSpline(it.c,it.sp),q=splAt(S,splNearest(S,it.pt(d)).a);x.oL={pos:it.L.pos,offV:it.L.offV,spread:it.L.spread,length:it.L.length};x.g={tx:q[2],ty:q[3],nx:q[3],ny:-q[2],total:S.total}}return x});
+  drag=Object.assign({kind,p,d,items,prim:items.find(x=>x.it.id===primId)||last(items),gb:ui.mode==='card'&&items.length>1?groupBox(items.map(x=>x.it)):null},ex||{})}
+/* spline mode (3): points, tangent handles, whole splines */
+const SPLK=new Set(['sp','sh','stan','smove','sxf','sempty']);
+function splDown(e,p,d){const add=e.ctrlKey||e.shiftKey||e.metaKey,h=splHit(d),pr=primSpl(),xf=ui.tool==='rotate'||ui.tool==='scale';
+  const mk=(kind,c,sp,ex)=>{drag=Object.assign({kind,p,d,c,sp,o:clone(sp.pts),list:[{c,sp,o:clone(sp.pts)}]},ex||{})};
+  if(h&&(h.type==='hin'||h.type==='hout')){mk('sh',h.c,h.sp,{i:h.i,which:h.type});return}
+  if(h&&h.type==='pt'){const was=ui.pts.includes(h.i);ui.pts=add?toggleIn(ui.pts,h.i):was?[...ui.pts.filter(i=>i!==h.i),h.i]:[h.i];
+    mk(xf?'stan':'sp',h.c,h.sp,{i:h.i,was,add});renderProps();dirtyUV();return}
+  if(h){const cur=ui.sel.kind==='spline'?ui.sel.ids:[];if(!cur.includes(h.sp.id))setSel('spline',add?[...cur,h.sp.id]:[h.sp.id]);
+    const list=selSplines().map(sp=>({sp,c:findSpline(sp.id).c,o:clone(sp.pts)}));
+    drag={kind:xf?(ui.pts.length?'stan':'sxf'):'smove',p,d,c:h.c,sp:h.sp,o:clone(h.sp.pts),list,i:last(ui.pts)};return}
+  if(pr&&e.ctrlKey){snap();ui.pts=[splAppend(pr.c,pr.sp,toCL(pr.c,d))];refresh();return}
+  if(pr&&xf){mk(ui.pts.length?'stan':'sxf',pr.c,pr.sp,{i:last(ui.pts),miss:true});return}
+  drag={kind:'sempty',p,d}}
+uvCv.addEventListener('pointerenter',()=>ui.hover='uv');
+uvCv.addEventListener('contextmenu',e=>e.preventDefault());
+uvCv.addEventListener('pointerdown',e=>{uvCv.setPointerCapture(e.pointerId);closeMenus();const p=mpos(e),d=s2d(p);
+  if(e.button===1){e.preventDefault();drag={kind:'pan',p,vx:view.x,vy:view.y};return}
+  if(e.button!==0)return;if(ui.mode==='spline'){splDown(e,p,d);return}
+  const add=e.ctrlKey||e.shiftKey||e.metaKey,items=selItems(),kind=ui.mode;
+  if(ui.tool==='edit'){
+    if(kind==='card'&&items.length>1){const gb=groupBox(items),he=hitEdge(gb,d);if(he){startDrag('gedge',p,d,last(items).id,{edge:he.l,gb});return}} // several cards: one bounding box
+    else{const he=edgeAt(items,d);if(he){startDrag('edge',p,d,he.item.id,{edge:he.l});return}}}
+  const cand=pickAt(d);
+  if(!cand.length){if((ui.tool==='rotate'||ui.tool==='scale')&&items.length&&!add){startDrag(ui.tool,p,d,last(items).id,{miss:true});return}
+    drag={kind:'marquee',p,d,add,base:add&&ui.sel.kind===kind?ui.sel.ids.slice():[]};return}
+  const cur=ui.sel.kind===kind?ui.sel.ids:[];let id=cand.find(i=>cur.includes(i));const was=id!=null;
+  if(!was){id=cand[0];setSel(kind,add?[...cur,id]:[id])}
+  startDrag(ui.tool==='rotate'?'rotate':ui.tool==='scale'?'scale':'move',p,d,id,{was,add,cand,id})});
+uvCv.addEventListener('pointermove',e=>{const p=mpos(e),d=s2d(p),[dw,dh]=docSize();
+  $('#coords').textContent=`U ${(d[0]/dw).toFixed(3)}  V ${(d[1]/dh).toFixed(3)}`;
+  if(!drag){let cur='default',he=null;
+    if(ui.mode==='spline'){const h=splHit(d);uvCv.style.cursor=h?(h.type==='curve'?'move':'pointer'):'default';return}
+    if(ui.tool==='edit'){const its=selItems();
+      if(ui.mode==='card'&&its.length>1){const g=hitEdge(groupBox(its),d);if(g){he={id:'group',l:g.l};cur=g.l[0]?'ew-resize':'ns-resize'}}
+      else{const r=edgeAt(its,d);if(r){he={id:r.item.id,l:r.l};let n=localToDocVec(r.item.get(),r.l[0],r.l[1]);if(r.item.kind==='strand')n=localToDocVec(r.item.c,n[0],n[1]);cur=Math.abs(n[0])>Math.abs(n[1])?'ew-resize':'ns-resize'}}}
+    if(!he&&pickAt(d).length)cur=ui.tool==='rotate'?'alias':ui.tool==='scale'?'nwse-resize':'move';
+    if((he&&he.id+he.l.join())!==(hoverEdge&&hoverEdge.id+hoverEdge.l.join())){hoverEdge=he;dirtyUV()}
+    uvCv.style.cursor=cur;return}
+  if(!drag.moved){if(Math.hypot(p[0]-drag.p[0],p[1]-drag.p[1])<3)return;drag.moved=true;if(!['pan','marquee','sempty'].includes(drag.kind))snap()}
+  const ddx=d[0]-(drag.d?drag.d[0]:0),ddy=d[1]-(drag.d?drag.d[1]:0);guides=[];
+  switch(drag.kind){
+    case 'pan':view.x=drag.vx+p[0]-drag.p[0];view.y=drag.vy+p[1]-drag.p[1];view.auto=false;dirtyUV();return;
+    case 'marquee':{drag.q=p;const x0=Math.min(d[0],drag.d[0]),x1=Math.max(d[0],drag.d[0]),y0=Math.min(d[1],drag.d[1]),y1=Math.max(d[1],drag.d[1]);
+      const hit=allIds(ui.mode).filter(id=>{const a=itemAABB(mkItem(ui.mode,id));return a[0]<=x1&&a[2]>=x0&&a[1]<=y1&&a[3]>=y0}),ids=uniq([...drag.base,...hit]);
+      ui.sel=ids.length?{kind:ui.mode,ids}:{kind:null,ids:[]};renderOutliner();dirtyUV();return}
+    case 'move':{let dx=ddx,dy=ddy;const P=drag.prim;
+      if(P.it.kind==='card'){const o=P.o,[hx,hy]=halfExt(o);let cx=o.cx+dx,cy=o.cy+dy,sx=null,sy=null;
+        for(const sg of [-1,1]){const vx=snapVal(cx+sg*hx,'x');if(vx!=null&&(sx==null||Math.abs(vx-sg*hx-cx)<Math.abs(sx.v-cx)))sx={v:vx-sg*hx,g:vx};const vy=snapVal(cy+sg*hy,'y');if(vy!=null&&(sy==null||Math.abs(vy-sg*hy-cy)<Math.abs(sy.v-cy)))sy={v:vy-sg*hy,g:vy}}
+        if(sx){cx=sx.v;guides.push({x:sx.g})}if(sy){cy=sy.v;guides.push({y:sy.g})}dx=cx-o.cx;dy=cy-o.cy}
+      for(const x of drag.items){const [lx,ly]=x.it.vec(dx,dy);if(x.it.spl){const L=x.it.L;L.pos=x.oL.pos+(lx*x.g.nx+ly*x.g.ny)/x.it.c.w;L.offV=x.oL.offV+(lx*x.g.tx+ly*x.g.ty)/x.g.total;continue}
+        const b=Object.assign({},x.o,{cx:x.o.cx+lx,cy:x.o.cy+ly});if(x.it.kind==='strand'&&ui.snapBorder)clampToCard(x.it.c,b);x.it.set(b)}break}
+    case 'rotate':{const P=drag.prim,ct=P.it.ctr(P.o),a0=Math.atan2(drag.d[1]-ct[1],drag.d[0]-ct[0]),a1=Math.atan2(d[1]-ct[1],d[0]-ct[0]);
+      let r=P.o.rot+(a1-a0)*180/Math.PI*P.it.sgn;if(ui.snapRot!==e.ctrlKey)r=Math.round(r/5)*5;const del=(r-P.o.rot)*P.it.sgn;
+      for(const x of drag.items){if(x.it.spl)continue;const b=Object.assign({},x.o,{rot:normRot(x.o.rot+del*x.it.sgn)});if(x.it.kind==='strand'&&ui.snapBorder)clampToCard(x.it.c,b);x.it.set(b)}break}
+    case 'scale':{const P=drag.prim,G=P.it.kind==='card'?drag.gb:null,ct=G?[G.cx,G.cy]:P.it.ctr(P.o),f=Math.hypot(d[0]-ct[0],d[1]-ct[1])/Math.max(.001,Math.hypot(drag.d[0]-ct[0],drag.d[1]-ct[1]));
+      for(const x of drag.items){if(x.it.spl){const L=x.it.L;L.spread=x.oL.spread*f;L.length=x.oL.length*f;L.ampK=x.oA*f;continue}
+        const b=Object.assign({},x.o,{w:Math.max(.01,x.o.w*f),h:Math.max(.01,x.o.h*f)});
+        if(x.it.kind==='strand'){x.it.L.ampK=x.oA*b.w/x.o.w;if(ui.snapBorder)clampToCard(x.it.c,b);x.it.set(b)}else{if(G){b.cx=G.cx+(x.o.cx-G.cx)*f;b.cy=G.cy+(x.o.cy-G.cy)*f}x.it.set(b);relock(x.it.c,x.oc)}}break}
+    case 'edge':{const P=drag.prim,o=P.o,[lx,ly]=drag.edge,[sx,sy]=P.it.vec(ddx,ddy),[ex,ey]=localDelta(o,sx,sy);let m=ex*lx+ey*ly;const sym=e.shiftKey;
+      if(P.it.kind==='card'){const n=localToDocVec(o,lx,ly),half=lx?o.w/2:o.h/2,mid=[o.cx+n[0]*half,o.cy+n[1]*half];
+        if(Math.abs(n[0])>.999){const vx=snapVal(mid[0]+n[0]*m,'x');if(vx!=null){m=(vx-mid[0])/n[0];guides.push({x:vx})}}else if(Math.abs(n[1])>.999){const vy=snapVal(mid[1]+n[1]*m,'y');if(vy!=null){m=(vy-mid[1])/n[1];guides.push({y:vy})}}}
+      else if(ui.snapBorder&&!o.rot){const c=P.it.c,lim=lx?[o.cx-o.w/2,c.w-(o.cx+o.w/2)]:[o.cy-o.h/2,c.h-(o.cy+o.h/2)],room=sym?Math.min(lim[0],lim[1]):(lx+ly>0?lim[1]:lim[0]);m=Math.min(m,Math.max(0,room))}
+      for(const x of drag.items){if(x.it.spl)continue;const ox=x.o,size=(lx?ox.w:ox.h)+(sym?2*m:m);if(size<.01)continue;const n=localToDocVec(ox,lx,ly),b=Object.assign({},ox);if(lx)b.w=size;else b.h=size;if(!sym){b.cx+=n[0]*m/2;b.cy+=n[1]*m/2}
+        x.it.set(b);if(x.it.kind==='card')relock(x.it.c,x.oc)}break}
+    case 'gedge':{ // several cards selected: the selection is resized as one bounding box
+      const gb=drag.gb,[lx,ly]=drag.edge,sg=lx||ly,sym=e.shiftKey;let m=(lx?ddx:ddy)*sg;
+      const e0=(lx?gb.cx:gb.cy)+sg*(lx?gb.w:gb.h)/2,sv=snapVal(e0+sg*m,lx?'x':'y');if(sv!=null){m=(sv-e0)*sg;guides.push(lx?{x:sv}:{y:sv})}
+      const s0=lx?gb.w:gb.h,s1=s0+(sym?2*m:m);if(s1<.02)break;const f=s1/s0,an=(lx?gb.cx:gb.cy)-(sym?0:sg*s0/2),fx=lx?f:1,fy=ly?f:1;
+      for(const x of drag.items){const o=x.o,a=o.rot*Math.PI/180,b=Object.assign({},o);if(lx)b.cx=an+(o.cx-an)*f;else b.cy=an+(o.cy-an)*f;
+        b.w=o.w*Math.hypot(Math.cos(a)*fx,Math.sin(a)*fy);b.h=o.h*Math.hypot(Math.sin(a)*fx,Math.cos(a)*fy);x.it.set(b);relock(x.it.c,x.oc)}break}
+    case 'sp':{const c=drag.c,[lx,ly]=localDelta(c,ddx,ddy);for(const i of ui.pts){const o=drag.o[i],q=drag.sp.pts[i];if(!o||!q)continue;q.u=o.u+lx/c.w;q.v=o.v+ly/c.h;if(ui.snapBorder){q.u=clamp(q.u,0,1);q.v=clamp(q.v,0,1)}}break}
+    case 'sh':{const c=drag.c,[lx,ly]=localDelta(c,ddx,ddy),o=drag.o[drag.i],q=drag.sp.pts[drag.i],out=drag.which==='hout',h0x=(out?o.ou:o.iu)*c.w,h0y=(out?o.ov:o.iv)*c.h;let hx=h0x+lx,hy=h0y+ly;
+      if(e.shiftKey){const l=Math.hypot(hx,hy)||1,l0=Math.hypot(h0x,h0y);hx*=l0/l;hy*=l0/l}                                  // Shift: rotate only
+      if(out){q.ou=hx/c.w;q.ov=hy/c.h}else{q.iu=hx/c.w;q.iv=hy/c.h}
+      if(e.altKey)q.corner=true;                                                                                            // Alt: break the tangent
+      if(!q.corner){const ox=(out?o.iu:o.ou)*c.w,oy=(out?o.iv:o.ov)*c.h,ol=Math.hypot(ox,oy),l=Math.hypot(hx,hy)||1;if(out){q.iu=-hx/l*ol/c.w;q.iv=-hy/l*ol/c.h}else{q.ou=-hx/l*ol/c.w;q.ov=-hy/l*ol/c.h}}
+      break}
+    case 'stan':{const c=drag.c,o0=drag.o[drag.i];if(!o0)break;const ct=clToDoc(c,[o0.u*c.w,o0.v*c.h]);
+      if(ui.tool==='rotate'){if(!drag.ref){drag.ref=true;if(Math.hypot(drag.d[0]-ct[0],drag.d[1]-ct[1])<10/view.s)drag.d=d}
+        let a=(Math.atan2(d[1]-ct[1],d[0]-ct[0])-Math.atan2(drag.d[1]-ct[1],drag.d[0]-ct[0]))*(c.mirror?-1:1);if(ui.snapRot!==e.ctrlKey)a=Math.round(a/(Math.PI/36))*(Math.PI/36);const cs=Math.cos(a),sn=Math.sin(a);
+        for(const i of ui.pts){const o=drag.o[i],q=drag.sp.pts[i];if(!o||!q)continue;for(const [ku,kv] of [['iu','iv'],['ou','ov']]){const x=o[ku]*c.w,y=o[kv]*c.h;q[ku]=(x*cs-y*sn)/c.w;q[kv]=(x*sn+y*cs)/c.h}}}
+      else{const f=Math.exp((p[0]-drag.p[0])/120);for(const i of ui.pts){const o=drag.o[i],q=drag.sp.pts[i];if(!o||!q)continue;q.iu=o.iu*f;q.iv=o.iv*f;q.ou=o.ou*f;q.ov=o.ov*f}}
+      break}
+    case 'smove':for(const x of drag.list){const [lx,ly]=localDelta(x.c,ddx,ddy);x.sp.pts.forEach((q,i)=>{q.u=x.o[i].u+lx/x.c.w;q.v=x.o[i].v+ly/x.c.h})}break;
+    case 'sxf':for(const x of drag.list){const c=x.c,n=x.o.length;let mx=0,my=0;for(const o of x.o){mx+=o.u*c.w;my+=o.v*c.h}mx/=n;my/=n;const ct=clToDoc(c,[mx,my]);let cs=1,sn=0,f=1;
+        if(ui.tool==='rotate'){let a=(Math.atan2(d[1]-ct[1],d[0]-ct[0])-Math.atan2(drag.d[1]-ct[1],drag.d[0]-ct[0]))*(c.mirror?-1:1);if(ui.snapRot!==e.ctrlKey)a=Math.round(a/(Math.PI/36))*(Math.PI/36);cs=Math.cos(a);sn=Math.sin(a)}
+        else f=Math.hypot(d[0]-ct[0],d[1]-ct[1])/Math.max(.001,Math.hypot(drag.d[0]-ct[0],drag.d[1]-ct[1]));
+        const R=(x_,y_)=>[(x_*cs-y_*sn)*f,(x_*sn+y_*cs)*f];
+        x.sp.pts.forEach((q,i)=>{const o=x.o[i],a=R(o.u*c.w-mx,o.v*c.h-my),b=R(o.iu*c.w,o.iv*c.h),g=R(o.ou*c.w,o.ov*c.h);q.u=(mx+a[0])/c.w;q.v=(my+a[1])/c.h;q.iu=b[0]/c.w;q.iv=b[1]/c.h;q.ou=g[0]/c.w;q.ov=g[1]/c.h})}break;
+    default:return}
+  dirty()});
+uvCv.addEventListener('pointerup',e=>{if(!drag)return;const g=drag;drag=null;guides=[];
+  if(SPLK.has(g.kind)){if(!g.moved){if(g.kind==='sempty'||g.miss){if(ui.pts.length)ui.pts=[];else{setSel(null);return}}else if(g.kind==='sp'&&g.was&&!g.add&&ui.pts.length>1)ui.pts=[g.i]}
+    renderProps();renderOutliner();dirty();return}
+  if(g.kind==='marquee'){if(g.moved)setSel(ui.mode,ui.sel.ids);else if(!g.add)setSel(null)}
+  else if(!g.moved){
+    if(g.miss)setSel(null);
+    else if(g.was){const cur=ui.sel.ids;
+      if(g.add)setSel(ui.sel.kind,cur.filter(i=>i!==g.id));                 // Ctrl+click on a selected item removes it
+      else if(cur.length>1)setSel(ui.sel.kind,[g.id]);                       // click inside a multi selection reduces to that item
+      else if(g.cand.length>1)setSel(ui.sel.kind,[g.cand[(g.cand.indexOf(g.id)+1)%g.cand.length]])}} // click again: next item underneath
+  else if(g.kind!=='pan'){renderProps();renderOutliner()}
+  dirty()});
+uvCv.addEventListener('wheel',e=>{e.preventDefault();const p=mpos(e),d=s2d(p),f=Math.exp(-e.deltaY*.0015);view.s=clamp(view.s*f,20,20000);view.x=p[0]-d[0]*view.s;view.y=p[1]-d[1]*view.s;view.auto=false;dirtyUV()},{passive:false});
+uvCv.addEventListener('dblclick',e=>{if(ui.mode!=='spline')return;const h=splHit(s2d(mpos(e))),pr=primSpl();if(!h||h.type!=='curve'||!pr||h.sp!==pr.sp)return;
+  snap();ui.pts=[splInsert(pr.c,pr.sp,h.near.seg,h.near.t)];refresh()}); // double-click on the curve: add a point without changing the shape
+/* presets dropped onto the UV-Space */
+function dropTargetAt(d){if(ui.mode==='strand'){const s=pickAt(d,'strand');if(s.length)return {kind:'strand',id:s[0]}}const c=pickAt(d,'card');return c.length?{kind:'card',id:c[0]}:null}
+uvCv.addEventListener('dragover',e=>{if(!dnd||dnd.type==='row')return;e.preventDefault();e.dataTransfer.dropEffect='copy';const t=dropTargetAt(s2d(mpos(e)));if(JSON.stringify(t)!==JSON.stringify(ui.dropHi)){ui.dropHi=t;dirtyUV()}});
+uvCv.addEventListener('dragleave',()=>{if(ui.dropHi){ui.dropHi=null;dirtyUV()}});
+uvCv.addEventListener('drop',e=>{if(!dnd||dnd.type==='row')return;e.preventDefault();const t=dropTargetAt(s2d(mpos(e)));ui.dropHi=null;if(t)applyPreset(dnd,t);else toast('Drop the preset onto a card or a strand.');dnd=null});
+
+/* ============================================================ 3D viewport (WebGL) */
+const glCv=$('#gl');let gl=null,prog=null,loc={},hairTex=null,texTimer=0;
+const CAM0={yaw:.6,pitch:.12,dist:6.4,t:[0,-.75,0]},cam=clone(CAM0);
+const texCv=document.createElement('canvas'),texCtx=texCv.getContext('2d');
+const SCENE=buildScene();for(const m of SCENE)ui.meshVis[m.id]=true;
+
+function buildScene(){
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l]};
+  const mk=(id,name,kind,color)=>({id,name,kind,color,P:[],N:[],U:[],I:[],islands:[]});
+  const head=mk('head','SM_Head','solid',[.60,.58,.56]);
+  {const nu=32,nv=20;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const a=i/nu*6.2832,e=(j/nv-.5)*3.1416,x=Math.cos(e)*Math.sin(a),y=Math.sin(e),z=Math.cos(e)*Math.cos(a);head.P.push(x*.85,y*1.05,z*.95);head.N.push(x/.85,y/1.05,z/.95);head.U.push(i/nu,1-j/nv)}
+   for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;head.I.push(a,a+1,a+nu+1,a+1,a+nu+2,a+nu+1)}
+   const base=head.P.length/3,nc=20;for(let j=0;j<=1;j++)for(let i=0;i<=nc;i++){const a=i/nc*6.2832;head.P.push(Math.sin(a)*.36,-.75-j*1.5,Math.cos(a)*.36-.06);head.N.push(Math.sin(a),0,Math.cos(a));head.U.push(i/nc,j)}
+   for(let i=0;i<nc;i++){const a=base+i;head.I.push(a,a+1,a+nc+1,a+1,a+nc+2,a+nc+1)}}
+  function ribbonMesh(M,az,R,e0,e1,hang,width,isl){const sa=Math.sin(az),ca=Math.cos(az),pts=[],nA=7;
+    for(let i=0;i<=nA;i++){const e=e0+(e1-e0)*i/nA;pts.push([.85*R*Math.cos(e)*sa,1.05*R*Math.sin(e),.95*R*Math.cos(e)*ca])}
+    const lastP=pts[nA],nH=hang>0?6:0;for(let i=1;i<=nH;i++){const f=i/nH;pts.push([lastP[0]+sa*.12*f*f*hang,lastP[1]-hang*f,lastP[2]+ca*.12*f*f*hang])}
+    const len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(...sub(pts[i],pts[i-1])));const tot=len[len.length-1],wd=[ca,0,-sa],base=M.P.length/3,I=ISL[isl];
+    for(let i=0;i<pts.length;i++){const tg=nrm(sub(pts[Math.min(i+1,pts.length-1)],pts[Math.max(i-1,0)]));let n=nrm(cross(tg,wd));if(n[0]*sa+n[2]*ca<0&&n[1]<0)n=[-n[0],-n[1],-n[2]];const t=len[i]/tot;
+      for(const s of [0,1]){const o=(s-.5)*width;M.P.push(pts[i][0]+wd[0]*o,pts[i][1],pts[i][2]+wd[2]*o);M.N.push(...n);const uv=cardToDoc(I,s,t);M.U.push(uv[0]/2,uv[1])}}
+    for(let i=0;i<pts.length-1;i++){const a=base+i*2;M.I.push(a,a+1,a+2,a+1,a+3,a+2)}if(!M.islands.includes(isl))M.islands.push(isl)}
+  const D=Math.PI/180,back=mk('hair_back','Hair_Long_Back','hair'),sides=mk('hair_sides','Hair_Long_Sides','hair'),fringe=mk('hair_fringe','Hair_Fringe','hair'),fly=mk('hair_fly','Hair_Flyaways','hair');
+  let k=0;const cyc=[0,1,2,0,1,3,2,1,0];
+  for(let az=104;az<=256;az+=10){ribbonMesh(back,az*D,1.03,1.42,-.2,1.75,.36,cyc[k++%cyc.length]);ribbonMesh(back,(az+5)*D,1.075,1.05,-.25,1.6,.36,cyc[k++%cyc.length])}
+  for(const sg of [1,-1])for(let a=52;a<=98;a+=11){ribbonMesh(sides,sg*a*D,1.03,1.42,-.2,1.7,.36,[1,2,0][k++%3]);ribbonMesh(sides,sg*(a+5)*D,1.075,1.0,-.25,1.5,.36,[2,1][k++%2])}
+  for(let az=-44;az<=44;az+=11)ribbonMesh(fringe,az*D,1.04,1.46,.5,.14,.3,4+(k++%2));
+  for(const az of [30,75,128,170,214,262,300,338])ribbonMesh(fly,az*D,1.13,1.25,.15,.25,.3,6+(k++%2));
+  return [head,back,sides,fringe,fly]}
+
+function initGL(){
+  gl=glCv.getContext('webgl',{antialias:true,alpha:false});
+  if(!gl){$('#glWrap').insertAdjacentHTML('beforeend','<div class="empty" style="position:absolute;inset:0;padding-top:40%">WebGL not available – 3D preview disabled in this mockup.</div>');return}
+  const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec2 aUV;uniform mat4 uMVP;varying vec3 vN;varying vec2 vUV;void main(){vN=aN;vUV=aUV;gl_Position=uMVP*vec4(aP,1.0);}`;
+  const fs=`precision mediump float;varying vec3 vN;varying vec2 vUV;uniform sampler2D uT;uniform vec4 uC;uniform float uMode;uniform float uUnlit;uniform float uSpec;uniform vec3 uL;uniform vec3 uH;uniform vec3 uTint;
+  void main(){vec3 n=normalize(vN);float l=0.42+0.62*abs(dot(n,uL));
+   if(uMode>1.5){if(uMode>2.5){if(texture2D(uT,vUV).a<0.25)discard;}gl_FragColor=uC;return;}
+   if(uMode>0.5){vec4 t=texture2D(uT,vUV);if(t.a<0.04)discard;float s=pow(abs(dot(n,uH)),40.0)*uSpec;gl_FragColor=vec4(mix(t.rgb*l*1.3+vec3(s),t.rgb,uUnlit)+uTint,clamp(t.a*1.7,0.0,1.0));}
+   else gl_FragColor=vec4(uC.rgb*l+uTint,1.0);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+  for(const n of ['uMVP','uT','uC','uMode','uUnlit','uSpec','uL','uH','uTint'])loc[n]=gl.getUniformLocation(prog,n);for(const n of ['aP','aN','aUV'])loc[n]=gl.getAttribLocation(prog,n);
+  for(const m of SCENE){const b=a=>{const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return o};
+    m.bP=b(m.P);m.bN=b(m.N);m.bU=b(m.U);m.bI=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.bI);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.I),gl.STATIC_DRAW)}
+  hairTex=gl.createTexture();gl.enable(gl.DEPTH_TEST);updateHairTexture()}
+
+function updateHairTexture(){if(!gl)return;const [dw,dh]=docSize(),W=dw>=dh?2048:Math.round(2048*dw/dh),H=dw>=dh?Math.round(2048*dh/dw):2048;
+  if(texCv.width!==W||texCv.height!==H){texCv.width=W;texCv.height=H}
+  texCtx.setTransform(1,0,0,1,0,0);texCtx.clearRect(0,0,W,H);texCtx.setTransform(W/dw,0,0,H/dh,0,0);
+  const s0=stat.splines,s1=stat.segs;drawCards(texCtx,{channel:ui.channel,quality:ui.quality,ppu:W/dw,minPx:1.5});stat.splines=s0;stat.segs=s1;
+  gl.bindTexture(gl.TEXTURE_2D,hairTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texCv);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);need.gl=true;schedule()}
+function scheduleTex(){if(ui.view==='uv')return;clearTimeout(texTimer);texTimer=setTimeout(updateHairTexture,90)}
+
+function mvpMatrix(){const w=glCv.width,h=glCv.height,f=1/Math.tan(.3),n=.1,fa=60,asp=w/h;
+  const P=[f/asp,0,0,0,0,f,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];
+  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),z=[cp*sy,sp,cp*cy],e=[cam.t[0]+z[0]*cam.dist,cam.t[1]+z[1]*cam.dist,cam.t[2]+z[2]*cam.dist];
+  const x=[cy,0,-sy],y=[-sp*sy,cp,-sp*cy],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1],o=new Float32Array(16);
+  for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+r]*V[c*4+k];o[c*4+r]=s}
+  const L=[z[0]+x[0]*.4+y[0]*.5,z[1]+x[1]*.4+y[1]*.5,z[2]+x[2]*.4+y[2]*.5],ll=Math.hypot(...L),Ln=[L[0]/ll,L[1]/ll,L[2]/ll],Hh=[Ln[0]+z[0],Ln[1]+z[1],Ln[2]+z[2]],hl=Math.hypot(...Hh);
+  return {m:o,L:Ln,H:[Hh[0]/hl,Hh[1]/hl,Hh[2]/hl]}}
+function render3D(pick){if(!gl)return null;fit(glCv);gl.viewport(0,0,glCv.width,glCv.height);gl.clearColor(pick?0:.17,pick?0:.17,pick?0:.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const {m,L,H}=mvpMatrix();gl.uniformMatrix4fv(loc.uMVP,false,m);gl.uniform3fv(loc.uL,L);gl.uniform3fv(loc.uH,H);gl.uniform1i(loc.uT,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,hairTex);
+  gl.uniform1f(loc.uUnlit,ui.channel==='shaded'?0:1);gl.uniform1f(loc.uSpec,.3);
+  if(pick)gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);else gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  SCENE.forEach((me,i)=>{if(!ui.meshVis[me.id])return;const hair=me.kind==='hair';
+    gl.uniform1f(loc.uMode,pick?(hair?3:2):(hair?1:0));gl.uniform4fv(loc.uC,pick?[(i+1)/255,0,0,1]:[...(me.color||[1,1,1]),1]);
+    gl.uniform3fv(loc.uTint,!pick&&ui.selMeshes.includes(me.id)?[.03,.11,.05]:[0,0,0]);
+    const at=(b,l,n)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
+    at(me.bP,loc.aP,3);at(me.bN,loc.aN,3);at(me.bU,loc.aUV,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,me.bI);gl.drawElements(gl.TRIANGLES,me.I.length,gl.UNSIGNED_SHORT,0)});
+  $('#glLabel').textContent=`3D · ${DISP.find(c=>c[0]===ui.channel)[1]} · drag: orbit · MMB: pan · click: select mesh (Ctrl: add)`;return true}
+function pick3D(x,y){if(!render3D(true))return null;const d=devicePixelRatio||1,px=new Uint8Array(4);gl.readPixels(Math.round(x*d),glCv.height-Math.round(y*d)-1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);render3D(false);return px[0]?SCENE[px[0]-1]:null}
+function toggleIn(arr,id){return arr.includes(id)?arr.filter(i=>i!==id):[...arr,id]}
+{let g=null;
+ glCv.addEventListener('pointerenter',()=>ui.hover='3d');glCv.addEventListener('contextmenu',e=>e.preventDefault());
+ glCv.addEventListener('pointerdown',e=>{glCv.setPointerCapture(e.pointerId);closeMenus();if(e.button===1)e.preventDefault();g={b:e.button,x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch,t:[...cam.t],moved:false}});
+ glCv.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<3)return;g.moved=true;
+   if(g.b===0){cam.yaw=g.yaw-dx*.008;cam.pitch=clamp(g.pitch+dy*.008,-1.5,1.5)}
+   else if(g.b===1){const k=cam.dist*.0011,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);cam.t=[g.t[0]-dx*k*cy+dy*k*(-sp*sy),g.t[1]+dy*k*cp,g.t[2]+dx*k*sy+dy*k*(-sp*cy)]}
+   need.gl=true;schedule()});
+ glCv.addEventListener('pointerup',e=>{if(g&&!g.moved&&g.b===0){const r=glCv.getBoundingClientRect(),m=pick3D(e.clientX-r.left,e.clientY-r.top),add=e.ctrlKey||e.shiftKey||e.metaKey;
+   if(m)ui.selMeshes=add?toggleIn(ui.selMeshes,m.id):[m.id];else if(!add)ui.selMeshes=[];ui.focus='mesh';renderMeshes();dirty()}g=null});
+ glCv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=clamp(cam.dist*Math.exp(e.deltaY*.0012),1.5,30);need.gl=true;schedule()},{passive:false})}
+
+/* ============================================================ render scheduling + layout */
+const need={uv:true,gl:true};let raf=0;
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(need.uv&&ui.view!=='3d'){need.uv=false;drawUV()}if(need.gl&&ui.view!=='uv'){need.gl=false;render3D(false)}})}
+function dirtyUV(){need.uv=true;schedule()}
+function dirty(){need.uv=true;need.gl=true;scheduleTex();schedule()}
+function applyView(){const v=ui.view,uw=$('#uvWrap');uw.style.display=v==='3d'?'none':'';$('#glPane').style.display=v==='uv'?'none':'';$('#splitter').style.display=v==='split'?'':'none';
+  uw.style.flex=v==='split'?`0 0 calc(${(ui.split*100).toFixed(2)}% - 3px)`:'';$('#meshPanel').classList.toggle('col',!ui.meshPanel);$('#meshTog').textContent=ui.meshPanel?'◂':'▸'}
+function refresh(){applyView();renderOutliner();renderMeshes();renderTabs();renderProps();syncToolbar();dirty()}
+{const ro=new ResizeObserver(()=>{if(view.auto&&view.rect&&ui.view!=='3d')frameRect(...view.rect);need.uv=need.gl=true;schedule()});ro.observe($('#uvWrap'));ro.observe($('#glWrap'))}
+{const sp=$('#splitter');let on=false;
+ sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);on=true;sp.classList.add('drag');e.preventDefault()});
+ sp.addEventListener('pointermove',e=>{if(!on)return;const r=$('#views').getBoundingClientRect();ui.split=clamp((e.clientX-r.left)/r.width,.15,.85);applyView()});
+ sp.addEventListener('pointerup',()=>{on=false;sp.classList.remove('drag')});
+ sp.addEventListener('dblclick',()=>{ui.split=.5;applyView()})}
+
+/* ============================================================ outliner */
+const EYE='<svg viewBox="0 0 16 16" width="16" height="14"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2.1" fill="currentColor"/></svg>';
+const EYEOFF='<svg viewBox="0 0 16 16" width="16" height="14"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 13L13 3" stroke="currentColor" stroke-width="1.4"/></svg>';
+const LOCK='<svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.3" y="5.4" width="7.4" height="5.2" rx="1" fill="currentColor"/><path d="M4 5.4V4a2 2 0 0 1 4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+const UNLOCK='<svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.3" y="5.4" width="7.4" height="5.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4 5.4V4a2 2 0 0 1 3.7-1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+const ICON={card:'▭',strand:'≋',mod:'ƒ',mesh:'◆',spline:'∿'};
+function row(o){return `<div class="row ${o.sel?'sel':''} ${o.act?'act':''} ${o.dim?'dim':''}" style="padding-left:${6+o.lvl*14}px" data-kind="${o.kind}" data-id="${o.id}"${o.drag?' draggable="true"':''}><span class="tw">${o.kids?(o.open?'▾':'▸'):''}</span><span class="eye ${o.vis?'':'off'}" title="Show / hide (H)">${o.vis?EYE:EYEOFF}</span>${o.kind==='strand'&&o.lock!=null?`<span class="lk ${o.lock?'on':''}" title="${o.lock?'Locked: keeps its size and shape when the card is resized':'Unlocked: scales with the card'}">${o.lock?LOCK:UNLOCK}</span>`:''}<span class="ic ${o.kind}">${ICON[o.kind]}</span><span class="nm">${esc(o.name)}</span><span class="ex">${o.extra||''}</span></div>`}
+function renderOutliner(){let h='';const s=ui.sel,ids=new Set(s.ids),par=new Set(s.kind==='card'?[]:selCards().map(c=>c.id)),parS=new Set(s.kind==='spline'?[]:selSplines().map(x=>x.id));
+  const strandRows=(c,sp,lvl)=>{for(const L of (sp||c).strands){const dim=!c.visible||!!(sp&&!sp.visible)||!L.visible;
+      h+=row({lvl,kind:'strand',id:L.id,open:L.open,vis:L.visible,lock:sp?null:!!L.lock,name:L.name,sel:s.kind==='strand'&&ids.has(L.id),kids:L.mods.length,dim,extra:L.count,drag:true});
+      if(L.open)for(const m of L.mods)h+=row({lvl:lvl+1,kind:'mod',id:m.id,vis:m.visible,name:MODS[m.type].label,sel:s.kind==='mod'&&ids.has(m.id),dim:dim||!m.visible})}};
+  for(const c of state.cards){
+    h+=row({lvl:0,kind:'card',id:c.id,open:c.open,vis:c.visible,name:c.name,sel:s.kind==='card'&&ids.has(c.id),act:par.has(c.id),kids:c.strands.length+c.splines.length,dim:!c.visible,extra:'Root '+rootArrow(c)});
+    if(c.open){strandRows(c,null,1);
+      for(const sp of c.splines){h+=row({lvl:1,kind:'spline',id:sp.id,open:sp.open,vis:sp.visible,name:sp.name,sel:s.kind==='spline'&&ids.has(sp.id),act:parS.has(sp.id),kids:sp.strands.length,dim:!c.visible||!sp.visible,extra:sp.pts.length+' pts'});
+        if(sp.open)strandRows(c,sp,2)}}}
+  $('#tree').innerHTML=h||'<div class="empty">No cards yet.<br>Use “+ Card”.</div>';
+  $('#btnAddStrand').disabled=!primCard();$('#btnAddSpline').disabled=!primCard();$('#addMod').disabled=!selStrands().length}
+function renderMeshes(){$('#meshFile').textContent=state.scene.meshFile;$('#meshFile').title=state.scene.meshFile+' – drag & drop an FBX / glTF into the viewport to replace it';
+  $('#meshList').innerHTML=SCENE.map(m=>row({lvl:0,kind:'mesh',id:m.id,vis:ui.meshVis[m.id],name:m.name,sel:ui.selMeshes.includes(m.id),dim:!ui.meshVis[m.id],extra:(m.I.length/3).toLocaleString()})).join('')}
+function rangeIds(el,kind,from,to){const rows=$$(`.row[data-kind="${kind}"]`,el).map(x=>x.dataset.id),a=rows.indexOf(from),b=rows.indexOf(to);if(a<0||b<0)return [to];const r=rows.slice(Math.min(a,b),Math.max(a,b)+1);if(a>b)r.reverse();return r}
+const tree=$('#tree');
+tree.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r||e.target.tagName==='INPUT')return;const {kind,id}=r.dataset,o=objOf(kind,id);if(!o)return;
+  if(e.target.closest('.eye')){snap();o.visible=!o.visible;refresh();return}
+  if(e.target.closest('.lk')){snap();o.lock=!o.lock;refresh();return}
+  if(e.target.closest('.tw')){o.open=!o.open;renderOutliner();return}
+  if(e.detail>=2){startRename(kind,id);return} // second click of a double-click: rename (the row is rebuilt after the first click, so a dblclick listener would never fire)
+  const cur=ui.sel.kind===kind?ui.sel.ids:[];
+  if(e.shiftKey&&cur.length){const rng=rangeIds(tree,kind,ui.anchor||last(cur),id);setSel(kind,[...cur.filter(i=>!rng.includes(i)),...rng]);return}
+  ui.anchor=id;
+  if(e.ctrlKey||e.metaKey){setSel(kind,toggleIn(cur,id));return}
+  setSel(kind,[id])});
+function startRename(kind,id){const o=objOf(kind,id);if(!o||kind==='mod')return;renderOutliner();const r=$(`.row[data-kind="${kind}"][data-id="${id}"]`,tree);if(!r)return;
+  const nm=$('.nm',r);nm.innerHTML=`<input type="text" value="${esc(o.name)}">`;const inp=$('input',nm);inp.focus();inp.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==o.name){snap();o.name=v}refresh()};
+  inp.onblur=()=>fin(true);inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')fin(true);else if(ev.key==='Escape')fin(false)}}
+function clearRowDrop(){for(const x of $$('.row.drop'))x.classList.remove('drop')}
+/* strand rows can be dragged onto a custom spline (the strand then follows it), onto a card or next to another strand */
+function moveStrands(ids,kind,id){let c,sp=null;if(kind==='card')c=findCard(id);else if(kind==='spline'){const r=findSpline(id);c=r.c;sp=r.sp}else{if(ids.includes(id))return;const r=findStrand(id);c=r.c;sp=r.sp}
+  snap();const moved=[];for(const sid of ids){const r=findStrand(sid);if(!r)continue;r.list.splice(r.list.indexOf(r.L),1);if(sp&&r.sp!==sp)Object.assign(r.L,{pos:.5,rot:0,lock:false});moved.push(r.L)}
+  const list=sp?sp.strands:c.strands;let at=list.length;if(kind==='strand'){const t=list.findIndex(L=>L.id===id);if(t>=0)at=t+1}list.splice(at,0,...moved);c.open=true;if(sp)sp.open=true;
+  setSel('strand',moved.map(L=>L.id));toast(`${moved.length} strand${moved.length>1?'s':''} moved ${sp?'onto “'+sp.name+'” – '+(moved.length>1?'they follow':'it follows')+' the spline now':'into “'+c.name+'”'}.`)}
+tree.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.row');if(!r||r.dataset.kind!=='strand')return;const id=r.dataset.id;
+  dnd={type:'row',ids:ui.sel.kind==='strand'&&ui.sel.ids.includes(id)?ui.sel.ids.slice():[id]};e.dataTransfer.setData('text/plain','fhs-row');e.dataTransfer.effectAllowed='move'});
+tree.addEventListener('dragend',()=>{dnd=null;clearRowDrop()});
+tree.addEventListener('dragover',e=>{if(!dnd)return;const r=e.target.closest('.row');clearRowDrop();if(!r)return;if(dnd.type==='row'&&!['card','spline','strand'].includes(r.dataset.kind))return;e.preventDefault();e.dataTransfer.dropEffect=dnd.type==='row'?'move':'copy';r.classList.add('drop')});
+tree.addEventListener('dragleave',clearRowDrop);
+tree.addEventListener('drop',e=>{if(!dnd)return;e.preventDefault();clearRowDrop();const r=e.target.closest('.row');if(!r)return;let {kind,id}=r.dataset;const dn=dnd;dnd=null;
+  if(dn.type==='row'){if(['card','spline','strand'].includes(kind))moveStrands(dn.ids,kind,id);return}
+  if(kind==='mod'){kind='strand';id=findModRef(id).L.id}applyPreset(dn,{kind,id})});
+$('#meshList').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id,cur=ui.selMeshes;
+  if(e.target.closest('.eye'))ui.meshVis[id]=!ui.meshVis[id];
+  else{if(e.shiftKey&&cur.length){const rng=rangeIds($('#meshList'),'mesh',ui.meshAnchor||last(cur),id);ui.selMeshes=[...cur.filter(i=>!rng.includes(i)),...rng]}
+    else if(e.ctrlKey||e.metaKey){ui.selMeshes=toggleIn(cur,id);ui.meshAnchor=id}
+    else{ui.selMeshes=cur.length===1&&cur[0]===id?[]:[id];ui.meshAnchor=id}
+    ui.focus='mesh'}
+  renderMeshes();dirty()});
+$('#addMod').innerHTML='<option value="">+ Mod</option>'+Object.entries(MODS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+function addModTo(type){const Ls=selStrands();if(!type||!Ls.length)return;snap();const ids=[];for(const L of Ls){const m=newMod(type);L.mods.push(m);L.open=true;ids.push(m.id)}setSel('mod',ids)}
+$('#addMod').addEventListener('change',e=>{const t=e.target.value;e.target.value='';addModTo(t)});
+
+/* ============================================================ presets, clipboard */
+function applyPreset(dn,t){const inSel=ui.sel.kind===t.kind&&ui.sel.ids.includes(t.id);
+  if(dn.type==='color'){const p=lib.colors[dn.i];if(!p)return;let Ls;
+    if(t.kind==='card')Ls=(inSel?selCards():[findCard(t.id)]).flatMap(allStrands);else if(t.kind==='spline')Ls=(inSel?selSplines():[findSpline(t.id).sp]).flatMap(x=>x.strands);else Ls=inSel?selStrands():[findStrand(t.id).L];
+    if(!Ls.length)return toast('There are no strands yet.');snap();for(const L of Ls)Object.assign(L,p.v);refresh();toast(`Colour “${p.name}” applied to ${Ls.length} strand${Ls.length>1?'s':''}.`)}
+  else{const p=lib.strands[dn.i];if(!p)return;const mods=()=>p.v.mods.map(m=>{const {id,...rest}=m;return newMod(m.type,rest)}),shape=()=>{const o={};for(const k of SHAPEKEYS)if(p.v[k]!=null)o[k]=clone(p.v[k]);return o};snap();
+    if(t.kind==='strand'){const Ls=inSel?selStrands():[findStrand(t.id).L];for(const L of Ls){Object.assign(L,shape());L.mods=mods()}refresh();toast(`Strand preset “${p.name}” applied to ${Ls.length} strand${Ls.length>1?'s':''} (placement and colour kept).`)}
+    else{const onSpl=t.kind==='spline',hosts=onSpl?(inSel?selSplines():[findSpline(t.id).sp]):(inSel?selCards():[findCard(t.id)]),ids=[];
+      for(const hst of hosts){const L=newStrand(p.name,Object.assign(shape(),{mods:mods()},onSpl?{spread:.25}:{}));hst.strands.push(L);hst.open=true;ids.push(L.id)}
+      setSel('strand',ids);toast(`Strand preset “${p.name}” added as a new strand to ${hosts.length} ${onSpl?'spline':'card'}${hosts.length>1?'s':''}.`)}}}
+const KINDNAME={card:'card',strand:'strand',mod:'modifier',spline:'custom spline'};
+function doCopy(quiet){const s=ui.sel;if(!s.kind){toast('Nothing selected.');return false}const objs=s.ids.map(i=>objOf(s.kind,i)).filter(Boolean);clip={kind:s.kind,items:clone(objs)};if(!quiet)toast(`Copied ${objs.length} ${KINDNAME[s.kind]}${objs.length>1?'s':''}.`);return true}
+function doPaste(){if(!clip)return toast('Clipboard is empty – copy a card, spline, strand or modifier first (Ctrl+C).');const ids=[],n=clip.items.length,k=ui.sel.kind;
+  if(clip.kind==='mod'){const Ls=selStrands();if(!Ls.length)return toast('Select the strand(s) the modifier should be pasted into.');snap();for(const L of Ls){for(const m of clip.items){const x=reid(clone(m));L.mods.push(x);ids.push(x.id)}L.open=true}setSel('mod',ids);toast(`Pasted ${n} modifier${n>1?'s':''} into ${Ls.length} strand${Ls.length>1?'s':''}.`)}
+  else if(clip.kind==='strand'){const hosts=k==='spline'?selSplines():k==='strand'||k==='mod'?uniq(selStrands().map(L=>{const r=findStrand(L.id);return r.sp||r.c})):selCards();
+    if(!hosts.length)return toast('Select the card(s) or custom spline(s) the strand should be pasted into.');snap();
+    for(const hst of hosts){for(const L of clip.items){const x=reid(clone(L));if(hst.pts)Object.assign(x,{rot:0,lock:false});hst.strands.push(x);ids.push(x.id)}hst.open=true}
+    setSel('strand',ids);toast(`Pasted ${n} strand${n>1?'s':''} into ${hosts.length} ${hosts[0].pts?'spline':'card'}${hosts.length>1?'s':''}.`)}
+  else if(clip.kind==='spline'){const cs=selCards();if(!cs.length)return toast('Select the card(s) the custom spline should be pasted into.');snap();for(const c of cs){for(const sp of clip.items){const x=reid(clone(sp));c.splines.push(x);ids.push(x.id)}c.open=true}setSel('spline',ids);toast(`Pasted ${n} custom spline${n>1?'s':''} into ${cs.length} card${cs.length>1?'s':''}.`)}
+  else{snap();for(const c of clip.items){const x=reid(clone(c));x.name+='_copy';x.cx+=.04;x.cy+=.04;state.cards.push(x);ids.push(x.id)}setSel('card',ids);toast(`Pasted ${ids.length} card${ids.length>1?'s':''}.`)}}
+
+/* ============================================================ properties */
+const TABS=[['doc','Doc'],['card','Card'],['spline','Spline'],['strand','Strand'],['mods','Mods'],['color','Color'],['bake','Bake']];
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ui.tab=b.dataset.tab;renderTabs();renderProps()}});
+const VIRT={uvx:{get:c=>c.cx/docSize()[0],set:(c,v)=>c.cx=v*docSize()[0]},uvy:{get:c=>c.cy/docSize()[1],set:(c,v)=>c.cy=v*docSize()[1]},
+ /* tangent of a spline point: angle in degrees (90° = along the card towards the tip), handle lengths in card lengths */
+ tAng:{get:q=>{const c=primSpl().c;let x=q.ou*c.w,y=q.ov*c.h;if(!x&&!y){x=-q.iu*c.w;y=-q.iv*c.h}return Math.round(Math.atan2(y,x)*1800/Math.PI)/10},
+   set(q,v){const c=primSpl().c,a=v*Math.PI/180,lo=Math.hypot(q.ou*c.w,q.ov*c.h),li=Math.hypot(q.iu*c.w,q.iv*c.h);q.ou=Math.cos(a)*lo/c.w;q.ov=Math.sin(a)*lo/c.h;if(!q.corner){q.iu=-Math.cos(a)*li/c.w;q.iv=-Math.sin(a)*li/c.h}}},
+ tOut:{get:q=>{const c=primSpl().c;return Math.hypot(q.ou*c.w,q.ov*c.h)/c.h},set(q,v){const c=primSpl().c;let x=q.ou*c.w,y=q.ov*c.h,l=Math.hypot(x,y);if(l<1e-9){x=-q.iu*c.w;y=-q.iv*c.h;l=Math.hypot(x,y)}if(l<1e-9){x=0;y=1;l=1}q.ou=x/l*v*c.h/c.w;q.ov=y/l*v}},
+ tIn:{get:q=>{const c=primSpl().c;return Math.hypot(q.iu*c.w,q.iv*c.h)/c.h},set(q,v){const c=primSpl().c;let x=q.iu*c.w,y=q.iv*c.h,l=Math.hypot(x,y);if(l<1e-9){x=-q.ou*c.w;y=-q.ov*c.h;l=Math.hypot(x,y)}if(l<1e-9){x=0;y=-1;l=1}q.iu=x/l*v*c.h/c.w;q.iv=y/l*v}}};
+function tgts(t){switch(t){case 'doc':return [state.doc];case 'bake':return [state.bake];case 'bakech':return [state.bake.ch];case 'bakesfx':return [state.bake.suffix];case 'ui':return [ui];
+  case 'card':return selCards();case 'strand':return selStrands();case 'color':return colorTargets();case 'spline':return ui.sel.kind==='spline'?selSplines():[];
+  case 'pt':{const pr=primSpl();return pr?ui.pts.map(i=>pr.sp.pts[i]).filter(Boolean):[]}}
+  if(t.startsWith('mod:')){const r=findModRef(t.slice(4));return r?[r.m]:[]}return []}
+const tgt=t=>last(tgts(t));
+const getv=(o,k)=>VIRT[k]?VIRT[k].get(o):o[k],setv=(o,k,v)=>{if(VIRT[k])VIRT[k].set(o,v);else o[k]=v};
+/* value slider: relative drag – slow movement = fine steps, fast movement = large steps */
+const slX=new WeakMap(); // typed values above the slider maximum extend the slider range of that object
+function effMax(o,k,max){const m=slX.get(o),v=+getv(o,k);return Math.max(max,m&&m[k]!=null?m[k]:max,isNaN(v)?max:v)}
+function S(t,k,label,min,max,step,hint){const o=tgt(t),v=getv(o,k),e=effMax(o,k,max),f=clamp((v-min)/(e-min),0,1)*100;return `<div class="f" title="${hint||''}"><label>${label}</label><div class="sl" data-t="${t}" data-k="${k}" data-min="${min}" data-max="${e}" data-dmax="${max}" data-step="${step}"><i style="width:${f}%"></i></div><input type="number" class="num" data-t="${t}" data-k="${k}" data-min="${min}" step="${step}" value="${fmt(v,step)}"></div>`}
+function SEG(t,k,opts,num){const v=getv(tgt(t),k);return `<div class="seg" data-t="${t}" data-k="${k}" ${num?'data-num="1"':''}>${opts.map(([val,lab])=>`<button class="${String(v)===String(val)?'on':''}" data-v="${val}">${lab}</button>`).join('')}</div>`}
+const F=(label,html,hint)=>`<div class="f" title="${hint||''}"><label>${label}</label>${html}</div>`;
+const RO=(a,b)=>`<div class="ro"><span>${a}</span><span>${b}</span></div>`;
+const TXT=(t,k)=>`<input type="text" data-t="${t}" data-k="${k}" value="${esc(tgt(t)[k])}">`;
+const COL=(t,k)=>`<input type="color" data-t="${t}" data-k="${k}" value="${tgt(t)[k]}">`;
+const CHK=(t,k,l)=>`<label class="chk"><input type="checkbox" data-t="${t}" data-k="${k}" ${tgt(t)[k]?'checked':''}>${l}</label>`;
+const multi=(n,what)=>n>1?`<div class="note"><b>${n} ${what} selected</b> – every change is applied to all of them. Values show the last selected one.</div>`:'';
+
+function pDoc(){const ts=texSize();return `<h4>UV-Space</h4>
+ ${F('Ratio',SEG('doc','ratio',[[1,'1:1'],[2,'2:1'],[4,'4:1'],[8,'8:1']],true),'Aspect ratio of the texture')}
+ ${F('Orientation',SEG('doc','orient',[['h','Horizontal'],['v','Vertical']]))}
+ ${RO('Document',`${docSize().join(' : ')} · ${orientName()}`)}${RO('Texture @ bake resolution',`${ts[0]} × ${ts[1]} px`)}
+ <div class="note">UVs stay 0–1; the ratio only defines the pixel aspect of the texture.</div>
+ ${F('Grid',CHK('doc','grid','Show 1/8 grid'))}
+ <h4>Viewport detail (top bar)</h4>
+ <div class="note"><b>Preview</b> 25 % of the splines, 6 segments.<br><b>Work</b> 60 %, 12 segments.<br><b>Render</b> 100 %, 24 segments – identical to the bake.<br>Colour gradients are evaluated per pixel along the UV length of each spline, so they look the same in all three levels.</div>
+ <h4>Scene</h4>${RO('Mesh file',esc(state.scene.meshFile))}
+ <div class="note">Drag &amp; drop an FBX / glTF file into the window to load it. A mesh that is already in the scene is replaced.</div>`}
+
+function pCard(){const cs=selCards(),c=last(cs);if(!c)return `<div class="empty">No card selected.<br>Press <b>1</b> and click a card in the UV-Space or in the outliner,<br>or create one with “+ Card”.</div>`;const p=ppu(),one=cs.length===1;
+ return `<h4>Card</h4>${multi(cs.length,'cards')}${one?F('Name',TXT('card','name')):''}
+ <h4>Transform</h4>
+ ${S('card','uvx','Location U',-.5,1.5,.001)}${S('card','uvy','Location V',-.5,1.5,.001)}
+ ${S('card','rot','Rotation °',-180,180,ui.snapRot?5:.1,'Snaps to 5° while rotation snapping is on')}
+ ${S('card','w','Width',.02,2,.001,'Across the strands (texture short side = 1)')}${S('card','h','Length',.02,8,.001,'Root → tip (texture short side = 1)')}
+ ${RO('Size @ bake resolution',`${Math.round(c.w*p)} × ${Math.round(c.h*p)} px`)}${RO('Length : width',`${(c.h/c.w).toFixed(2)} : 1`)}${RO('Root side',rootArrow(c)+(c.mirror?' · mirrored':''))}
+ <div class="btnrow"><button data-act="mirror" class="${c.mirror?'on':''}">⇋ Mirror</button><button data-act="rotL">⟲ 90°</button><button data-act="rotR">⟳ 90°</button></div>
+ <div class="btnrow"><button data-act="fitIsland" title="Places the card exactly on the nearest UV island of the selected meshes">Fit to mesh UV island</button></div>
+ <div class="btnrow"><button data-act="duplicate">Duplicate</button><button data-act="del">Delete</button></div>
+ ${one?`<h4>Strands</h4>${allStrands(c).map(L=>RO((L.lock?'🔒 ':'')+esc(L.name),`${L.count} splines · ${L.mods.length} mods`)).join('')||'<div class="note">No strand yet.</div>'}
+ <div class="note">Strands scale with the card. A <b>locked</b> strand (lock in the outliner) keeps its size, position and shape when the card is resized.</div>
+ ${c.splines.map(sp=>RO('∿ '+esc(sp.name),`${sp.pts.length} points · ${sp.strands.length} strands`)).join('')}
+ <div class="btnrow"><button data-act="addStrand" class="pri">+ Strand</button><button data-act="addSpline" title="Bezier curve that strands can follow">+ Custom spline</button></div>`:''}`}
+
+function strandPresetsHtml(has){return `<h4>Strand presets</h4><div class="chips">${lib.strands.map((p,i)=>`<div class="chip" draggable="true" data-sp="${i}" title="Click: apply to the selection · drag onto a strand (replace) or onto a card (add as new strand)"><em>≋</em><span>${esc(p.name)}</span><b data-spdel="${i}" title="Delete preset">×</b></div>`).join('')||'<span class="note">No presets yet.</span>'}</div>
+ ${has?`<div class="btnrow"><input type="text" id="spName" placeholder="Preset name"><button data-act="saveStrandPreset">+ Save strand as preset</button></div>`:''}
+ <div class="note">A strand preset stores shape and modifiers (splines, spread at the tip, root / tip random, thickness, modifier stack) – not placement and not colour.</div>`}
+function pStrand(){const Ls=selStrands(),L=last(Ls);if(!L)return `<div class="empty">No strand selected.<br>Press <b>2</b> and click a strand in the UV-Space, or select one in the outliner.</div>${strandPresetsHtml(false)}`;
+ const r=findStrand(L.id),c=r.c,sp=r.sp,p=ppu(),one=Ls.length===1,px=(sp?L.length*sampleSpline(c,sp).total:L.length*c.h)*p;
+ return `<h4>Strand</h4>${multi(Ls.length,'strands')}${one?F('Name',TXT('strand','name')):''}
+ ${S('strand','count','Splines',1,4500,1)}
+ <div class="f"><label>Seed</label><input type="number" class="num" style="flex:1;text-align:left" data-t="strand" data-k="seed" data-min="0" step="1" value="${L.seed}"><button data-act="dice">🎲 Random</button></div>
+ ${sp?`<h4>Placement on ${esc(sp.name)}</h4>
+ ${S('strand','pos','Offset',-1,2,.001,'0.5 = centred on the spline (in card widths)')}
+ ${S('strand','spread','Width',.01,3,.001,'Width of the strand in card widths')}${S('strand','fan','Tip spread',0,9,.001,'1 = parallel, <1 converge, >1 fan out')}
+ ${S('strand','offV','Start on spline',-.5,1,.001,'Where the strand starts along the spline (0 = first point)')}${S('strand','length','Length on spline',.05,2,.001,'1 = the whole spline')}
+ <div class="btnrow"><button data-act="centerS" title="Centre the strand on the spline">Center</button><button data-act="fitV" title="Use the whole spline">Fit to spline</button></div>
+ <div class="note">This strand follows the custom spline <b>${esc(sp.name)}</b>. Edit the curve in spline mode (<b>3</b>) at any time – the strand follows.</div>`
+ :`<h4>Placement in card</h4>
+ ${S('strand','pos','Position U',-1,2,.001,'Centre across the card')}
+ ${S('strand','spread','Width',.01,3,.001,'Width of the strand in card widths')}${S('strand','fan','Tip spread',0,9,.001,'1 = parallel, <1 converge, >1 fan out')}
+ ${S('strand','offV','Position V',-1.5,3,.001,'Root of the strand along the card')}${S('strand','length','Length',.05,4.5,.001,'In card lengths')}
+ ${S('strand','rot','Rotation °',-180,180,ui.snapRot?5:.1)}
+ <div class="btnrow"><button data-act="centerS" title="Centre the strand in its card">Center</button><button data-act="fitU" title="Fill the card width">Fit U</button><button data-act="fitV" title="Fill the card length">Fit V</button></div>
+ ${F('Lock',CHK('strand','lock','Keep size on card resize'))}
+ <div class="note">With <b>Border</b> snapping on, a strand cannot be moved outside its card.</div>`}
+ <h4>Root / tip random (long hair)</h4>
+ <canvas class="curve" title="Drag the two handles: where the random root zone ends and where the random tip zone starts · hold Shift for fine steps"></canvas>
+ ${S('strand','rootEnd','Root zone ends %',0,100,.001,'Roots start randomly between 0 % and this position of the strand length')}
+ ${S('strand','tipStart','Tip zone starts %',0,100,.001,'Tips end randomly between this position and 100 % of the strand length')}
+ ${S('strand','rootBias','Root curve',.2,5,.001,'1 = linear · >1 most roots start early · <1 most roots start late')}
+ ${S('strand','tipBias','Tip curve',.2,5,.001,'1 = linear · >1 most splines reach the full length · <1 most end early')}
+ ${RO('Zones @ bake',`root ${Math.round(px*L.rootEnd/100)} px · tip ${Math.round(px*(100-L.tipStart)/100)} px · of ${Math.round(px)} px`)}
+ <div class="note">The curve shows how many splines exist along the strand. Both zones can be limited to a small range or switched off (0 % / 100 %) – nothing is forced, so long strands keep their full texture length.</div>
+ <h4>Thickness</h4>
+ <canvas class="tcurve" title="Thickness along the strand (root left, tip right) · drag a point (Shift: fine) · double-click: add a point · double-click or right-click a point: remove it"></canvas>
+ ${S('strand','thickRoot','Root',.01,36,.001,'‰ of the texture short side')}${S('strand','thickTip','Tip',0,36,.001)}${S('strand','thickRand','Random',0,1,.001)}
+ <div class="note">Thickness curve: ${L.thickPts.length?L.thickPts.length+' point'+(L.thickPts.length>1?'s':'')+' between root and tip':'root → tip, no points in between'}. Double-click the curve to add a point, double-click or right-click a point to remove it.</div>
+ ${strandPresetsHtml(true)}
+ <div class="btnrow"><button data-act="gotoMods">Modifiers (${L.mods.length}) →</button><button data-act="gotoColor">Color →</button></div>
+ <div class="btnrow"><button data-act="duplicate">Duplicate</button><button data-act="del">Delete</button></div>`}
+
+function pMods(){const Ls=selStrands(),L=last(Ls);if(!L)return `<div class="empty">Select a strand to edit its modifier stack.</div>`;const sel=new Set(ui.sel.kind==='mod'?ui.sel.ids:[]);
+ return `<h4>Modifier stack · ${esc(L.name)}</h4>${Ls.length>1?`<div class="note"><b>${Ls.length} strands selected</b> – the stack of the last selected one is shown. “Add modifier” and paste (Ctrl+V) go to all of them.</div>`:''}<div class="note">Applied top → bottom. A hidden modifier is not applied (eye or <b>H</b>). Copy with Ctrl+C, paste into other strands with Ctrl+V.</div>
+ ${L.mods.map((m,i)=>`<div class="modbox ${sel.has(m.id)?'sel':''} ${m.visible?'':'off'}"><div class="modhead" data-modsel="${m.id}"><span class="eye ${m.visible?'':'off'}" data-modeye="${m.id}">${m.visible?EYE:EYEOFF}</span><span class="nm">${MODS[m.type].label}</span><button data-modup="${m.id}" ${i?'':'disabled'} title="Move up">▲</button><button data-moddn="${m.id}" ${i<L.mods.length-1?'':'disabled'} title="Move down">▼</button><button data-moddel="${m.id}" title="Delete">✕</button></div>
+   <div class="modbody">${MODS[m.type].p.map(p=>S('mod:'+m.id,p[0],p[1],p[2],p[3],p[4],p[6])).join('')}${MODS[m.type].note?`<div class="note">${MODS[m.type].note}</div>`:''}</div></div>`).join('')||'<div class="note">No modifiers yet.</div>'}
+ <div class="f"><label>Add modifier</label><select id="addMod2"><option value="">Choose…</option>${Object.entries(MODS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('')}</select></div>`}
+
+function colorPresetsHtml(has){return `<h4>Color presets</h4><div class="chips">${lib.colors.map((p,i)=>`<div class="chip" draggable="true" data-cp="${i}" title="${esc(p.name)} – click: apply to the selection · drag onto a strand or a card"><i style="background:linear-gradient(90deg,${p.v.colRoot},${p.v.colTip})"></i><span>${esc(p.name)}</span><b data-cpdel="${i}" title="Delete preset">×</b></div>`).join('')||'<span class="note">No presets yet.</span>'}</div>
+ ${has?`<div class="btnrow"><input type="text" id="cpName" placeholder="Preset name"><button data-act="saveColorPreset">+ Save colour as preset</button></div>`:''}
+ <div class="note">Drag a preset onto a strand or a card (UV-Space or outliner). Dropped onto a selected item it is applied to the whole selection.</div>`}
+function pColor(){const Ls=colorTargets(),L=last(Ls);if(!L)return `<div class="empty">Select a card (all its strands) or one or more strands to edit the colour.</div>${colorPresetsHtml(false)}`;
+ const a=clamp(L.gradPos-L.gradLen/2,0,1)*100,b=clamp(L.gradPos+L.gradLen/2,0,1)*100,cs=selCards();
+ const sps=selSplines(),who=ui.sel.kind==='spline'?`${sps.length===1?esc(sps[0].name):sps.length+' splines'} · all ${Ls.length} strand${Ls.length>1?'s':''}`:ui.sel.kind==='card'?`${cs.length===1?esc(cs[0].name):cs.length+' cards'} · all ${Ls.length} strand${Ls.length>1?'s':''}`:Ls.length===1?esc(L.name):Ls.length+' strands';
+ return `<h4>Color · ${who}</h4>${Ls.length>1?`<div class="note">Changes are applied to <b>all ${Ls.length} strands</b>. Values show “${esc(L.name)}”.</div>`:''}
+ ${F('Root color',COL('color','colRoot'))}${F('Tip color',COL('color','colTip'))}
+ <div class="grad" style="background:linear-gradient(90deg,${L.colRoot} ${a}%,${L.colTip} ${b}%)"></div><div class="gradlbl"><span>Root · UV length 0</span><span>Tip · 1</span></div>
+ ${S('color','gradPos','Gradient position',0,1,.001,'Where along the spline the blend is centred')}${S('color','gradLen','Gradient length',0,2,.001)}
+ <h4>Variation per spline</h4>
+ ${S('color','valVar','Brightness',0,1,.001)}${S('color','hueVar','Hue shift',0,.3,.001)}
+ <h4>Specular</h4>${S('color','spec','Level',0,1,.001)}
+ ${colorPresetsHtml(true)}
+ <div class="note">Every spline mesh carries its own <b>UV length</b> (0 at its root, 1 at its tip). The gradient is evaluated per pixel on that UV – not per segment – so it has no steps, whatever the segment count is.</div>`}
+
+function pSpline(){const pr=primSpl(),n=ui.sel.kind==='spline'?ui.sel.ids.length:0,pc=primCard();
+ const help=`<div class="note"><b>Custom spline</b> – a Bezier curve inside a card. Strands placed on it follow the curve instead of a straight line. It is the editable alternative to hand-drawing: the curve can be changed at any time.<br><br>
+ <b>3</b> spline mode · click a point: select · drag: move<br>drag a handle: rotate + scale the tangent (Shift: rotate only · Alt: break)<br><b>E</b> / <b>R</b> with points selected: rotate / scale their tangents<br>double-click the curve: add a point · Ctrl+click: append a point at the tip<br><b>Del</b>: remove the selected points</div>`;
+ if(!pr)return `<div class="empty">No custom spline selected.<br>Press <b>3</b> and click a spline in the UV-Space,<br>or create one in the selected card.</div><div class="btnrow"><button data-act="addSpline" class="pri" ${pc?'':'disabled'}>+ Custom spline${pc?' in '+esc(pc.name):''}</button></div>${help}`;
+ const {c,sp}=pr,smp=sampleSpline(c,sp),pi=last(ui.pts),q=ui.pts.length?sp.pts[pi]:null,np=sp.pts.length;
+ return `<h4>Custom spline</h4>${multi(n,'splines')}${n===1?F('Name',TXT('spline','name')):''}
+ ${RO('Card',esc(c.name))}${RO('Points',np)}${RO('Length @ bake',Math.round(smp.total*ppu())+' px')}
+ <div class="btnrow"><button data-act="addStrand" class="pri">+ Strand on spline</button></div>
+ <div class="btnrow"><button data-act="splAutoAll" title="Smooth tangents for all points">Auto tangents</button><button data-act="splStraight" title="Straight line from the first to the last point">Straighten</button><button data-act="splReverse" title="Swap root and tip">Reverse</button></div>
+ <h4>${ui.pts.length>1?'Points · '+ui.pts.length+' selected':q?'Point '+(pi+1)+' of '+np:'Point'}</h4>
+ ${q?`${S('pt','u','Position U',-.5,1.5,.001)}${S('pt','v','Position V',-.5,1.5,.001)}
+ ${S('pt','tAng','Tangent angle °',-180,180,ui.snapRot?5:.5,'90° points along the card towards the tip')}
+ ${pi>0?S('pt','tIn','Tangent in',0,1,.001,'Handle length towards the root, in card lengths'):''}${pi<np-1?S('pt','tOut','Tangent out',0,1,.001,'Handle length towards the tip, in card lengths'):''}
+ ${F('Corner',CHK('pt','corner','Break tangent'))}
+ <div class="btnrow"><button data-act="ptAuto">Auto tangent</button><button data-act="ptDelete" ${np-ui.pts.length<2?'disabled':''}>Delete point</button></div>`:'<div class="note">Click a point of the spline in the UV-Space to edit it.</div>'}
+ <h4>Strands on this spline</h4>${sp.strands.map(L=>RO(esc(L.name),`${L.count} splines · ${L.mods.length} mods`)).join('')||'<div class="note">No strand yet – use “+ Strand on spline”, drag a strand onto the spline in the outliner, or paste one with Ctrl+V.</div>'}
+ ${help}<div class="btnrow"><button data-act="duplicate">Duplicate</button><button data-act="delObj">Delete spline</button></div>`}
+
+function pBake(){const b=state.bake,ts=texSize(),n=CH.filter(c=>b.ch[c[0]]).length;
+ let h=`<h4>Bake</h4>
+ ${F('Resolution',`<select data-t="bake" data-k="res" data-num="1">${[512,1024,2048,4096,8192].map(r=>`<option ${b.res===r?'selected':''}>${r}</option>`).join('')}</select>`,'Long side of the texture')}
+ ${RO('Texture size',`${ts[0]} × ${ts[1]} px`)}
+ ${F('Supersampling',SEG('bake','ss',[[1,'1×'],[2,'2×'],[4,'4×']],true))}
+ ${S('bake','pad','Padding px',0,32,1,'Dilation around the strands for mip-mapping')}
+ <h4>Channels</h4>
+ ${CH.map(c=>`<div class="chrow"><label><input type="checkbox" data-t="bakech" data-k="${c[0]}" ${b.ch[c[0]]?'checked':''}>${c[1]}</label><input type="text" data-t="bakesfx" data-k="${c[0]}" value="${esc(b.suffix[c[0]])}" title="File suffix"></div>`).join('')}
+ <h4>Export</h4>
+ ${F('Packing',`<select data-t="bake" data-k="pack"><option value="separate" ${b.pack==='separate'?'selected':''}>Separate files</option><option value="unreal" ${b.pack==='unreal'?'selected':''}>Packed: Depth / ID / Root-Tip / AO → RGBA</option></select>`)}
+ ${F('Format',SEG('bake','fmt',[['png','PNG'],['tga','TGA'],['exr','EXR']]))}
+ ${F('Folder',TXT('bake','out'))}${F('File name',TXT('bake','pattern'))}
+ ${RO('Example',esc(b.pattern.replace('{project}','LongHair_A').replace('{suffix}',b.suffix.albedo))+'.'+b.fmt)}
+ <div class="btnrow"><button data-act="bake" class="pri" ${ui.baking?'disabled':''}>Bake ${n} maps</button><button data-act="export" ${ui.baked&&!ui.baking?'':'disabled'}>Export files</button></div>`;
+ if(ui.baking)h+=`<div class="bar"><i style="width:${ui.baking.i/ui.baking.n*100}%"></i></div><div class="note">Baking ${ui.baking.name} … (${ui.baking.i}/${ui.baking.n})</div>`;
+ if(ui.baked&&!ui.baking)h+=`<h4>Result</h4><div class="thumbs">${ui.baked.map(k=>`<figure class="${ui.channel===k?'on':''}" data-thumb="${k}"><canvas class="thumb" data-ch="${k}"></canvas><figcaption>${CH.find(c=>c[0]===k)[1]}</figcaption></figure>`).join('')}</div><div class="note">Click a map to show it in the viewports.</div>`;
+ return h}
+
+const props=$('#props');
+function drawCurve(cv){const L=primStrand();if(!L)return;const d=devicePixelRatio||1,w=cv.clientWidth||290,h=cv.clientHeight||92;cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const pl=8,pt=8,pb=28,W=w-pl*2,H=h-pt-pb,a=L.rootEnd/100,b=L.tipStart/100,X=t=>pl+t*W,Y=v=>pt+(1-v)*H;
+  const den=t=>{let f=1;if(a>0&&t<a)f*=Math.pow(t/a,1/L.rootBias);if(b<1&&t>b)f*=Math.pow((1-t)/(1-b),1/L.tipBias);return f};
+  x.clearRect(0,0,w,h);x.fillStyle='#e0745a2e';x.fillRect(X(0),pt,X(a)-X(0),H);x.fillStyle='#27aee62e';x.fillRect(X(b),pt,X(1)-X(b),H);
+  x.strokeStyle='#2c2c30';x.lineWidth=1;x.beginPath();for(const t of [.25,.5,.75]){x.moveTo(X(t)+.5,pt);x.lineTo(X(t)+.5,pt+H)}x.stroke();
+  x.beginPath();x.moveTo(X(0),Y(0));for(let i=0;i<=160;i++){const t=i/160;x.lineTo(X(t),Y(den(t)))}x.lineTo(X(1),Y(0));x.closePath();x.fillStyle='#b0835250';x.fill();
+  x.beginPath();for(let i=0;i<=160;i++){const t=i/160;if(i)x.lineTo(X(t),Y(den(t)));else x.moveTo(X(t),Y(den(t)))}x.strokeStyle='#e2c08c';x.lineWidth=1.6;x.stroke();
+  for(const [t,col] of [[a,'#ff8a70'],[b,'#27aee6']]){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(X(t),pt-3);x.lineTo(X(t),pt+H+2);x.stroke();x.beginPath();x.moveTo(X(t)-5,pt+H+9);x.lineTo(X(t)+5,pt+H+9);x.lineTo(X(t),pt+H+2);x.fill()}
+  x.font='10.5px "Segoe UI",sans-serif';x.textBaseline='bottom';x.fillStyle='#ff8a70';x.textAlign='left';x.fillText(`Root random 0 – ${+(+L.rootEnd).toFixed(3)} %`,pl,h-1);x.fillStyle='#58b9ee';x.textAlign='right';x.fillText(`Tip random ${+(+L.tipStart).toFixed(3)} – 100 %`,w-pl,h-1)}
+/* thickness curve: root point (left), tip point (right), any number of points in between */
+const tcY=L=>Math.max(1,L.thickRoot,L.thickTip,...(L.thickPts||[]).map(q=>q.v))*1.3;
+function tcGeom(cv){const w=cv.clientWidth||290,h=cv.clientHeight||92,pl=10,pt=9,pb=10;return {w,h,pl,pt,W:w-pl*2,H:h-pt-pb}}
+function drawTCurve(cv){const L=primStrand();if(!L)return;const d=devicePixelRatio||1,g=tcGeom(cv),ym=tcd&&tcd.cv===cv?tcd.ym:tcY(L);cv.width=g.w*d;cv.height=g.h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const X=t=>g.pl+t*g.W,Y=v=>g.pt+(1-Math.min(v,ym)/ym)*g.H,f=thickProfile(L);x.clearRect(0,0,g.w,g.h);
+  x.strokeStyle='#2c2c30';x.lineWidth=1;x.beginPath();for(const t of [.25,.5,.75]){x.moveTo(X(t)+.5,g.pt);x.lineTo(X(t)+.5,g.pt+g.H)}x.stroke();
+  x.beginPath();x.moveTo(X(0),Y(0));for(let i=0;i<=120;i++)x.lineTo(X(i/120),Y(f(i/120)));x.lineTo(X(1),Y(0));x.closePath();x.fillStyle='#b0835250';x.fill();
+  x.beginPath();for(let i=0;i<=120;i++){if(i)x.lineTo(X(i/120),Y(f(i/120)));else x.moveTo(X(0),Y(f(0)))}x.strokeStyle='#e2c08c';x.lineWidth=1.6;x.stroke();
+  const P=[[0,L.thickRoot,'#ff8a70'],...L.thickPts.map(q=>[q.t,q.v,'#fff']),[1,L.thickTip,'#27aee6']];
+  for(const [t,v,col] of P){x.beginPath();x.arc(X(t),Y(v),4.2,0,6.2832);x.fillStyle=col;x.fill();x.strokeStyle='#111';x.lineWidth=1;x.stroke()}
+  x.font='10.5px "Segoe UI",sans-serif';x.textBaseline='top';x.fillStyle='#8a8a8e';x.textAlign='left';x.fillText(`Root ${+(+L.thickRoot).toFixed(3)} ‰`,g.pl+8,1);x.textAlign='right';x.fillText(`Tip ${+(+L.thickTip).toFixed(3)} ‰ · max ${ym.toFixed(1)}`,g.w-g.pl-8,1)}
+function renderProps(){const st=props.scrollTop;props.innerHTML={doc:pDoc,card:pCard,spline:pSpline,strand:pStrand,mods:pMods,color:pColor,bake:pBake}[ui.tab]();props.scrollTop=st;
+  for(const cv of $$('canvas.curve',props))drawCurve(cv);for(const cv of $$('canvas.tcurve',props))drawTCurve(cv);
+  for(const cv of $$('canvas.thumb',props)){const [dw,dh]=docSize();cv.width=240;cv.height=Math.max(30,Math.round(240*dh/dw));const x=cv.getContext('2d'),ch=cv.dataset.ch;x.fillStyle=CHBG[ch]||'#000';x.fillRect(0,0,cv.width,cv.height);x.scale(cv.width/dw,cv.height/dh);const a=stat.splines,b=stat.segs;drawCards(x,{channel:ch,quality:'work',ppu:cv.width/dw,minPx:.8});stat.splines=a;stat.segs=b}}
+function applyProp(t,k,v,src,noSnap){const os=tgts(t);if(!os.length)return;if(t!=='ui'&&!noSnap)snap(t+k);const obj=!!v&&typeof v==='object';
+  for(const o of os){
+    if(t==='card'&&(k==='w'||k==='h')){const oc=clone(o);setv(o,k,v);relock(o,oc)}
+    else{setv(o,k,obj?clone(v):v);if(t==='strand'&&ui.snapBorder&&(k==='pos'||k==='offV')){const r=findStrand(o.id);if(!r.sp)setSBox(r.c,o,clampToCard(r.c,sBox(r.c,o)))}}}
+  if(!obj){const cur=getv(last(os),k);
+    for(const s of $$(`[data-t="${t}"][data-k="${k}"]`,props)){if(s===src)continue;if(s.classList.contains('sl'))s.firstElementChild.style.width=clamp((cur-s.dataset.min)/(s.dataset.max-s.dataset.min),0,1)*100+'%';else if(s.type==='number')s.value=fmt(cur,s.step||1);else if(s.type!=='checkbox'&&!s.classList.contains('seg'))s.value=cur}}
+  if(t==='strand'){for(const cv of $$('canvas.curve',props))drawCurve(cv);for(const cv of $$('canvas.tcurve',props))drawTCurve(cv)}
+  if(k==='name'||k==='count'||k==='rot'||k==='lock')renderOutliner();if(t==='ui')syncToolbar();dirty()}
+props.addEventListener('input',e=>{const el=e.target,t=el.dataset.t,k=el.dataset.k;if(!k||!t)return;
+  let v=el.type==='checkbox'?el.checked:(el.type==='number'||el.dataset.num)?parseFloat(el.value):el.value;if(typeof v==='number'){if(isNaN(v))return;if(el.dataset.min!=null)v=Math.max(+el.dataset.min,v)}
+  if(el.type==='number'){const sl=$(`.sl[data-t="${t}"][data-k="${k}"]`,props);if(sl){const dm=+sl.dataset.dmax; // a typed value above the maximum becomes the new end of the slider
+      for(const o of tgts(t)){let m=slX.get(o);if(!m)slX.set(o,m={});if(v>dm)m[k]=v;else delete m[k]}sl.dataset.max=Math.max(dm,v)}}
+  applyProp(t,k,v,el)});
+props.addEventListener('change',e=>{if(e.target.id==='addMod2'){addModTo(e.target.value);return}
+  if(e.target.dataset.k&&e.target.type!=='text')renderProps()});
+props.addEventListener('click',e=>{const d=e.target.closest('[data-cpdel],[data-spdel],[data-cp],[data-sp],[data-modeye],[data-modup],[data-moddn],[data-moddel],[data-modsel],[data-thumb]');if(!d)return;const ds=d.dataset;
+  if(ds.thumb){ui.channel=ds.thumb;refresh();return}
+  if(ds.cpdel!=null){lib.colors.splice(+ds.cpdel,1);saveLib();renderProps();return}
+  if(ds.spdel!=null){lib.strands.splice(+ds.spdel,1);saveLib();renderProps();return}
+  if(ds.cp!=null){const Ls=colorTargets();if(!Ls.length)return toast('Select strands or a card first – or drag the preset onto one.');snap();for(const L of Ls)Object.assign(L,lib.colors[+ds.cp].v);refresh();return}
+  if(ds.sp!=null){const s=ui.sel;if(s.kind==='card'||s.kind==='spline')applyPreset({type:'strand',i:+ds.sp},{kind:s.kind,id:last(s.ids)});else if(selStrands().length)applyPreset({type:'strand',i:+ds.sp},{kind:'strand',id:primStrand().id});else toast('Select strands or a card first – or drag the preset onto one.');return}
+  const id=ds.modeye||ds.modup||ds.moddn||ds.moddel||ds.modsel,r=findModRef(id);if(!r)return;const L=r.L,i=L.mods.indexOf(r.m);
+  if(ds.modeye){snap();r.m.visible=!r.m.visible}else if(ds.modup){snap();L.mods.splice(i-1,0,L.mods.splice(i,1)[0])}else if(ds.moddn){snap();L.mods.splice(i+1,0,L.mods.splice(i,1)[0])}
+  else if(ds.moddel){snap();L.mods.splice(i,1);if(ui.sel.kind==='mod'){const ids=ui.sel.ids.filter(x=>x!==id);ui.sel=ids.length?{kind:'mod',ids}:{kind:'strand',ids:[L.id]}}}
+  else{setSel('mod',e.ctrlKey&&ui.sel.kind==='mod'?toggleIn(ui.sel.ids,id):[id]);return}
+  refresh()});
+/* sliders + curve widget */
+let sld=null,cvd=null,tcd=null,lastTc=null;
+function curveMove(e){const L=primStrand();if(!L||!cvd)return;const r=cvd.cv.getBoundingClientRect(),W=r.width-16;
+  if(cvd.x==null)cvd.val=clamp((e.clientX-r.left-8)/W,0,1)*100;else cvd.val=clamp(cvd.val+(e.clientX-cvd.x)/W*100*(e.shiftKey?.1:1),0,100);cvd.x=e.clientX; // Shift: ten times finer
+  let v=Math.round(cvd.val*1000)/1000;if(cvd.k==='rootEnd')v=Math.min(v,L.tipStart-.001);else v=Math.max(v,L.rootEnd+.001);
+  if(!cvd.snapped){snap();cvd.snapped=true}applyProp('strand',cvd.k,+v.toFixed(3),null,true)}
+function tcMove(e){const L=primStrand();if(!L||!tcd)return;const g=tcd.g,k=e.shiftKey?.1:1; // Shift: ten times finer
+  tcd.rt+=(e.clientX-tcd.x)/g.W*k;tcd.rv-=(e.clientY-tcd.y)/g.H*tcd.ym*k;tcd.x=e.clientX;tcd.y=e.clientY;const v=Math.max(0,Math.round(tcd.rv*1000)/1000);
+  if(!tcd.snapped){snap();tcd.snapped=true}
+  if(tcd.k==='root')applyProp('strand','thickRoot',Math.max(.01,v),null,true);else if(tcd.k==='tip')applyProp('strand','thickTip',v,null,true);
+  else{const a=clone(L.thickPts),lo=tcd.k>0?a[tcd.k-1].t+.01:.01,hi=tcd.k<a.length-1?a[tcd.k+1].t-.01:.99;a[tcd.k]={t:+clamp(tcd.rt,lo,hi).toFixed(3),v};applyProp('strand','thickPts',a,null,true)}}
+props.addEventListener('contextmenu',e=>{if(e.target.closest('canvas.tcurve'))e.preventDefault()});
+props.addEventListener('pointerdown',e=>{const tc=e.target.closest('canvas.tcurve');
+  if(tc&&(e.button===0||e.button===2)){const L=primStrand();if(!L)return;e.preventDefault();const g=tcGeom(tc),r=tc.getBoundingClientRect(),ym=tcY(L),mx=e.clientX-r.left,my=e.clientY-r.top;
+    const P=[{t:0,v:L.thickRoot,k:'root'},...L.thickPts.map((q,i)=>({t:q.t,v:q.v,k:i})),{t:1,v:L.thickTip,k:'tip'}];let hit=null,bd=10;
+    for(const q of P){const dd=Math.hypot(mx-(g.pl+q.t*g.W),my-(g.pt+(1-Math.min(q.v,ym)/ym)*g.H));if(dd<bd){bd=dd;hit=q}}
+    const dbl=e.button===0&&lastTc&&e.timeStamp-lastTc.t<450&&Math.hypot(mx-lastTc.x,my-lastTc.y)<6;lastTc={t:e.timeStamp,x:mx,y:my}; // own double-click test: the panel is rebuilt between the clicks
+    if((dbl||e.button===2)&&hit&&typeof hit.k==='number'){const a=clone(L.thickPts);a.splice(hit.k,1);applyProp('strand','thickPts',a);lastTc=null;renderProps();return}
+    if(e.button===2)return;
+    if(dbl&&!hit){const a=clone(L.thickPts);a.push({t:+clamp((mx-g.pl)/g.W,.01,.99).toFixed(3),v:Math.max(0,Math.round(ym*(1-(my-g.pt)/g.H)*1000)/1000)});a.sort((p1,p2)=>p1.t-p2.t);applyProp('strand','thickPts',a);lastTc=null;renderProps();return}
+    if(hit){tc.setPointerCapture(e.pointerId);tcd={cv:tc,k:hit.k,ym,g,snapped:false,rt:hit.t,rv:hit.v,x:e.clientX,y:e.clientY}}
+    return}
+  if(e.button!==0)return;const sl=e.target.closest('.sl');
+  if(sl){const o=tgt(sl.dataset.t);if(!o)return;e.preventDefault();sl.setPointerCapture(e.pointerId);sl.classList.add('drag');sld={sl,x0:e.clientX,x:e.clientX,t:e.timeStamp,val:clamp(+getv(o,sl.dataset.k),+sl.dataset.min,+sl.dataset.max),v:0,moved:false};return}
+  const cv=e.target.closest('canvas.curve');
+  if(cv){const L=primStrand();if(!L)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect(),t=clamp((e.clientX-r.left-8)/(r.width-16),0,1)*100;cvd={cv,k:Math.abs(t-L.rootEnd)<=Math.abs(t-L.tipStart)?'rootEnd':'tipStart',snapped:false,x:null,val:0};curveMove(e)}});
+props.addEventListener('pointermove',e=>{if(cvd)return curveMove(e);if(tcd)return tcMove(e);if(!sld)return;const d=sld.sl.dataset,min=+d.min,max=+d.max,step=+d.step;
+  if(!sld.moved){if(Math.abs(e.clientX-sld.x0)<2)return;sld.moved=true;snap();sld.x=e.clientX;sld.t=e.timeStamp;return}
+  const dx=e.clientX-sld.x,dt=Math.max(1,e.timeStamp-sld.t);sld.x=e.clientX;sld.t=e.timeStamp;
+  sld.v=sld.v*.55+Math.abs(dx)/dt*.45;                                   // pointer speed in px/ms, smoothed
+  const gain=clamp(Math.pow(sld.v/.8,1.5),.03,2);                         // slow = 3 % of the range per track width, fast = up to 200 %
+  sld.val=clamp(sld.val+dx/sld.sl.clientWidth*(max-min)*gain,min,max);
+  applyProp(d.t,d.k,+(Math.round(sld.val/step)*step).toFixed(6),null,true)});
+function endProp(e){if(cvd||tcd){cvd=tcd=null;renderProps();return}if(!sld)return;const s=sld;sld=null;s.sl.classList.remove('drag');
+  if(!s.moved&&e.type==='pointerup'){const d=s.sl.dataset,min=+d.min,max=+d.max,step=+d.step,r=s.sl.getBoundingClientRect();applyProp(d.t,d.k,+(Math.round((min+clamp((e.clientX-r.left)/r.width,0,1)*(max-min))/step)*step).toFixed(6),null)}
+  renderProps();renderOutliner()}
+props.addEventListener('pointerup',endProp);props.addEventListener('pointercancel',endProp);
+props.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip');if(!c)return;dnd=c.dataset.cp!=null?{type:'color',i:+c.dataset.cp}:{type:'strand',i:+c.dataset.sp};e.dataTransfer.setData('text/plain','fhs-preset');e.dataTransfer.effectAllowed='copy'});
+props.addEventListener('dragend',()=>{dnd=null;clearRowDrop();if(ui.dropHi){ui.dropHi=null;dirtyUV()}});
+
+/* ============================================================ toolbar, menus, actions */
+$('#tools').innerHTML=TOOLS.map(([k,key,l])=>`<button class="tb" data-tool="${k}" title="${l} (${key})">${l}<kbd>${key}</kbd></button>`).join('')+
+  `<span class="tbsep"></span><button class="tb" data-mode="card" title="Select and edit cards (1)"><span style="color:#58b9ee">▭</span>&nbsp;Cards<kbd>1</kbd></button><button class="tb" data-mode="strand" title="Select and edit strands (2)"><span style="color:#ffd34d">≋</span>&nbsp;Strands<kbd>2</kbd></button><button class="tb" data-mode="spline" title="Select and edit custom splines (3)"><span style="color:#ff7ad9">∿</span>&nbsp;Splines<kbd>3</kbd></button>`;
+$('#chanSel').innerHTML=DISP.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+$('#chanSel').addEventListener('change',e=>{ui.channel=e.target.value;e.target.blur();refresh()});
+function syncToolbar(){for(const b of $$('[data-tool]'))b.classList.toggle('on',b.dataset.tool===ui.tool);for(const b of $$('[data-mode]'))b.classList.toggle('on',b.dataset.mode===ui.mode);for(const b of $$('[data-tog]'))b.classList.toggle('on',!!ui[b.dataset.tog]);
+  for(const s of $$('#menubar .seg'))for(const b of $$('button',s))b.classList.toggle('on',b.dataset.v===String(ui[s.dataset.k]));$('#chanSel').value=ui.channel;
+  const what={card:'cards',strand:'strands',spline:'splines'}[ui.mode];
+  $('#hint').textContent=ui.mode==='spline'?'Custom splines  ·  click a point: select · drag: move  ·  drag a handle: tangent (Shift: rotate only · Alt: break)  ·  E / R: rotate / scale tangents of the selected points  ·  double-click the curve: add point  ·  Ctrl+click: append  ·  Del: remove':
+   {select:`Select ${what}  ·  click: select · Ctrl / Shift+click: add · drag on empty space: box select · drag: move  ·  1 / 2 / 3: cards / strands / splines  ·  MMB: pan  ·  Wheel: zoom  ·  F: frame  ·  H / Alt+H: hide / unhide all`,
+    move:`Location  ·  drag the selected ${what}${ui.mode==='card'?' (snaps to UV border and mesh UVs)':' inside their card (Border: stay inside the card)'}`,
+    rotate:`Rotation  ·  drag to rotate the selected ${what}  ·  5° snapping (hold Ctrl to invert)`,
+    scale:`Scale  ·  drag away from / towards the centre of the selected ${what}${ui.mode==='card'?'  ·  several cards scale together as a group around the centre of their bounding box':''}`,
+    edit:ui.mode==='card'?'Edit  ·  drag a card edge · several cards selected: drag an edge of their bounding box, the cards resize together as a group  ·  Shift: both sides from the centre':'Edit  ·  drag an edge of a selected strand – every selected strand follows on its own  ·  Shift: both sides from the centre'}[ui.tool]}
+function setTool(t){ui.tool=t;syncToolbar();dirtyUV()}
+function closeMenus(){for(const m of $$('.menu.open'))m.classList.remove('open')}
+document.addEventListener('click',e=>{
+  const menu=e.target.closest('.menu');if(menu&&!e.target.closest('.dd')){const was=menu.classList.contains('open');closeMenus();menu.classList.toggle('open',!was);return}
+  const tool=e.target.closest('[data-tool]');if(tool){setTool(tool.dataset.tool);return}
+  const md=e.target.closest('[data-mode]');if(md){setMode(md.dataset.mode);return}
+  const tog=e.target.closest('[data-tog]');if(tog){ui[tog.dataset.tog]=!ui[tog.dataset.tog];refresh();return}
+  const sb=e.target.closest('.seg button');if(sb){const s=sb.parentElement,t=s.dataset.t,k=s.dataset.k,v=s.dataset.num?parseFloat(sb.dataset.v):sb.dataset.v;if(t!=='ui')snap();const old=docSize().join();setv(tgt(t),k,v);refresh();if(t==='doc'&&old!==docSize().join())frameUV();if(k==='view')requestAnimationFrame(reframe);return}
+  const act=e.target.closest('[data-act]');if(act){closeMenus();ACT[act.dataset.act]&&ACT[act.dataset.act]();return}
+  closeMenus()});
+
+function loadProject(f){f.text().then(txt=>{const j=JSON.parse(txt);if(j.format!=='FastHairStrand'||!Array.isArray(j.cards))throw new Error('not a FastHairStrand project');snap();state=migrate(Object.assign(defaultProject(),j));$('#projName').textContent=f.name;setSel(null);frameUV();toast('Loaded '+f.name)}).catch(err=>toast('Could not load: '+err.message))}
+function replaceScene(name){const old=state.scene.meshFile;snap();state.scene.meshFile=name;ui.selMeshes=[];Object.assign(cam,clone(CAM0));if(ui.view==='uv')ui.view='split';refresh();requestAnimationFrame(reframe);
+  toast(`Scene replaced: ${old} → ${name}. (Mockup: the file is not parsed, the example geometry stays.)`)}
+function handleFile(f){const ext=f.name.split('.').pop().toLowerCase();if(ext==='json')return loadProject(f);if(['fbx','gltf','glb'].includes(ext))return replaceScene(f.name);toast(`“${f.name}” is not supported – drop FBX, glTF / GLB or a project .json.`)}
+const hasFiles=e=>!dnd&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('filedrag')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('filedrag')});
+addEventListener('drop',e=>{document.body.classList.remove('filedrag');if(!hasFiles(e))return;e.preventDefault();const f=e.dataTransfer.files[0];if(f)handleFile(f)});
+
+const ACT={
+ undo:doUndo,redo:doRedo,
+ viewUV(){setView('uv')},view3D(){setView('3d')},viewSplit(){setView('split')},
+ modeCard(){setMode('card')},modeStrand(){setMode('strand')},modeSpline(){setMode('spline')},
+ selectAll(){const ids=allIds(ui.mode);if(ids.length)setSel(ui.mode,ids)},
+ toggleMeshPanel(){ui.meshPanel=!ui.meshPanel;applyView()},
+ frame(){if(ui.hover==='3d'&&ui.view!=='uv'){Object.assign(cam,clone(CAM0));need.gl=true;schedule()}else frameUV()},
+ noui(){document.body.classList.toggle('noui');requestAnimationFrame(reframe)},
+ addCard(){snap();const [dw,dh]=docSize(),n=state.cards.length+1,c=newCard('Card_'+String(n).padStart(2,'0'),dw/2,dh/2,.25,Math.min(.6,dh*.8),0,[newStrand('Strand 1',{seed:n})]);c.open=true;state.cards.push(c);setSel('card',[c.id]);toast('New card created in the centre of the UV-Space – drag it or use “Fit to mesh UV island”.')},
+ addStrand(){const s=ui.sel;let sp=s.kind==='spline'?last(selSplines()):null;if(!sp&&primStrand())sp=findStrand(primStrand().id).sp;const c=primCard();if(!c)return toast('Select a card first.');snap();
+   const L=newStrand('Strand '+(allStrands(c).length+1),Object.assign({seed:1+Math.floor(Math.random()*99)},sp?{spread:.25,count:60}:{}));(sp||c).strands.push(L);c.open=true;if(sp)sp.open=true;setSel('strand',[L.id])},
+ addSpline(){const c=primCard();if(!c)return toast('Select a card first.');snap();const sp=newSpline('CustomSpline '+(c.splines.length+1));c.splines.push(sp);c.open=true;setSel('spline',[sp.id]);
+   toast('Custom spline created – drag its points and handles, double-click the curve to add points, then add strands with “+ Strand”.')},
+ duplicate(){const s=ui.sel;if(!s.kind)return;snap();const ids=[];
+   for(const id of s.ids){if(s.kind==='card'){const c=findCard(id),n=reid(clone(c));n.name+='_copy';n.cx+=.04;n.cy+=.04;state.cards.splice(state.cards.indexOf(c)+1,0,n);ids.push(n.id)}
+     else if(s.kind==='strand'){const {L,list}=findStrand(id),n=reid(clone(L));n.name+=' copy';n.seed++;list.splice(list.indexOf(L)+1,0,n);ids.push(n.id)}
+     else if(s.kind==='spline'){const {c,sp}=findSpline(id),n=reid(clone(sp));n.name+=' copy';for(const q of n.pts)q.u+=.08;c.splines.splice(c.splines.indexOf(sp)+1,0,n);ids.push(n.id)}
+     else{const {L,m}=findModRef(id),n=reid(clone(m));L.mods.splice(L.mods.indexOf(m)+1,0,n);ids.push(n.id)}}
+   setSel(s.kind,ids)},
+ del(){if(ui.sel.kind==='spline'&&ui.pts.length)return ACT.ptDelete();ACT.delObj()},
+ delObj(){const s=ui.sel;if(!s.kind)return;snap();const ids=new Set(s.ids);
+   if(s.kind==='card'){state.cards=state.cards.filter(c=>!ids.has(c.id));setSel(null)}
+   else if(s.kind==='spline'){for(const c of state.cards)c.splines=c.splines.filter(x=>!ids.has(x.id));setSel(null)}
+   else if(s.kind==='strand'){for(const c of state.cards){c.strands=c.strands.filter(L=>!ids.has(L.id));for(const sp of c.splines)sp.strands=sp.strands.filter(L=>!ids.has(L.id))}setSel(null)}
+   else{const par=selStrands().map(L=>L.id);for(const c of state.cards)for(const L of allStrands(c))L.mods=L.mods.filter(m=>!ids.has(m.id));setSel('strand',par)}},
+ ptDelete(){const pr=primSpl();if(!pr||!ui.pts.length)return;if(pr.sp.pts.length-ui.pts.length<2)return toast('A spline needs at least two points.');snap();pr.sp.pts=pr.sp.pts.filter((q,i)=>!ui.pts.includes(i));ui.pts=[];refresh()},
+ ptAuto(){const pr=primSpl();if(!pr||!ui.pts.length)return;snap();splAuto(pr.sp,ui.pts);refresh()},
+ splAutoAll(){const ss=selSplines();if(!ss.length)return;snap();for(const sp of ss)splAuto(sp,sp.pts.map((q,i)=>i));refresh()},
+ splStraight(){const ss=selSplines();if(!ss.length)return;snap();for(const sp of ss){const a=sp.pts[0],b=sp.pts[sp.pts.length-1],n=sp.pts.length-1;sp.pts.forEach((q,i)=>{q.u=a.u+(b.u-a.u)*i/n;q.v=a.v+(b.v-a.v)*i/n});splAuto(sp,sp.pts.map((q,i)=>i))}refresh()},
+ splReverse(){const ss=selSplines();if(!ss.length)return;snap();for(const sp of ss){sp.pts.reverse();for(const q of sp.pts){[q.iu,q.ou]=[q.ou,q.iu];[q.iv,q.ov]=[q.ov,q.iv]}}ui.pts=[];refresh()},
+ copy(){doCopy()},cut(){const k=ui.sel.kind,n=ui.sel.ids.length;if(doCopy(true)){ACT.delObj();toast(`Cut ${n} ${KINDNAME[k]}${n>1?'s':''}.`)}},paste:doPaste,
+ mirror(){const cs=selCards();if(!cs.length)return toast('Select a card first.');snap();const v=!last(cs).mirror;for(const c of cs)c.mirror=v;refresh()},
+ rotL(){const cs=selCards();if(cs.length){snap();for(const c of cs)c.rot=normRot(c.rot-90);refresh()}},
+ rotR(){const cs=selCards();if(cs.length){snap();for(const c of cs)c.rot=normRot(c.rot+90);refresh()}},
+ fitIsland(){const cs=selCards();if(!cs.length)return;const q=meshIslandsDoc();if(!q.length)return toast('Select a mesh with “Mesh UVs” enabled first.');snap();
+   for(const c of cs){let best=null,bd=1e9;for(const k of q){const cx=(k[0][0]+k[2][0])/2,cy=(k[0][1]+k[2][1])/2,d=Math.hypot(cx-c.cx,cy-c.cy);if(d<bd){bd=d;best=k}}const oc=clone(c);
+     c.cx=(best[0][0]+best[2][0])/2;c.cy=(best[0][1]+best[2][1])/2;c.w=Math.hypot(best[1][0]-best[0][0],best[1][1]-best[0][1]);c.h=Math.hypot(best[3][0]-best[0][0],best[3][1]-best[0][1]);c.rot=Math.round(Math.atan2(best[1][1]-best[0][1],best[1][0]-best[0][0])*180/Math.PI);c.mirror=false;oc.cx=c.cx;oc.cy=c.cy;oc.rot=c.rot;oc.mirror=false;relock(c,oc)}
+   refresh();toast('Card fitted to the nearest UV island.')},
+ centerS(){const Ls=selStrands();if(!Ls.length)return;snap();for(const L of Ls){L.pos=.5;if(!findStrand(L.id).sp)L.offV=(1-L.length)/2}refresh()},
+ fitU(){const Ls=selStrands();if(!Ls.length)return;snap();for(const L of Ls){L.pos=.5;L.spread=1}refresh()},
+ fitV(){const Ls=selStrands();if(!Ls.length)return;snap();for(const L of Ls){L.offV=0;L.length=1}refresh()},
+ toggleVis(){if(ui.focus==='mesh'&&ui.selMeshes.length){const v=!ui.meshVis[last(ui.selMeshes)];for(const id of ui.selMeshes)ui.meshVis[id]=v;renderMeshes();dirty();return}
+   const s=ui.sel,os=s.ids.map(i=>objOf(s.kind,i)).filter(Boolean);if(!os.length)return;snap();const v=!last(os).visible;for(const o of os)o.visible=v;refresh()},
+ unhideAll(){let n=0;const on=o=>{if(!o.visible){o.visible=true;n++}};snap();for(const c of state.cards){on(c);for(const sp of c.splines)on(sp);for(const L of allStrands(c)){on(L);for(const m of L.mods)on(m)}}
+   for(const m of SCENE)if(!ui.meshVis[m.id]){ui.meshVis[m.id]=true;n++}if(!n)undo.pop();refresh();toast(n?`${n} hidden entr${n>1?'ies':'y'} shown again.`:'Nothing is hidden.')},
+ dice(){const Ls=selStrands();if(Ls.length){snap();for(const L of Ls)L.seed=Math.floor(Math.random()*99999);refresh()}},
+ gotoMods(){ui.tab='mods';renderTabs();renderProps()},gotoColor(){ui.tab='color';renderTabs();renderProps()},gotoBake(){ui.tab='bake';renderTabs();renderProps()},
+ saveColorPreset(){const L=last(colorTargets());if(!L)return;const name=($('#cpName').value||'').trim()||'Preset '+(lib.colors.length+1),v={};for(const k of COLKEYS)v[k]=L[k];lib.colors.push({name,v});saveLib();renderProps();toast(`Colour preset “${name}” saved.`)},
+ saveStrandPreset(){const L=primStrand();if(!L)return;const name=($('#spName').value||'').trim()||L.name,v={};for(const k of SHAPEKEYS)v[k]=clone(L[k]);v.mods=clone(L.mods).map(m=>{delete m.id;return m});lib.strands.push({name,v});saveLib();renderProps();toast(`Strand preset “${name}” saved.`)},
+ bake(){const chs=CH.filter(c=>state.bake.ch[c[0]]);if(!chs.length)return toast('No channel selected.');ui.baking={i:0,n:chs.length,name:chs[0][1]};ui.baked=null;renderProps();
+   const step=()=>{ui.baking.i++;if(ui.baking.i>=chs.length){ui.baking=null;ui.baked=chs.map(c=>c[0]);renderProps();const ts=texSize();toast(`Bake finished: ${chs.length} maps @ ${ts[0]} × ${ts[1]} px`)}else{ui.baking.name=chs[ui.baking.i][1];renderProps();setTimeout(step,170)}};setTimeout(step,170)},
+ export(){toast(`Exported ${ui.baked.length} files to ${state.bake.out} (mockup – nothing was written)`)},
+ importMesh(){$('#fileMesh').click()},
+ newProject(){snap();state=defaultProject();state.cards=[];state.doc.ratio=1;setSel(null);frameUV();toast('New empty project.')},
+ save(){const json=JSON.stringify(state,null,1);modal('Save Project – LongHair_A.fhs.json',`<div class="note">The whole project is one human-readable JSON file (document, cards → strands → modifiers, bake settings). The same file is what the headless mode and the MCP tools read and write.</div><pre>${esc(json)}</pre>`,[['Download .json',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='LongHair_A.fhs.json';a.click()}],['Close']])},
+ open(){$('#fileOpen').click()},
+ help(){modal('Hotkeys',`<table>${[['F1 / F2 / F3','UV-Space / 3D viewport / split – drag the divider to resize'],['Tab','Viewport only – hide all UI'],['1 / 2 / 3','Select cards / strands / custom splines (sub-object modes)'],['Q  W  E  R  T','Select · Location · Rotation · Scale · Edit – act on the selected cards (1) or strands (2)'],['LMB','Select · Ctrl / Shift+click: add or remove · drag on empty space: box select · click empty space: deselect'],['LMB drag','Move the selection · click the same spot again: next item underneath'],['T + drag edge','Resize a card or strand · several cards: their bounding box is resized, the cards follow as a group · several strands: each one on its own · Shift: both sides from the centre'],['Custom spline (3)','Click / drag points · drag a handle: tangent (Shift: rotate only, Alt: break) · E / R: rotate / scale tangents of selected points · double-click the curve: add point · Ctrl+click: append · Del: remove points'],['Strands on a spline','“+ Strand” with a spline selected, drag a strand row onto the spline in the outliner, or paste with Ctrl+V'],['Curves in the Strand tab','Root / tip random: drag the handles (Shift: fine) · Thickness: drag points, double-click to add, double-click / right-click a point to remove'],['MMB drag','Pan the UV-Space (3D: pan camera)'],['Wheel','Zoom in / out'],['F','Frame the selection, otherwise the whole UV-Space'],['H / Alt+H','Show / hide the selected entries (hidden modifier = not applied) / unhide everything'],['Ctrl+X / Ctrl+C / Ctrl+V','Cut / copy / paste: modifiers into the selected strands, strands into the selected cards, cards as new cards'],['Ctrl+D / Del / Ctrl+A','Duplicate / delete / select all'],['Double-click a name','Rename a card or a strand in the outliner'],['Esc','Step up: modifier → strand → card → nothing'],['Ctrl+Z / Ctrl+Y','Undo / redo'],['Ctrl+S / Ctrl+O','Save / open project (.json)'],['Drag &amp; drop a file','FBX / glTF replaces the mesh in the scene · .json opens a project'],['Drag a preset','Colour or strand preset onto a strand or card (UV-Space or outliner)'],['Sliders','Drag slowly for fine steps, quickly for large steps · type any value into the number field – a value above the slider range becomes the new end of that slider'],['3D: drag','Orbit · click selects a mesh (Ctrl: several) and shows its UVs']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`,[['Close']])},
+ mcp(){modal('MCP Server & Headless',`<div class="note">The GUI is only one front end. The same core runs without a window and can be driven by an agent.</div>
+  <b>Headless</b><pre>fasthairstrand.exe --headless bake LongHair_A.fhs.json --out D:/Export/Hair --res 4096
+fasthairstrand.exe --headless render-preview LongHair_A.fhs.json --channel albedo --out preview.png
+fasthairstrand.exe --mcp            # MCP over stdio, no window
+fasthairstrand.exe --mcp-port 8765  # MCP next to the running GUI (live updates)</pre>
+  <b>MCP tools (draft)</b><table>${[['project_new / project_open / project_save','JSON project files'],['document_set','ratio, orientation'],['card_add / card_set / card_delete / card_mirror','UV island: location, rotation, size'],['strand_add / strand_set / strand_delete','strand parameters incl. placement, lock and colour'],['spline_add / spline_set_points / spline_delete','custom Bezier splines inside a card; strands attached to one follow it'],['modifier_add / modifier_set / modifier_delete / modifier_move','modifier stack'],['preset_list / preset_apply / preset_save','colour and strand presets'],['set_visible','any outliner entry'],['mesh_import / mesh_list / mesh_uvs','FBX / glTF (replaces the scene), UV islands for card placement'],['render_preview','PNG of UV-Space or 3D view, shaded or any channel – lets the agent see its result'],['bake / export','all channels, resolution, packing'],['get_state','whole project as JSON']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`,[['Close']])},
+ closeModal(){$('#modal').classList.remove('show')}
+};
+function reframe(){if(view.auto&&view.rect&&ui.view!=='3d')frameRect(...view.rect);updateHairTexture()}
+function setView(v){ui.view=v;refresh();requestAnimationFrame(reframe)}
+$('#fileOpen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)loadProject(f)});
+$('#fileMesh').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)replaceScene(f.name)});
+function modal(title,body,btns){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;const f=$('#modalFoot');f.innerHTML='';for(const [l,fn] of btns){const b=document.createElement('button');b.textContent=l;if(fn){b.className='pri';b.onclick=fn}else b.onclick=ACT.closeModal;f.appendChild(b)}$('#modal').classList.add('show')}
+$('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')ACT.closeModal()});
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
+
+/* ============================================================ keyboard */
+addEventListener('keydown',e=>{const el=e.target,typing=el.matches&&el.matches('input[type=text],input[type=number],textarea');
+  if(typing){if(e.key==='Enter'||e.key==='Escape')el.blur();return}
+  const k=e.key.toLowerCase(),open=$('#modal').classList.contains('show');
+  if(e.ctrlKey||e.metaKey){if(open&&'cxva'.includes(k))return;const m={z:'undo',y:'redo',s:'save',d:'duplicate',o:'open',c:'copy',x:'cut',v:'paste',a:'selectAll'}[k];if(m){e.preventDefault();ACT[m]()}return}
+  switch(e.key){
+    case 'F1':e.preventDefault();return setView('uv');case 'F2':e.preventDefault();return setView('3d');case 'F3':e.preventDefault();return setView('split');
+    case 'F10':e.preventDefault();return ACT.help();case 'Tab':e.preventDefault();return ACT.noui();case 'Delete':return ACT.del();
+    case 'Escape':{if(open)return ACT.closeModal();const s=ui.sel;if(s.kind==='spline'){if(ui.pts.length){ui.pts=[];renderProps();dirtyUV()}else setSel('card',selCards().map(c=>c.id));return}if(s.kind==='mod')setSel('strand',selStrands().map(L=>L.id));else if(s.kind==='strand')setSel('card',selCards().map(c=>c.id));else if(s.kind==='card')setSel(null);return}
+    case '?':return ACT.help()}
+  if(e.altKey){if(k==='h'){e.preventDefault();ACT.unhideAll()}return}
+  if(k==='1')return setMode('card');if(k==='2')return setMode('strand');if(k==='3')return setMode('spline');
+  const tool={q:'select',w:'move',e:'rotate',r:'scale',t:'edit'}[k];if(tool)return setTool(tool);
+  if(k==='h')ACT.toggleVis();else if(k==='f')ACT.frame()});
+
+/* ============================================================ start */
+initGL();setSel('card',[state.cards[0].id]);requestAnimationFrame(()=>{frameRect(0,0,...docSize());refresh()});
+</script>
+</body>
+</html>

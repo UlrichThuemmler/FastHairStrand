@@ -1,0 +1,31 @@
+[package]
+name = "fasthairstrand"
+description = "FastHairStrand: hair card texture generator (GUI, headless, MCP)."
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+fhs-core.workspace = true
+fhs-render.workspace = true
+# Start modes (--headless, --mcp, --mcp-port) and the MCP tools; the app fills its backend.
+fhs-mcp.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+wgpu.workspace = true
+glam.workspace = true
+log.workspace = true
+env_logger.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Decodes the window icon (PNG); HDRI thumbnails are computed in the rayon pool.
+image.workspace = true
+rayon.workspace = true
+
+[build-dependencies]
+# Exe icon and version info for the Explorer, as in MeshInspector. Not in the workspace
+# dependencies because only this crate needs it.
+winresource = "0.1"

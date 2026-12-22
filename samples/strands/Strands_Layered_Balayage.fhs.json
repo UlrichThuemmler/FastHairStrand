@@ -1,0 +1,1034 @@
+{
+ "format": "FastHairStrand",
+ "version": 5,
+ "doc": {
+  "grid": true,
+  "adaptive": true,
+  "steps": 24
+ },
+ "materials": [
+  {
+   "id": "m1",
+   "name": "Layered",
+   "ratio": 1,
+   "orient": "h",
+   "open": true,
+   "bake": true,
+   "cards": [
+    {
+     "id": "n1",
+     "name": "Card_Layered_Full",
+     "cx": 0.125,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n2",
+       "name": "Layer 100",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 150,
+       "seed": 3,
+       "pos": 0.5,
+       "spread": 0.92,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#1d120b",
+       "colTip": "#6e4a2c",
+       "gradPos": 0.5,
+       "gradLen": 0.9,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.65,
+       "mods": [
+        {
+         "id": "n3",
+         "type": "clump",
+         "visible": true,
+         "count": 8,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n4",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n5",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n6",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n7",
+       "name": "Layer 80",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 110,
+       "seed": 7,
+       "pos": 0.5,
+       "spread": 0.88,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.8,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#1d120b",
+       "colTip": "#6e4a2c",
+       "gradPos": 0.5,
+       "gradLen": 0.9,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.65,
+       "mods": [
+        {
+         "id": "n8",
+         "type": "clump",
+         "visible": true,
+         "count": 6,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n9",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n10",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n11",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n12",
+       "name": "Layer 62",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 70,
+       "seed": 11,
+       "pos": 0.5,
+       "spread": 0.8,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.62,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#3a2414",
+       "colTip": "#e3bd84",
+       "gradPos": 0.55,
+       "gradLen": 0.5,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.7,
+       "mods": [
+        {
+         "id": "n13",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n14",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n15",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n16",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n17",
+     "name": "Card_Layered_Medium",
+     "cx": 0.375,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n18",
+       "name": "Layer 100",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 120,
+       "seed": 5,
+       "pos": 0.5,
+       "spread": 0.85,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#1d120b",
+       "colTip": "#6e4a2c",
+       "gradPos": 0.5,
+       "gradLen": 0.9,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.65,
+       "mods": [
+        {
+         "id": "n19",
+         "type": "clump",
+         "visible": true,
+         "count": 6,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n20",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n21",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n22",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n23",
+       "name": "Layer 72",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 60,
+       "seed": 9,
+       "pos": 0.5,
+       "spread": 0.75,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.72,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#3a2414",
+       "colTip": "#e3bd84",
+       "gradPos": 0.55,
+       "gradLen": 0.5,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.7,
+       "mods": [
+        {
+         "id": "n24",
+         "type": "clump",
+         "visible": true,
+         "count": 4,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n25",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n26",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n27",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n28",
+     "name": "Card_Layered_Thin",
+     "cx": 0.625,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n29",
+       "name": "Layer 95",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 70,
+       "seed": 13,
+       "pos": 0.5,
+       "spread": 0.7,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.95,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#1d120b",
+       "colTip": "#6e4a2c",
+       "gradPos": 0.5,
+       "gradLen": 0.9,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.65,
+       "mods": [
+        {
+         "id": "n30",
+         "type": "clump",
+         "visible": true,
+         "count": 4,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n31",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n32",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n33",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n34",
+       "name": "Layer 60",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 30,
+       "seed": 17,
+       "pos": 0.5,
+       "spread": 0.55,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.6,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#3a2414",
+       "colTip": "#e3bd84",
+       "gradPos": 0.55,
+       "gradLen": 0.5,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.7,
+       "mods": [
+        {
+         "id": "n35",
+         "type": "clump",
+         "visible": true,
+         "count": 3,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n36",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n37",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n38",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n39",
+     "name": "Card_Layered_Accent",
+     "cx": 0.875,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n40",
+       "name": "Layer 85",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 28,
+       "seed": 19,
+       "pos": 0.5,
+       "spread": 0.55,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.85,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 92,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.1,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [
+        {
+         "t": 0.3,
+         "v": 2.6
+        },
+        {
+         "t": 0.75,
+         "v": 1.6
+        }
+       ],
+       "colRoot": "#3a2414",
+       "colTip": "#e3bd84",
+       "gradPos": 0.55,
+       "gradLen": 0.5,
+       "valVar": 0.25,
+       "hueVar": 0.03,
+       "spec": 0.7,
+       "mods": [
+        {
+         "id": "n41",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.75,
+         "bias": 1,
+         "rand": 0.4,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.55,
+           "v": 0.12
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n42",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.6,
+         "end": 1,
+         "rand": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n43",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.006,
+         "freq": 7,
+         "tipBias": 2,
+         "shared": 0,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n44",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    }
+   ]
+  }
+ ],
+ "scene": {
+  "meshFile": "Strands_Layered_Balayage.glb",
+  "shading": {
+   "Hair_Back": "pbr_hair",
+   "Hair_Outer": "pbr_hair",
+   "Hair_Strays": "pbr_hair",
+   "Hair_Top": "pbr_hair"
+  },
+  "slots": {},
+  "hair": {
+   "scatter": 0.6,
+   "specular": 0.5,
+   "roughness": 0.3,
+   "tangent": 0,
+   "backlit": 1,
+   "unlit": false
+  }
+ },
+ "bake": {
+  "res": 4096,
+  "ss": 2,
+  "pad": 8,
+  "fmt": "png",
+  "pack": "separate",
+  "out": "export/",
+  "pattern": "T_{project}_{id}{suffix}",
+  "ch": {
+   "albedo": true,
+   "alpha": true,
+   "spec": true,
+   "depth": true,
+   "normal": true,
+   "direction": true,
+   "roottip": true,
+   "id": true,
+   "ao": true
+  },
+  "suffix": {
+   "albedo": "_A",
+   "alpha": "_O",
+   "spec": "_S",
+   "depth": "_D",
+   "normal": "_N",
+   "direction": "_F",
+   "roottip": "_RT",
+   "id": "_ID",
+   "ao": "_AO"
+  }
+ }
+}

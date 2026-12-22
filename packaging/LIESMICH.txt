@@ -1,0 +1,152 @@
+﻿FastHairStrand
+==============
+
+Haar-Textur-Generator für Haircards. Erzeugt werden nur Texturen (Albedo, Alpha, Specular,
+Depth, Normal, Direction, Root-Tip, ID, Ambient Occlusion). Haarkarten-Meshes werden als
+FBX / glTF / GLB importiert, um das Ergebnis anzusehen, aber nie erzeugt oder exportiert.
+
+Start
+-----
+fasthairstrand.exe doppelklicken. Es wird nichts installiert. Das Programm legt neben sich
+zwei kleine Dateien an, sobald etwas geändert wird: settings.ini (Sprache, zuletzt
+benutzte Umgebung, Grund des UV-Space, Deckkraft der Mesh-UVs, zuletzt geöffnete Projekte)
+und presets.json (eigene Farb- und Strand-Presets). Wer eines der mitgelieferten Presets
+ändert oder löscht, bekommt eine dritte Datei, presets-overrides.json: Wird sie gelöscht,
+sind die mitgelieferten Presets wieder im Original; die eigenen bleiben.
+Datei > Zuletzt geöffnet zeigt die fünf Projekte, die zuletzt geöffnet oder gespeichert
+wurden, das jüngste oben; „Liste leeren“ am Ende leert die Liste.
+Deutsch einstellen: Tools > Language > Deutsch.
+
+Erste Schritte
+--------------
+1. Datei > Beispiel wählen öffnet ein Fenster mit allen Beispielprojekten als Bilder; ein
+   Klick auf ein Bild öffnet das Beispiel. Das erste, „LongHair A“, zeigt das Projekt
+   samples\LongHair_A.fhs.json mit seinem Kopf (samples\HeadHair.glb). Links die Textur
+   (UV-Space), rechts der Kopf mit dem Haar-Shader, der die Textur live benutzt, ohne Bake.
+   Die Beispiele ab dem dritten sind einzelne Frisuren (glatt, wellig, lockig, Coils, ein
+   Bob, ein Pony, ein Bart, ...), jede mit einem eigenen Kopf, der ihre Cards trägt:
+   Ausgangspunkte für eigene Cards. Sie nutzen die neueren Regler der Modifier (Translate X,
+   Strength curve, Masken, Contain); der Reiter Mods zeigt, wie.
+2. 2 drücken und im UV-Space eine Strand anklicken. Die Reiter rechts (Strand, Mods,
+   Color) ändern sie; der Kopf folgt. Im Reiter Mods legt „Translate X“ eines Clumps die
+   Clumps quer zur Strand (-1 = linker Rand, 0 = Mitte, 1 = rechter Rand). Jeder Modifier
+   hat eine „Maske“ zum Aufklappen: Sie bestimmt, auf welche Haare quer zur Strand er
+   wirkt. Der Modifier „Contain“ am Ende des Stacks hält die Haare im Rahmen der Strand
+   (Kürzen schneidet sie am Rand ab, Biegen lenkt sie zurück).
+3. Ein Beispiel öffnet als unbenanntes Projekt, damit es nie überschrieben wird: Ctrl+S
+   fragt nach einem eigenen Namen und Ort (der Kopf bleibt, wo er ist, und wird
+   wiedergefunden).
+4. Reiter „Bake“: „9 Maps backen“, danach „Dateien exportieren“. Die Dateien kommen in den
+   Ordner „export“ neben dem gespeicherten Projekt; ein ungespeichertes Projekt bittet
+   erst ums Speichern.
+
+Die wichtigsten Tasten („?“ in der Kopfleiste zeigt alle)
+---------------------------------------------------------
+F1 / F2 / F3          UV-Space / 3D-Viewport / beides
+Tab                   Bedienelemente aus- und einblenden
+1 / 2 / 3             Cards / Strands / CustomSplines auswählen
+Q W E R T             auswählen, verschieben, drehen, skalieren, Edit (Kante ziehen)
+Linke Maustaste       auswählen; ziehen: verschieben; auf leerer Fläche: Auswahlrahmen
+Mittlere Maustaste    verschieben; Mausrad: Zoom; F: Auswahl einpassen
+H / Alt+H             Auswahl ausblenden / alles einblenden
+Ctrl+C / X / V / D    kopieren, ausschneiden, einfügen, duplizieren; Entf löscht
+Ctrl+Shift+C / V      Einstellungen eines Eintrags kopieren / auf die ausgewählten
+                      Einträge desselben Typs einfügen (Strand: Form und Farbe;
+                      Modifier: nur dieselbe Art); Name und Platz bleiben
+Ctrl+Z / Ctrl+Y       rückgängig / wiederholen
+Ctrl+S / Ctrl+O       Projekt speichern / öffnen (*.fhs.json)
+Ctrl+Shift+E          backen und exportieren in einem Schritt (was der Reiter Bake
+                      angehakt hat)
+3D-Viewport           Alt + linke Taste: drehen; mittlere Taste: verschieben; Mausrad:
+                      Zoom; Alt + mittlere Taste: Licht und Umgebung drehen
+
+Meshes
+------
+Eine FBX-, glTF- oder GLB-Datei ins Fenster ziehen (oder Datei > Mesh importieren). Sie
+ersetzt das geladene Mesh. Jedes importierte Mesh liegt zuerst in „PBR-Default“; die
+Haarkarten in der Mesh-Liste auf „PBR-Hair“ ziehen gibt ihnen den Haar-Shader. Das Projekt
+merkt sich das, zusammen mit den Haar-Reglern und der Umgebung. Unter den Haar-Reglern
+steht „Anti-Aliasing“ (Aus, Standard, Hoch): Sobald sich nichts mehr bewegt, wird das Bild
+verfeinert, und dünnes Haar erscheint als saubere Linie statt als einzelne Punkte.
+Ausgewählte Meshes zeigen ihre UVs im UV-Space; mit dem Snap-Button „UV“ rasten Cards daran ein.
+
+Material-IDs (mehrere Texturen in einem Projekt)
+------------------------------------------------
+Ein Projekt enthält eine oder mehrere Material-IDs. Jede ist ein Textursatz mit eigenem
+UV-Space und eigenen Cards. Die Liste links im UV-Space zeigt jede ID als Leiste, darunter
+ihre Cards:
+  „+ ID“            legt eine ID an (mit dem Layout der aktiven)
+  Klick auf Leiste  macht sie zur aktiven ID; der UV-Space zeigt genau diese ID
+  Doppelklick       umbenennen
+  Zahnrad rechts    Ratio und Ausrichtung dieser ID; duplizieren, verschieben, löschen
+  Card ziehen       auf eine andere Leiste: Die Card wechselt in diese ID
+Ein Mesh bekommt seine Textur, indem man eine Leiste auf einen Slot im Material-Fenster
+unten im 3D-Viewport zieht oder im Slot auf den Namen klickt und eine ID wählt. Das Kreuz
+löst die Zuordnung. Slots ohne Zuordnung tragen den Zusatz „auto“ und zeigen die IDs der
+Reihe nach: das erste Material der Haar-Meshes die erste ID, das zweite Material die zweite
+und so weiter (dasselbe Material zeigt auf jedem Mesh dieselbe ID; gibt es mehr Materialien
+als IDs, zeigen die übrigen die erste). Ein Mesh mit zwei Materialien passt so ohne Ziehen
+zu einem Projekt mit zwei IDs. Wer die IDs umsortiert, ändert, was die „auto“-Slots zeigen.
+Mesh-UVs und UV-Snapping zeigen nur die Slots, die die aktive ID benutzen. Der kleine
+Pfeil am unteren Rand des Material-Fensters klappt es ein und wieder aus.
+Der Reiter „Bake“ listet jede Material-ID mit einem Haken, darüber „Alle“: Gebacken werden
+die angehakten, die Haken werden mit dem Projekt gespeichert. Der Name der ID steht immer
+in den Dateinamen, auch bei nur einer ID (T_LongHair_A_ID_01_A.png).
+Das Löschen einer ID, die Cards enthält, fragt vorher nach; Ctrl+Z holt sie in jedem Fall
+zurück.
+Das Beispiel „LongHair TwoIDs“ (Datei > Beispiel wählen) ist
+samples\LongHair_TwoIDs.fhs.json: lange Haare und Pony als zwei IDs an einem Kopf. Ratio und Ausrichtung stehen nicht mehr im Reiter
+„Doc“.
+
+Dunkles Haar auf dunklem Grund ist schlecht zu sehen: Der Reiter „Doc“ bietet für den
+UV-Space einen mittleren und einen hellen grauen Grund („Hintergrund“). Bake und Export
+bleiben davon unberührt. Der Slider „UV-Deckkraft“ darunter stellt ein, wie stark die
+Mesh-UVs zu sehen sind (Standard 30 %); das Einrasten an ihnen bleibt bei jedem Wert.
+
+Runde Locken: Der Reiter „Doc“ hat den Abschnitt „Interpolation“, wie die Interpolation
+einer Spline in 3ds Max. Mit „Adaptiv“ an (Standard) bekommt jedes Haar seine Punkte dort,
+wo es dreht: viele in einer Locke, zwei auf einem geraden Haar. Mit „Adaptiv“ aus bekommt
+jedes Haar gleich viele, gleichmäßig verteilte Segmente („Steps“); wenige Steps machen
+Locken kantig. Die Einstellung wird mit dem Projekt gespeichert und ändert die gebackenen
+Texturen. Ein Bake rechnet immer in der Qualität „Render“, egal welche Stufe (Preview,
+Work, Render) die Kopfleiste zeigt.
+
+Umgebungen
+----------
+Im Ordner hdri liegen die Umgebungsbilder für den 3D-Viewport (CC0, von Poly Haven, siehe
+hdri\README.md). Eigene .hdr- oder .exr-Dateien dazulegen; Auswahl im Reiter „Doc“.
+
+Ohne Fenster
+------------
+fasthairstrand.exe --headless bake <projekt.json> --out <ordner> --res 4096
+fasthairstrand.exe --headless render-preview <projekt.json> --channel albedo --out vorschau.png
+fasthairstrand.exe --headless render-3d <projekt.json> --out kopf.png --view front
+                                         der 3D-Viewport (Kopf mit Haar) als Bild
+fasthairstrand.exe --mcp                 MCP-Server über stdio für einen KI-Agenten
+fasthairstrand.exe <projekt.json> --mcp-port 47600    MCP neben dem Fenster (live)
+fasthairstrand.exe --help | more         alle Schalter
+
+Das Programm hat kein Konsolenfenster. Seine Textausgabe erscheint, wenn sie umgeleitet
+wird (wie es ein MCP-Client oder ein Skript tut, oder mit „| more“).
+Werkzeuge > MCP-Server und Headless im Programm zeigt eine fertige Client-Konfiguration.
+
+Windows-Warnung
+---------------
+Das Programm ist nicht digital signiert. Beim ersten Start kann Windows melden
+„Der Computer wurde durch Windows geschützt“: auf „Weitere Informationen“ klicken, dann
+auf „Trotzdem ausführen“.
+
+Voraussetzungen
+---------------
+Windows 10/11 (64 Bit), Grafikkarte mit DirectX 12.
+
+Lizenz
+------
+FastHairStrand steht unter der MIT-Lizenz, siehe LICENSE.
+Copyright (c) 2026 Ulrich Thümmler.
+Die Umgebungsbilder im Ordner hdri stammen von Poly Haven und sind CC0.
+THIRD-PARTY-LICENSES.txt nennt die Bibliotheken, aus denen das Programm gebaut ist, mit
+ihren Lizenztexten.
+
+Quelltext und neue Versionen:
+  https://github.com/UlrichThuemmler/FastHairStrand

@@ -1,0 +1,583 @@
+{
+ "format": "FastHairStrand",
+ "version": 5,
+ "doc": {
+  "grid": true,
+  "adaptive": true,
+  "steps": 24
+ },
+ "materials": [
+  {
+   "id": "m1",
+   "name": "Wet",
+   "ratio": 1,
+   "orient": "h",
+   "open": true,
+   "bake": true,
+   "cards": [
+    {
+     "id": "n1",
+     "name": "Card_Wet_Dense",
+     "cx": 0.125,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n2",
+       "name": "Wet",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 320,
+       "seed": 4,
+       "pos": 0.5,
+       "spread": 0.94,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.3,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#070708",
+       "colTip": "#2b2520",
+       "gradPos": 0.6,
+       "gradLen": 1,
+       "valVar": 0.18,
+       "hueVar": 0.02,
+       "spec": 1,
+       "mods": [
+        {
+         "id": "n3",
+         "type": "bend",
+         "visible": true,
+         "angle": 4,
+         "start": 0.35,
+         "end": 0.85,
+         "rand": 0.25,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n4",
+         "type": "clump",
+         "visible": true,
+         "count": 11,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.45,
+         "centerRand": -0.5,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.3,
+           "v": 0.04
+          },
+          {
+           "t": 0.8,
+           "v": 0.9
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n5",
+         "type": "taper",
+         "visible": true,
+         "start": 0.55,
+         "power": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n6",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n7",
+     "name": "Card_Wet_Medium",
+     "cx": 0.375,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n8",
+       "name": "Wet",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 190,
+       "seed": 7,
+       "pos": 0.5,
+       "spread": 0.88,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.3,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#070708",
+       "colTip": "#2b2520",
+       "gradPos": 0.6,
+       "gradLen": 1,
+       "valVar": 0.18,
+       "hueVar": 0.02,
+       "spec": 1,
+       "mods": [
+        {
+         "id": "n9",
+         "type": "bend",
+         "visible": true,
+         "angle": 6,
+         "start": 0.35,
+         "end": 0.85,
+         "rand": 0.25,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n10",
+         "type": "clump",
+         "visible": true,
+         "count": 6,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.45,
+         "centerRand": 0.5,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.3,
+           "v": 0.04
+          },
+          {
+           "t": 0.8,
+           "v": 0.9
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n11",
+         "type": "taper",
+         "visible": true,
+         "start": 0.55,
+         "power": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n12",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.15,
+         "rand": 0.7,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n13",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n14",
+     "name": "Card_Wet_Strings",
+     "cx": 0.625,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n15",
+       "name": "Wet",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 110,
+       "seed": 10,
+       "pos": 0.5,
+       "spread": 0.75,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.3,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#070708",
+       "colTip": "#2b2520",
+       "gradPos": 0.6,
+       "gradLen": 1,
+       "valVar": 0.18,
+       "hueVar": 0.02,
+       "spec": 1,
+       "mods": [
+        {
+         "id": "n16",
+         "type": "bend",
+         "visible": true,
+         "angle": -7,
+         "start": 0.35,
+         "end": 0.85,
+         "rand": 0.25,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n17",
+         "type": "clump",
+         "visible": true,
+         "count": 3,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.45,
+         "centerRand": 0.5,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.3,
+           "v": 0.04
+          },
+          {
+           "t": 0.8,
+           "v": 0.9
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n18",
+         "type": "taper",
+         "visible": true,
+         "start": 0.55,
+         "power": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n19",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.3,
+         "rand": 0.7,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n20",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n21",
+     "name": "Card_Wet_Drips",
+     "cx": 0.875,
+     "cy": 0.5,
+     "w": 0.25,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n22",
+       "name": "Wet",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 46,
+       "seed": 15,
+       "pos": 0.5,
+       "spread": 0.6,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 2.3,
+       "thickTip": 0.5,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#070708",
+       "colTip": "#2b2520",
+       "gradPos": 0.6,
+       "gradLen": 1,
+       "valVar": 0.18,
+       "hueVar": 0.02,
+       "spec": 1,
+       "mods": [
+        {
+         "id": "n23",
+         "type": "bend",
+         "visible": true,
+         "angle": 9,
+         "start": 0.35,
+         "end": 0.85,
+         "rand": 0.25,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n24",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.45,
+         "centerRand": 0,
+         "translateX": -0.55,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 0.2,
+         "strengthPts": [
+          {
+           "t": 0.3,
+           "v": 0.04
+          },
+          {
+           "t": 0.8,
+           "v": 0.9
+          }
+         ],
+         "curvePts": [
+          {
+           "t": 0.45,
+           "v": 0.85
+          }
+         ]
+        },
+        {
+         "id": "n25",
+         "type": "taper",
+         "visible": true,
+         "start": 0.55,
+         "power": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n26",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.45,
+         "rand": 0.7,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n27",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    }
+   ]
+  }
+ ],
+ "scene": {
+  "meshFile": "Strands_Wet_Clumps.glb",
+  "shading": {
+   "Hair_Back": "pbr_hair",
+   "Hair_Outer": "pbr_hair",
+   "Hair_Strays": "pbr_hair",
+   "Hair_Top": "pbr_hair"
+  },
+  "slots": {},
+  "hair": {
+   "scatter": 0.6,
+   "specular": 0.5,
+   "roughness": 0.3,
+   "tangent": 0,
+   "backlit": 1,
+   "unlit": false
+  }
+ },
+ "bake": {
+  "res": 4096,
+  "ss": 2,
+  "pad": 8,
+  "fmt": "png",
+  "pack": "separate",
+  "out": "export/",
+  "pattern": "T_{project}_{id}{suffix}",
+  "ch": {
+   "albedo": true,
+   "alpha": true,
+   "spec": true,
+   "depth": true,
+   "normal": true,
+   "direction": true,
+   "roottip": true,
+   "id": true,
+   "ao": true
+  },
+  "suffix": {
+   "albedo": "_A",
+   "alpha": "_O",
+   "spec": "_S",
+   "depth": "_D",
+   "normal": "_N",
+   "direction": "_F",
+   "roottip": "_RT",
+   "id": "_ID",
+   "ao": "_AO"
+  }
+ }
+}

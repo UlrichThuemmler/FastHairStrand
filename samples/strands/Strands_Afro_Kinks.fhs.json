@@ -1,0 +1,1252 @@
+{
+ "format": "FastHairStrand",
+ "version": 5,
+ "doc": {
+  "grid": true,
+  "adaptive": true,
+  "steps": 24
+ },
+ "materials": [
+  {
+   "id": "m1",
+   "name": "Afro",
+   "ratio": 1,
+   "orient": "h",
+   "open": true,
+   "bake": true,
+   "cards": [
+    {
+     "id": "n1",
+     "name": "Card_Afro_Dense_A",
+     "cx": 0.125,
+     "cy": 0.25,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n2",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 260,
+       "seed": 2,
+       "pos": 0.5,
+       "spread": 0.92,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n3",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n4",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.045,
+         "freq": 14,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n5",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n6",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.1,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n7",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n8",
+     "name": "Card_Afro_Dense_B",
+     "cx": 0.375,
+     "cy": 0.25,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n9",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 200,
+       "seed": 5,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n10",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n11",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.05,
+         "freq": 12,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n12",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n13",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.15,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n14",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n15",
+     "name": "Card_Afro_Medium",
+     "cx": 0.625,
+     "cy": 0.25,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n16",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 140,
+       "seed": 9,
+       "pos": 0.5,
+       "spread": 0.8,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n17",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n18",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.05,
+         "freq": 13,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n19",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n20",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.25,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n21",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n22",
+     "name": "Card_Afro_Thin",
+     "cx": 0.875,
+     "cy": 0.25,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n23",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 80,
+       "seed": 13,
+       "pos": 0.5,
+       "spread": 0.75,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n24",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n25",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.06,
+         "freq": 11,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n26",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n27",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.35,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n28",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n29",
+     "name": "Card_Afro_Soft_A",
+     "cx": 0.125,
+     "cy": 0.75,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n30",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 180,
+       "seed": 4,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n31",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n32",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.07,
+         "freq": 8,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n33",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n34",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.15,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n35",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n36",
+     "name": "Card_Afro_Soft_B",
+     "cx": 0.375,
+     "cy": 0.75,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n37",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 120,
+       "seed": 8,
+       "pos": 0.5,
+       "spread": 0.8,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n38",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n39",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.08,
+         "freq": 7,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n40",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n41",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.25,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n42",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n43",
+     "name": "Card_Afro_Sparse",
+     "cx": 0.625,
+     "cy": 0.75,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n44",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 60,
+       "seed": 15,
+       "pos": 0.5,
+       "spread": 0.7,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n45",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n46",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.07,
+         "freq": 9,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n47",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n48",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.4,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n49",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n50",
+     "name": "Card_Afro_Halo",
+     "cx": 0.875,
+     "cy": 0.75,
+     "w": 0.25,
+     "h": 0.5,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n51",
+       "name": "Kinks",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 26,
+       "seed": 6,
+       "pos": 0.5,
+       "spread": 0.7,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 0,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 1.5,
+       "thickTip": 0.7,
+       "thickRand": 0.3,
+       "thickPts": [],
+       "colRoot": "#0b0705",
+       "colTip": "#2e1d12",
+       "gradPos": 0.5,
+       "gradLen": 1,
+       "valVar": 0.35,
+       "hueVar": 0.03,
+       "spec": 0.35,
+       "mods": [
+        {
+         "id": "n52",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.5,
+         "bias": 0.8,
+         "rand": 0.5,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n53",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.08,
+         "freq": 10,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.3,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n54",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 18,
+         "tipBias": 0.6,
+         "shared": 0,
+         "ampRand": 0.7,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 0.25,
+         "curveRight": 0.25,
+         "curvePts": [
+          {
+           "t": 0.2,
+           "v": 1
+          },
+          {
+           "t": 0.8,
+           "v": 1
+          }
+         ]
+        },
+        {
+         "id": "n55",
+         "type": "cut",
+         "visible": true,
+         "amount": 0.55,
+         "rand": 0.8,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n56",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.6,
+         "depth": 0.8,
+         "margin": 0,
+         "rootMargin": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    }
+   ]
+  }
+ ],
+ "scene": {
+  "meshFile": "Strands_Afro_Kinks.glb",
+  "shading": {
+   "Hair_Cap": "pbr_hair",
+   "Hair_Tufts": "pbr_hair"
+  },
+  "slots": {},
+  "hair": {
+   "scatter": 0.6,
+   "specular": 0.5,
+   "roughness": 0.3,
+   "tangent": 0,
+   "backlit": 1,
+   "unlit": false
+  }
+ },
+ "bake": {
+  "res": 4096,
+  "ss": 2,
+  "pad": 8,
+  "fmt": "png",
+  "pack": "separate",
+  "out": "export/",
+  "pattern": "T_{project}_{id}{suffix}",
+  "ch": {
+   "albedo": true,
+   "alpha": true,
+   "spec": true,
+   "depth": true,
+   "normal": true,
+   "direction": true,
+   "roottip": true,
+   "id": true,
+   "ao": true
+  },
+  "suffix": {
+   "albedo": "_A",
+   "alpha": "_O",
+   "spec": "_S",
+   "depth": "_D",
+   "normal": "_N",
+   "direction": "_F",
+   "roottip": "_RT",
+   "id": "_ID",
+   "ao": "_AO"
+  }
+ }
+}
