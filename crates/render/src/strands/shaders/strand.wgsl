@@ -11,7 +11,8 @@
 // Colour target 0 holds the value of the selected channel times coverage, alpha = coverage
 // (the target is cleared to transparent, the resolve averages the samples). All colour
 // arithmetic is done on sRGB-encoded values, exactly like the mockup does on 0–255; nothing is
-// linearised and the target is a float format without sRGB encoding.
+// linearised and the target is a float format without sRGB encoding. (The pigment colour is
+// computed from linear light and encoded before it joins that arithmetic.)
 
 struct Frame {
     // clip = document * clip.xy + clip.zw. The sign of y is part of the scale (y down in the
@@ -33,8 +34,13 @@ struct Strand {
     root: vec4<f32>,
     // rgb = tip colour, w = gradient length
     tip: vec4<f32>,
-    // x = brightness variation, y = hue variation, z = specular level
+    // x = brightness variation, y = hue variation, z = specular level,
+    // w = 1 if the colour comes from the pigment (COL-7): root and tip are tints then
     vary: vec4<f32>,
+    // x = melanin, y = redness, z = melanin variation, w = saturation (COL-8)
+    pigment: vec4<f32>,
+    // rgb = dye (sRGB 0-1)
+    dye: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> frame: Frame;
@@ -98,6 +104,37 @@ fn vs_ribbon(in: RibbonIn) -> RibbonOut {
     return out;
 }
 
+// The constants of `fhs_core::color::pigment`, which names their sources.
+const EUMELANIN = vec3<f32>(0.419, 0.697, 1.37);
+const PHEOMELANIN = vec3<f32>(0.187, 0.4, 1.05);
+const PIGMENT_BLACK = 8.0;
+const PIGMENT_RED_WEIGHT = 0.419 / 0.187;
+const PIGMENT_PATH = 2.0;
+const PIGMENT_SURFACE = 0.008;
+const PIGMENT_SPREAD = 0.25;
+
+fn srgb_encode(light: vec3<f32>) -> vec3<f32> {
+    let low = light * 12.92;
+    let high = 1.055 * pow(light, vec3<f32>(1.0 / 2.4)) - vec3<f32>(0.055);
+    return select(high, low, light <= vec3<f32>(0.0031308));
+}
+
+// `fhs_core::StrandColor::pigment`: the colour of the pigment of one hair times the dye
+// (COL-7). The melanin of the hair is spread by its brightness random.
+fn pigment_color(val: f32) -> vec3<f32> {
+    let m = clamp(strand.pigment.x - val * strand.pigment.z * PIGMENT_SPREAD, 0.0, 1.0);
+    let r = clamp(strand.pigment.y, 0.0, 1.0);
+    let c = PIGMENT_BLACK * m * m;
+    let sigma = c * ((1.0 - r) * EUMELANIN + r * PIGMENT_RED_WEIGHT * PHEOMELANIN);
+    let through = exp(-PIGMENT_PATH * sigma);
+    let light = vec3<f32>(PIGMENT_SURFACE) + (1.0 - PIGMENT_SURFACE) * through;
+    // `pigment::saturate`: towards the grey of the same brightness; unchanged at 1.
+    let color = srgb_encode(light);
+    let s = clamp(strand.pigment.w, 0.0, 1.0);
+    let grey = dot(color, vec3<f32>(0.2126, 0.7152, 0.0722));
+    return (vec3<f32>(grey) * (1.0 - s) + color * s) * strand.dye.rgb;
+}
+
 // `fhs_core::StrandColor::albedo`: the root -> tip blend is evaluated per pixel on the UV
 // length, independent of the segment count (spec COL-2).
 fn albedo(t: f32, val: f32, hue: f32, shade: f32) -> vec3<f32> {
@@ -107,7 +144,11 @@ fn albedo(t: f32, val: f32, hue: f32, shade: f32) -> vec3<f32> {
     k = k * k * (3.0 - 2.0 * k);
     let base = mix(strand.root.rgb, strand.tip.rgb, k) * ((1.0 + val * strand.vary.x) * shade);
     let h = hue * strand.vary.y;
-    return base * vec3<f32>(1.0 + h, 1.0, 1.0 - h);
+    let rgb = base * vec3<f32>(1.0 + h, 1.0, 1.0 - h);
+    if (strand.vary.w > 0.5) {
+        return rgb * pigment_color(val);
+    }
+    return rgb;
 }
 
 fn safe_normalize(v: vec2<f32>, fallback: vec2<f32>) -> vec2<f32> {

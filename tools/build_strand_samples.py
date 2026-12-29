@@ -1,10 +1,11 @@
 """Builds the strand samples in samples/strands/ through the MCP server of the program.
 
 Every project is made with the same tools an MCP client has (project_new, card_add, spline_add,
-strand_add, modifier_add, material_set, command bake_set, mesh_import, mesh_shading_set,
+strand_add, modifier_add, material_set, command bake_set, mesh_import, mesh_shading_set, hair_set,
 project_save, render_preview); nothing is written into the project files by hand.
 
-    python tools/build_strand_samples.py [--exe target/release/fasthairstrand.exe] [name ...]
+    python tools/build_strand_samples.py [--exe target/release/fasthairstrand.exe]
+                                         [--generator <make_strand_mesh.exe>] [name ...]
 
 Projects, their meshes (`<name>.glb`: a head with hair cards whose UVs lie on the cards of the
 project, written by `cargo run -p fhs-render --example make_strand_mesh`, which this script
@@ -685,7 +686,8 @@ short = dict(ratio=1, orient="h", cards=[
 
 # file name -> (name of the material ID, which appears in the exported file names; layout and
 # cards; form of the hair cards of its mesh, see `fhs_render::hair::forms`). A layout with
-# "more" has further material IDs (name, layout); its mesh then names one form per ID.
+# "more" has further material IDs (name, layout); its mesh then names one form per ID. A layout
+# with "hair" sets controls of the hair shader for the 3D viewport.
 SAMPLES = {
     "Strands_Straight_Sleek": ("Sleek", straight, "long"),
     "Strands_Straight_Platinum": ("Platinum", platinum, "long"),
@@ -706,6 +708,10 @@ SAMPLES = {
     "Strands_Wisps_Hairline": ("Wisps", wisps, "hairline+slick"),
     "Strands_Short_Beard_Brow": ("Short", short, "beard_brow"),
 }
+# Twelve samples of one family, one per kind of hair (tools/strand_samples_natural.py).
+from strand_samples_natural import samples as natural_samples  # noqa: E402
+
+SAMPLES.update(natural_samples(S, M, keep_in))
 
 
 def add_strand(m, parent, s):
@@ -786,6 +792,9 @@ def build(m, generator, name, material, spec, form, repo):
     out = f"{repo}/samples/strands/{name}.fhs.json"
     m.call("project_save", path=out)
     add_mesh(m, generator, name, form, out)
+    if spec.get("hair"):
+        # The controls of the hair shader that suit this hair (the others keep their defaults).
+        m.call("hair_set", props=spec["hair"])
     m.call("project_save", path=out)
     prev = f"{repo}/target/strand_samples"
     os.makedirs(prev, exist_ok=True)
@@ -839,10 +848,14 @@ if __name__ == "__main__":
     exe = f"{REPO}/target/release/fasthairstrand.exe"
     if args[:1] == ["--exe"]:
         exe, args = os.path.abspath(args[1]).replace("\\", "/"), args[2:]
+    generator = None
+    if args[:1] == ["--generator"]:
+        # An already built make_strand_mesh, when the source tree does not compile just now.
+        generator, args = os.path.abspath(args[1]).replace("\\", "/"), args[2:]
     names = args or list(SAMPLES)
     os.makedirs(f"{REPO}/samples/strands", exist_ok=True)
     os.makedirs(f"{REPO}/target/strand_samples", exist_ok=True)
-    generator = mesh_generator(REPO)
+    generator = generator or mesh_generator(REPO)
     # The server runs in the folder of the samples: see add_mesh.
     m = Mcp(exe, f"{REPO}/samples/strands")
     try:

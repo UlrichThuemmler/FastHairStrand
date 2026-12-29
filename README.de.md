@@ -27,7 +27,7 @@ Fenster, im Bake und ohne Fenster.
 Die aktuelle Version liegt unter **[Releases](https://github.com/UlrichThuemmler/FastHairStrand/releases/latest)**:
 `FastHairStrand-<version>-win-x64.zip`. An beliebiger Stelle entpacken und `fasthairstrand.exe`
 starten; die Ordner `hdri` und `samples` bleiben daneben. **File → Select Sample…** öffnet eines
-der 20 Beispielprojekte.
+der 37 Beispielprojekte.
 
 Das Programm ist nicht signiert; Windows SmartScreen kann beim ersten Start warnen:
 „Weitere Informationen“ → „Trotzdem ausführen“.
@@ -45,8 +45,14 @@ Voraussetzungen: Windows 10/11 (64 Bit) und eine Grafikkarte mit DirectX 12.
 - **UV-Space**: das Textur-Dokument der aktiven Material-ID. *Cards* sind Rechtecke, die den
   UV-Inseln der Haarkarten entsprechen. In jeder Card liegen *Strands*; eine Strand erzeugt viele
   *Splines* (einzelne Haare) und trägt einen Stack von *Modifiern* (Clump, Wave / Curl, Frizz,
-  Flyaway, Length Cut, Taper, Bend, Contain). Eine *CustomSpline* ist eine Bezier-Kurve in einer
-  Card, der Strands folgen können.
+  Flyaway, Length Cut, Taper, Bend, Contain, Slant). Eine *CustomSpline* ist eine Bezier-Kurve in
+  einer Card, der Strands folgen können.
+- **Strähnen, die auffächern, sich einrollen und kreuzen**: Jeder Clump eines Clump-Modifiers
+  kann seine eigene Länge, seinen eigenen Schwung und seinen eigenen Ton haben, sodass eine
+  Strand in spitze Teilstränge auffächert; *Bend* mit *Tighten* rollt eine Strähne am Ende ein;
+  *Slant* gibt jedem Haar eine eigene Schräglage und einen eigenen Bogen, für die Einzelhaare,
+  die eine Strähne kreuzen; eine Welle kann ihre Perioden über die Card zählen, sodass Haare
+  verschiedener Länge im Takt schwingen.
 - **Clumps, wo man sie haben will**: Die Clumps eines Clump-Modifiers liegen gleichmäßig über die
   Breite der Strand, ein einzelner in der Mitte. *Translate X* verschiebt sie (−1 = linker Rand
   der Strand, 0 = Mitte, 1 = rechter Rand), und eine *Strength curve* von Root nach Tip bestimmt,
@@ -62,6 +68,11 @@ Voraussetzungen: Windows 10/11 (64 Bit) und eine Grafikkarte mit DirectX 12.
   beginnen und enden, werden in Prozent der Strand-Länge eingestellt und dürfen beide null sein.
 - **Farbe pro Spline entlang ihrer UV-Länge**, pro Pixel ausgewertet: keine Abstufungen, egal wie
   viele Segmente.
+- **Haarfarbe aus dem Pigment**: Neben Root- und Tip-Farbe kann eine Strand ihre Farbe aus
+  Melanin (von Weiß über Blond und Braun nach Schwarz), Redness (Anteil des roten Pigments),
+  einer Färbung und zwei Tönungen beziehen; Melanin variation streut das Pigment von Haar zu
+  Haar, sodass hellere Haare auch ihren Farbton verschieben. Die Absorption folgt dem
+  veröffentlichten Pigmentmodell der Haar-Darstellung (Eumelanin und Phäomelanin).
 - **3D-Viewport**: PBR, Umgebungslicht aus HDRI, Schatten und SSAO für den Kopf; ein Haar-Shader
   (Marschner-Modell in der Karis-Näherung) für die Haarkarten. Der Haar-Shader liest die Maps live
   aus dem Projekt: Eine Änderung im UV-Space erscheint ohne Bake am Kopf.
@@ -82,7 +93,7 @@ crates/
   app/     fasthairstrand  das Fenster: UV-Editor, Outliner, Reiter, i18n, Einstellungen.
 assets/    Icon (erzeugt mit `cargo run -p fhs-render --example make_icon`), eingebaute Studio-Umgebung
 hdri/      Umgebungsbilder für den 3D-Viewport (CC0, Poly Haven)
-samples/   Beispielprojekte (*.fhs.json) mit ihren Bildern (*.thumb.png) und Meshes; strands/ enthält 18 Frisuren, jede mit Kopf
+samples/   Beispielprojekte (*.fhs.json) mit ihren Bildern (*.thumb.png) und Meshes; strands/ enthält 35 Frisuren, jede mit Kopf
 mockup/    index.html, die klickbare Verhaltensreferenz
 packaging/ Kurzanleitungen, die ins Paket kommen
 tools/     build_strand_samples.py baut die Strähnen-Beispiele über den MCP-Server; third_party_licenses.py schreibt THIRD-PARTY-LICENSES.txt

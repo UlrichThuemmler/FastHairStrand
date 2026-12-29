@@ -9,7 +9,7 @@
 //! Which fields count per kind is said in one place, the lists below:
 //!
 //! - strand: shape and colour ([`STRAND_SETTINGS`], the fields of a strand preset and of a
-//!   colour preset together). Not the placement (`pos`, `spread`, `offV`, `length`, `rot`),
+//!   colour preset together, with both ways of giving the colour, `COL-7`). Not the placement (`pos`, `spread`, `offV`, `length`, `rot`),
 //!   not `lock` and `ampK`, which belong to the placement, and not the modifiers, which are
 //!   entries of their own. Because the placement stays, a strand in a card and a strand on a
 //!   custom spline exchange settings without further rules: the fields that mean something
@@ -31,8 +31,9 @@ use crate::commands::Props;
 use crate::model::{ModifierType, NodeKind, NodeRef, Project};
 
 /// The strand fields that are settings: the shape of a strand preset (without its modifiers)
-/// and the colour of a colour preset (`presets::SHAPE_KEYS`, `presets::COLOR_KEYS`).
-pub const STRAND_SETTINGS: [&str; 18] = [
+/// and the colour of a colour preset (`presets::SHAPE_KEYS`, `presets::COLOR_KEYS`), then
+/// the pigment (`model::PIGMENT_KEYS`).
+pub const STRAND_SETTINGS: [&str; 26] = [
     "count",
     "seed",
     "fan",
@@ -51,6 +52,14 @@ pub const STRAND_SETTINGS: [&str; 18] = [
     "valVar",
     "hueVar",
     "spec",
+    "colorMode",
+    "melanin",
+    "redness",
+    "dye",
+    "tintRoot",
+    "tintTip",
+    "melaninVar",
+    "saturation",
 ];
 /// The card fields that are settings: width, length, rotation and mirror.
 pub const CARD_SETTINGS: [&str; 4] = ["w", "h", "rot", "mirror"];
@@ -224,7 +233,11 @@ impl Settings {
         let kind = SettingsKind::of_node(project, node)?;
         let values = match kind {
             SettingsKind::Card => pick(project.card(&node.id)?, &CARD_SETTINGS),
-            SettingsKind::Strand => pick(project.strand(&node.id)?, &STRAND_SETTINGS),
+            // The full form: the project file leaves out pigment fields at their starting
+            // values, but pasting must set them on the target all the same.
+            SettingsKind::Strand => {
+                pick(&project.strand(&node.id)?.to_full_value(), &STRAND_SETTINGS)
+            }
             SettingsKind::Spline => pick(project.spline(&node.id)?, &SPLINE_SETTINGS),
             SettingsKind::Modifier(_) => project.modifier(&node.id)?.values(),
             SettingsKind::Material => return None,

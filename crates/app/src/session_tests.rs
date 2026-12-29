@@ -508,15 +508,15 @@ fn presets_apply_to_the_target_or_to_the_whole_selection() {
     s.set_sel(Some(NodeKind::Strand), ids(&["n26"]), false);
     s.save_color_preset("");
     s.save_strand_preset("My shape");
-    assert_eq!(s.presets.colors.last().unwrap().name, "Preset 7");
+    assert_eq!(s.presets.colors.last().unwrap().name, "Preset 15");
     assert_eq!(s.presets.strands.last().unwrap().name, "My shape");
     assert_eq!(
         s.presets.colors.last().unwrap().v.col_root.as_deref(),
         Some("#0e1f4a")
     );
-    s.delete_preset(PresetRef::Color(6));
+    s.delete_preset(PresetRef::Color(14));
     s.delete_preset(PresetRef::Strand(99));
-    assert_eq!((s.presets.colors.len(), s.presets.strands.len()), (6, 4));
+    assert_eq!((s.presets.colors.len(), s.presets.strands.len()), (14, 4));
 }
 
 #[test]
@@ -1636,7 +1636,7 @@ fn update_preset_writes_the_colours_into_the_current_preset() {
         (undo, revision),
         "presets belong to the program: the project is not changed"
     );
-    assert_eq!(s.presets.colors.len(), 6, "no preset was added");
+    assert_eq!(s.presets.colors.len(), 14, "no preset was added");
     assert_eq!(s.presets.colors[3].name, "Red");
     assert_eq!(s.presets.colors[3].v.col_tip.as_deref(), Some("#123456"));
     assert_eq!(s.presets.colors[3].v.col_root.as_deref(), Some("#4a140a"));

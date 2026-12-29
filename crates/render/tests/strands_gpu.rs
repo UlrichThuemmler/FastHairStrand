@@ -203,6 +203,116 @@ fn the_gradient_is_evaluated_per_pixel_along_the_hair() {
     }
 }
 
+/// Spec `COL-7`: with the colour given by the pigment, the shader shows what
+/// `StrandColor::albedo` computes: the pigment colour of each hair, spread by Melanin
+/// variation, times dye and tints, with brightness and hue variation on top. One thick hair
+/// per picture, so that the random values of the hair under a pixel are known.
+#[test]
+fn the_pigment_colour_is_the_same_on_cpu_and_gpu() {
+    let Some(gpu) = gpu() else { return };
+    let mut renderer = StrandRenderer::new(&gpu.device, &gpu.queue);
+    let mut seen_light = false;
+    let mut seen_dark = false;
+    let mut largest = 0u8;
+    for (seed, melanin, redness, plain) in [
+        (1, 0.6, 0.8, false),
+        (2, 0.6, 0.8, false),
+        (3, 0.35, 0.3, false),
+        (4, 0.8, 0.0, false),
+        (5, 0.2, 1.0, false),
+        (6, 0.5, 0.5, true),
+        (7, 0.0, 0.5, true),
+        (8, 1.0, 0.2, true),
+    ] {
+        let mut project = solid_card(0.0, false);
+        let strand = &mut project.materials[0].cards[0].strands[0];
+        *strand = Strand {
+            id: "s".into(),
+            count: 1,
+            seed,
+            spread: 0.0,
+            thick_root: 60.0,
+            thick_tip: 60.0,
+            thick_rand: 0.0,
+            root_end: 0.0,
+            tip_start: 100.0,
+            color_mode: fhs_core::ColorMode::Melanin,
+            melanin,
+            redness,
+            grad_pos: 0.5,
+            grad_len: 1.0,
+            ..Strand::default()
+        };
+        if !plain {
+            // Everything that takes part in the colour at once.
+            strand.melanin_var = 1.0;
+            strand.val_var = 0.3;
+            strand.hue_var = 0.1;
+            strand.dye = "#ffd9b0".into();
+            strand.tint_root = "#b0b0c0".into();
+            strand.tint_tip = "#fff2d0".into();
+            // `COL-8`: every second one with less of the colour of the pigment.
+            if seed % 2 == 0 {
+                strand.saturation = 0.45;
+            }
+        } else {
+            // White dye and white tints: the pigment colour alone.
+            strand.melanin_var = 0.0;
+            strand.val_var = 0.0;
+            strand.hue_var = 0.0;
+        }
+        let strand = strand.clone();
+        let draws = GeometryCache::new().draw_list(&project, 0, Quality::Render);
+        assert_eq!(draws.len(), 1);
+        let hair = draws[0].geometry.splines[0];
+        seen_light |= hair.val > 0.2;
+        seen_dark |= hair.val < -0.2;
+        let color = fhs_core::StrandColor::from_strand(&strand);
+        assert_eq!(color, draws[0].color);
+        for (channel, shade) in [
+            (DisplayChannel::Albedo, 1.0),
+            (
+                DisplayChannel::Shaded,
+                fhs_core::color::shaded_depth_factor(hair.z),
+            ),
+        ] {
+            let picture = render_document(&mut renderer, &project, channel, 256, Background::Cards);
+            // The card runs from y = 0.2 (root) to y = 0.8 (tip) of the document; the hair
+            // lies in its middle, 15 pixels wide.
+            for step in 1..=19u32 {
+                let y = ((0.2 + 0.6 * step as f32 / 20.0) * 256.0) as u32;
+                let t = ((y as f32 + 0.5) / 256.0 - 0.2) / 0.6;
+                let expected = color
+                    .albedo(t, hair.val, hair.hue, shade)
+                    .map(|c| (c * 255.0).clamp(0.0, 255.0).round() as u8);
+                let got = picture.at(128, y);
+                assert_eq!(got[3], 255, "the hair covers the pixel");
+                for c in 0..3 {
+                    largest = largest.max(got[c].abs_diff(expected[c]));
+                    assert!(
+                        close(got[c], expected[c], 2),
+                        "seed {seed}, {channel:?}, t = {t}: {got:?} on the GPU, {expected:?} on the CPU"
+                    );
+                }
+            }
+            if plain && channel == DisplayChannel::Albedo {
+                let pigment = fhs_core::color::pigment::color(melanin as f32, redness as f32)
+                    .map(|c| (c * 255.0).round() as u8);
+                let got = picture.at(128, 128);
+                assert!(
+                    (0..3).all(|c| close(got[c], pigment[c], 1)),
+                    "white dye and tints: {got:?} is the pigment colour {pigment:?}"
+                );
+            }
+        }
+    }
+    assert!(
+        seen_light && seen_dark,
+        "the seeds cover a lighter and a darker hair"
+    );
+    eprintln!("largest difference between CPU and GPU: {largest} of 255");
+}
+
 #[test]
 fn channels_have_their_background_inside_cards_only() {
     let Some(gpu) = gpu() else { return };

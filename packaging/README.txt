@@ -31,7 +31,10 @@ First steps
    clumps across the strand (-1 = left edge, 0 = middle, 1 = right edge). Every modifier
    has a "Mask" that opens: it says which hairs across the strand the modifier acts on.
    The modifier "Contain" at the end of the stack keeps the hairs inside the box of the
-   strand (Cut shortens them at the border, Bend turns them back).
+   strand (Cut shortens them at the border, Bend turns them back). In the tab Color,
+   "Color by" switches between two colours (Colors) and the pigment of the hair
+   (Melanin: Melanin 0 = white, 0.25 = blonde, 0.5 = brown, 1 = black; Redness turns
+   brown towards copper and red; Dye color and the two tints lie over it).
 3. A sample opens as an untitled project, so that it is never written over: Ctrl+S asks
    for a name and a place of your own (the head stays where it is and is found again).
 4. Tab "Bake": "Bake 9 maps", then "Export files". The files go into the folder "export"

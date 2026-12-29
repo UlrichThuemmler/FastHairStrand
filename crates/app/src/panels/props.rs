@@ -43,13 +43,59 @@ pub fn slider_with(
     key: &str,
     label: &str,
     hint: Option<&str>,
-    (min, default_max, step): (f64, f64, f64),
+    range: (f64, f64, f64),
     value: f64,
 ) {
-    let max = session.slider_max(target, key, default_max, value);
+    slider_row(ui, session, target, key, label, hint, range, value, false);
+}
+
+/// A slider row for a parameter whose range is a limit (the pigment values, `COL-7`): a
+/// typed value outside it becomes the nearest end, and the slider keeps its range.
+pub fn slider_limited(
+    ui: &mut egui::Ui,
+    session: &mut Session,
+    target: &PropTarget,
+    info: &ParamInfo,
+    value: f64,
+) {
+    let texts = tr();
+    slider_row(
+        ui,
+        session,
+        target,
+        info.key,
+        texts.label(info.label),
+        texts.hint(info.label),
+        (info.min, info.max, info.step),
+        value,
+        true,
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+fn slider_row(
+    ui: &mut egui::Ui,
+    session: &mut Session,
+    target: &PropTarget,
+    key: &str,
+    label: &str,
+    hint: Option<&str>,
+    (min, default_max, step): (f64, f64, f64),
+    value: f64,
+    limited: bool,
+) {
+    let max = if limited {
+        default_max
+    } else {
+        session.slider_max(target, key, default_max, value)
+    };
     // A slider that reaches below zero (Translate X, an angle) takes typed values below
     // its lower end as well; the track then starts at the value.
-    let min = if min < 0.0 { min.min(value) } else { min };
+    let min = if min < 0.0 && !limited {
+        min.min(value)
+    } else {
+        min
+    };
     let output = value_slider(
         ui,
         (format!("{target:?}"), key),
@@ -64,6 +110,9 @@ pub fn slider_with(
         }
         Some(SliderEvent::Clicked(v)) => {
             session.set_prop(target, key, json_number(v, step), false);
+        }
+        Some(SliderEvent::Typed(v)) if limited => {
+            session.set_prop(target, key, json_number(v.clamp(min, max), step), true);
         }
         Some(SliderEvent::Typed(v)) => {
             // A value above the maximum becomes the new end of this slider (`IN-3`).
@@ -504,8 +553,11 @@ pub fn preset_chips(
                 )
             } else {
                 let preset = &session.presets.colors[index];
-                let root = parse_color(preset.v.col_root.as_deref().unwrap_or("#808080"));
-                let tip = parse_color(preset.v.col_tip.as_deref().unwrap_or("#808080"));
+                // What the preset looks like on a strand: its two colours, or the colour
+                // of its pigment under its tints (`COL-7`).
+                let (root, tip) = preset.v.swatch();
+                let rgb = |c: [u8; 3]| Color32::from_rgb(c[0], c[1], c[2]);
+                let (root, tip) = (rgb(root), rgb(tip));
                 let is_current = current == Some(index);
                 chip(
                     ui,
@@ -637,6 +689,9 @@ mod tests {
         }
         for key in ["gradPos", "gradLen", "valVar", "hueVar", "spec"] {
             assert_eq!(param(&ranges::COLOR_PARAMS, key).key, key);
+        }
+        for key in ["melanin", "redness", "melaninVar", "saturation"] {
+            assert_eq!(param(&ranges::PIGMENT_PARAMS, key).key, key);
         }
         for key in ["u", "v", "tangentAngle", "tangentIn", "tangentOut"] {
             assert_eq!(param(&ranges::POINT_PARAMS, key).key, key);

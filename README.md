@@ -25,7 +25,7 @@ window, in a bake and without a window.
 
 Get the latest version from **[Releases](https://github.com/UlrichThuemmler/FastHairStrand/releases/latest)**:
 `FastHairStrand-<version>-win-x64.zip`. Unzip anywhere and run `fasthairstrand.exe`; keep the
-`hdri` and `samples` folders next to it. **File → Select Sample…** opens one of the 20 sample
+`hdri` and `samples` folders next to it. **File → Select Sample…** opens one of the 37 sample
 projects.
 
 The program is not code-signed, so Windows SmartScreen may warn on first start:
@@ -44,8 +44,13 @@ Requirements: Windows 10/11 (64-bit) and a graphics card with DirectX 12.
 - **UV-Space**: the texture document of the active material ID. *Cards* are rectangles that match the
   UV islands of the hair cards. Each card holds *strands*; a strand generates many *splines*
   (single hairs) and carries a stack of *modifiers* (clump, wave / curl, frizz, flyaway, length
-  cut, taper, bend, contain). A *custom spline* is a Bezier curve inside a card that strands can
-  follow.
+  cut, taper, bend, contain, slant). A *custom spline* is a Bezier curve inside a card that
+  strands can follow.
+- **Locks that fan out, roll in and cross**: each clump of a Clump modifier can have its own
+  length, its own sway and its own tone, so a strand fans out into pointed tails; *Bend* with
+  *Tighten* rolls a lock in at its end; *Slant* gives every hair a slant and an arc of its own,
+  for the single hairs that cross a lock; a wave can count its periods along the card, so that
+  hairs of different length swing in step.
 - **Clumps where you want them**: the clumps of a Clump modifier lie evenly across the strand, a
   single one in the middle. *Translate X* moves them (-1 = left edge of the strand, 0 = middle,
   1 = right edge), and a *strength curve* from root to tip says how the hairs come together.
@@ -59,6 +64,11 @@ Requirements: Windows 10/11 (64-bit) and a graphics card with DirectX 12.
   random are set in percent of the strand length, and both may be zero.
 - **Colour per spline along its UV length**, evaluated per pixel: no banding, whatever the
   segment count.
+- **Hair colour from pigment**: besides a root and a tip colour, a strand can take its colour
+  from Melanin (white over blonde and brown to black), Redness (the share of the red pigment), a
+  dye colour and two tints; Melanin variation spreads the pigment from hair to hair, so lighter
+  hairs also shift their hue. The absorption follows the published pigment model of hair
+  rendering (eumelanin and pheomelanin).
 - **3D viewport**: PBR, image-based lighting, shadows and SSAO for the head; a hair shader
   (Marschner model in the Karis approximation) for the hair cards. The hair shader reads the maps
   live from the project, so a change in the UV-Space shows on the head without baking.
@@ -79,7 +89,7 @@ crates/
   app/     fasthairstrand  the window: UV editor, outliners, tabs, i18n, settings.
 assets/    icon (written by `cargo run -p fhs-render --example make_icon`), built-in studio environment
 hdri/      environment images for the 3D viewport (CC0, Poly Haven)
-samples/   sample projects (*.fhs.json) with their pictures (*.thumb.png) and meshes; strands/ holds 18 hairstyles, each with a head
+samples/   sample projects (*.fhs.json) with their pictures (*.thumb.png) and meshes; strands/ holds 35 hairstyles, each with a head
 mockup/    index.html, the clickable reference for the behaviour
 packaging/ short instructions that go into the package
 tools/     build_strand_samples.py builds the strand samples through the MCP server; third_party_licenses.py writes THIRD-PARTY-LICENSES.txt

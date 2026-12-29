@@ -3030,3 +3030,404 @@ fn the_margin_of_contain_can_leave_the_roots_where_they_are() {
         fine(&with(&plain, &[("margin", 0.25)]))
     );
 }
+
+// ---------------------------------------------------------------- MOD-7 … MOD-12, COL-9
+
+/// The splines in index order with their attributes.
+fn attrs_by_index(g: &StrandGeometry) -> Vec<SplineAttrs> {
+    let mut v = g.splines.clone();
+    v.sort_by_key(|a| a.index);
+    v
+}
+
+#[test]
+fn slant_gives_every_hair_a_straight_course_of_its_own() {
+    let plain = by_index(&gen(&strand(Vec::new())));
+    let slanted = |amount: f64, bow: f64| {
+        by_index(&gen(&strand(vec![modifier(
+            "m",
+            ModifierType::Slant,
+            &[("amount", amount), ("bow", bow)],
+        )])))
+    };
+    let straight = slanted(0.4, 0.0);
+    let (mut left, mut right) = (0, 0);
+    for (p, q) in plain.iter().zip(&straight) {
+        // The root stays; the tip arrives at most `amount` card widths beside its place.
+        assert_eq!(p[0], q[0]);
+        let moved = f64::from(q[24][0] - p[24][0]);
+        assert!(moved.abs() <= 0.4 * W + 1e-6, "{moved}");
+        if moved < 0.0 {
+            left += 1;
+        } else {
+            right += 1;
+        }
+        // A straight line: every point lies on the way from root to tip.
+        for k in 0..=24 {
+            let on = f64::from(q[0][0]) + f64::from(q[24][0] - q[0][0]) * k as f64 / 24.0;
+            assert!((f64::from(q[k][0]) - on).abs() < 1e-6);
+        }
+    }
+    assert!(left > 8 && right > 8, "{left} / {right}");
+
+    // The bow leaves root and tip where they are and moves the middle, by up to
+    // amount x bow card widths.
+    let bowed = slanted(0.4, 0.5);
+    let mut most: f64 = 0.0;
+    for (p, q) in straight.iter().zip(&bowed) {
+        assert_eq!(p[0], q[0]);
+        assert!((p[24][0] - q[24][0]).abs() < 1e-6);
+        most = most.max(f64::from(q[12][0] - p[12][0]).abs());
+    }
+    assert!(most > 0.1 * W && most <= 0.4 * 0.5 * W + 1e-6, "{most}");
+
+    // Nothing at 0, and the mask holds.
+    assert_eq!(slanted(0.0, 0.5), plain);
+    let half = by_index(&gen(&strand(vec![modifier(
+        "m",
+        ModifierType::Slant,
+        &[("amount", 0.4), ("maskLeft", 0.5)],
+    )])));
+    assert!(plain
+        .iter()
+        .zip(&half)
+        .all(|(p, q)| p[0][0] >= 0.0 || p == q));
+}
+
+#[test]
+fn a_wave_can_count_its_periods_along_the_strand_or_the_card() {
+    // Hairs that start and end at different heights.
+    let waved = |per: f64, off_v: f64, length: f64| Strand {
+        root_end: 40.0,
+        tip_start: 60.0,
+        off_v,
+        length,
+        ..strand(vec![modifier(
+            "w",
+            ModifierType::Wave,
+            &[
+                ("amp", 0.1),
+                ("freq", 2.0),
+                ("phaseRand", 0.0),
+                ("ampRand", 0.0),
+                ("per", per),
+            ],
+        )])
+    };
+    // How far the hairs are from the one wave `place` would give all of them, at the points
+    // beyond the fade of each hair.
+    let off_step = |s: &Strand, place: &dyn Fn(f64) -> f64| {
+        let h = s.length * H;
+        let mut worst: f64 = 0.0;
+        for p in by_index(&gen(s)) {
+            for k in 6..=24 {
+                let along = (f64::from(p[k][1]) + h / 2.0) / h;
+                let wave = 0.1 * W * (TAU_MOCKUP * 2.0 * place(along)).sin();
+                worst = worst.max((f64::from(p[k][0] - p[0][0]) - wave).abs());
+            }
+        }
+        worst
+    };
+    // Per hair (as always) the hairs are out of step.
+    assert!(off_step(&waved(0.0, 0.0, 1.0), &|u| u) > 0.05 * W);
+    // Per strand all hairs lie on one wave over the length of the strand.
+    assert!(off_step(&waved(1.0, 0.0, 1.0), &|u| u) < 1e-6);
+    // Per card a strand of half the length that starts a quarter down lies on the wave of
+    // the card.
+    assert!(off_step(&waved(2.0, 0.25, 0.5), &|u| 0.25 + 0.5 * u) < 1e-6);
+    assert!(off_step(&waved(1.0, 0.25, 0.5), &|u| 0.25 + 0.5 * u) > 0.05 * W);
+}
+
+#[test]
+fn length_cut_limits_the_length_of_a_hair() {
+    let scattered = |params: &[(&str, f64)]| Strand {
+        root_end: 100.0,
+        tip_start: 95.0,
+        count: 200,
+        ..strand(vec![modifier("c", ModifierType::Cut, params)])
+    };
+    let lengths = |s: &Strand| -> Vec<f64> {
+        by_index(&gen(s))
+            .iter()
+            .map(|p| f64::from(p[24][1] - p[0][1]) / H)
+            .collect()
+    };
+    // No limit at 1: as without the parameter.
+    let free = lengths(&scattered(&[("amount", 0.0)]));
+    assert!(free.iter().any(|l| *l > 0.5));
+    // With a limit no hair is longer, and the roots still lie all over the strand.
+    let s = scattered(&[("amount", 0.0), ("rand", 0.5), ("maxLen", 0.2)]);
+    let short = lengths(&s);
+    assert_eq!(short.len(), free.len());
+    assert!(short.iter().all(|l| *l <= 0.2 + 1e-6), "{short:?}");
+    assert!(short.iter().any(|l| *l < 0.12) && short.iter().any(|l| *l > 0.18));
+    let (roots, _) = ends(&gen(&s));
+    assert!(roots.iter().any(|v| *v < 0.2) && roots.iter().any(|v| *v > 0.7));
+    // Randomness 0: every hair that was longer is exactly as long as the limit.
+    let even = lengths(&scattered(&[
+        ("amount", 0.0),
+        ("rand", 0.0),
+        ("maxLen", 0.2),
+    ]));
+    for (l, was) in even.iter().zip(&free) {
+        assert!((l - was.min(0.2)).abs() < 1e-6, "{l} / {was}");
+    }
+}
+
+#[test]
+fn the_clumps_of_a_strand_can_differ_in_length_height_sway_and_colour() {
+    let with = |params: &[(&str, f64)]| {
+        let mut all = vec![("count", 4.0), ("rand", 0.0), ("centerRand", 0.0)];
+        all.extend_from_slice(params);
+        strand(vec![modifier("c", ModifierType::Clump, &all)])
+    };
+    let base = gen(&with(&[]));
+    // Which clump a hair belongs to: the nearest of four even centres.
+    let clump_of = |x: f64| ((x / (0.85 * W) + 0.5) * 4.0).floor().clamp(0.0, 3.0) as usize;
+    let roots = root_x(&base);
+
+    // Length random: the hairs of a clump end together, the clumps at different lengths.
+    let g = gen(&with(&[("lengthRand", 0.6)]));
+    let tips: Vec<f64> = by_index(&g)
+        .iter()
+        .map(|p| f64::from(p[24][1]) + H / 2.0)
+        .collect();
+    let mut ends_of = [f64::NAN; 4];
+    for (x, tip) in roots.iter().zip(&tips) {
+        let c = clump_of(*x);
+        if ends_of[c].is_nan() {
+            ends_of[c] = *tip;
+        }
+        assert!((ends_of[c] - tip).abs() < 1e-6, "one length per clump");
+        assert!(*tip >= 0.4 * H - 1e-6 && *tip <= H + 1e-6);
+    }
+    assert!(ends_of.windows(2).any(|w| (w[0] - w[1]).abs() > 0.02 * H));
+
+    // Curve random: with the straight strength curve the pull at half the length is 0.5;
+    // each clump now has its own.
+    let share_at_half = |g: &StrandGeometry| -> Vec<f64> {
+        by_index(g)
+            .iter()
+            .map(|p| {
+                let (root, mid, tip) =
+                    (f64::from(p[0][0]), f64::from(p[12][0]), f64::from(p[24][0]));
+                (mid - root) / (tip - root)
+            })
+            .collect()
+    };
+    let even = with(&[("strength", 1.0), ("bias", 1.0)]);
+    assert!(share_at_half(&gen(&even))
+        .iter()
+        .all(|s| !s.is_finite() || (s - 0.5).abs() < 1e-4));
+    let moved = gen(&with(&[
+        ("strength", 1.0),
+        ("bias", 1.0),
+        ("curveRand", 0.6),
+    ]));
+    assert_eq!(root_x(&moved), roots);
+    assert_ne!(moved.positions, gen(&even).positions);
+
+    // Sway: a single clump that holds all hairs on its centre from the root on leaves the
+    // straight line, all hairs together.
+    let one = |wander: f64| {
+        gen(&strand(vec![modifier(
+            "c",
+            ModifierType::Clump,
+            &[
+                ("count", 1.0),
+                ("strength", 1.0),
+                ("rand", 0.0),
+                ("strengthRoot", 1.0),
+                ("wander", wander),
+            ],
+        )]))
+    };
+    assert!(one(0.0).positions.iter().all(|p| p[0].abs() < 1e-7));
+    let swaying = by_index(&one(0.3));
+    let mut most: f64 = 0.0;
+    for p in &swaying {
+        assert!(p[0][0].abs() < 1e-7, "the root stays");
+        for k in 0..=24 {
+            assert!((p[k][0] - swaying[0][k][0]).abs() < 1e-6, "one way for all");
+            assert!(f64::from(p[k][0]).abs() <= 0.3 * W * k as f64 / 24.0 + 1e-6);
+            most = most.max(f64::from(p[k][0]).abs());
+        }
+    }
+    assert!(most > 0.02 * W, "{most}");
+
+    // Clump colour: the hairs of a clump share brightness and hue random.
+    let own = attrs_by_index(&base);
+    let shared = attrs_by_index(&gen(&with(&[("colorVar", 1.0)])));
+    let half = attrs_by_index(&gen(&with(&[("colorVar", 0.5)])));
+    let mut of_clump = [(f32::NAN, f32::NAN); 4];
+    for (i, x) in roots.iter().enumerate() {
+        let c = clump_of(*x);
+        if of_clump[c].0.is_nan() {
+            of_clump[c] = (shared[i].val, shared[i].hue);
+        }
+        assert_eq!((shared[i].val, shared[i].hue), of_clump[c]);
+        assert!((half[i].val - (own[i].val + shared[i].val) / 2.0).abs() < 1e-6);
+        // Depth and id stay the hair's own.
+        assert_eq!((shared[i].z, shared[i].id), (own[i].z, own[i].id));
+    }
+    assert!(of_clump.windows(2).any(|w| w[0] != w[1]));
+    assert!(own.windows(2).all(|w| w[0].val != w[1].val));
+}
+
+#[test]
+fn a_tightened_bend_is_a_spiral_of_the_same_angle_and_length() {
+    let bent = |tighten: f64| {
+        let s = centre_line(vec![modifier(
+            "b",
+            ModifierType::Bend,
+            &[("angle", 180.0), ("start", 0.0), ("tighten", tighten)],
+        )]);
+        gen(&s).spline_points(0).to_vec()
+    };
+    let turns = |p: &[[f32; 2]]| -> Vec<f64> {
+        (1..24)
+            .map(|k| {
+                let (a, b) = (
+                    [p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]],
+                    [p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]],
+                );
+                f64::from(a[0] * b[1] - a[1] * b[0]).atan2(f64::from(a[0] * b[0] + a[1] * b[1]))
+            })
+            .collect()
+    };
+    let (arc, roll, unroll) = (bent(0.0), bent(1.0), bent(-1.0));
+    for p in [&arc, &roll, &unroll] {
+        // The length along the hair is kept (the chords are a little shorter than the arc).
+        let length: f64 = (0..24)
+            .map(|k| f64::from(p[k + 1][0] - p[k][0]).hypot(f64::from(p[k + 1][1] - p[k][1])))
+            .sum();
+        assert!(length <= H + 1e-6 && length > 0.99 * H, "{length}");
+        // The hair turns one way, by half a turn in all.
+        let t = turns(p);
+        assert!(t.iter().all(|a| *a <= 1e-9), "{t:?}");
+        let total: f64 = t.iter().sum();
+        assert!(total.abs() > 170f64.to_radians() && total.abs() < 180f64.to_radians());
+    }
+    // The arc turns evenly, the spiral more and more (or less and less).
+    let (even, more, less) = (turns(&arc), turns(&roll), turns(&unroll));
+    assert!(even.windows(2).all(|w| (w[0] - w[1]).abs() < 1e-5));
+    assert!(more.windows(2).all(|w| w[1].abs() > w[0].abs()));
+    assert!(less.windows(2).all(|w| w[1].abs() < w[0].abs()));
+    assert!(more[22].abs() > 1.8 * even[0].abs() && more[0].abs() < 0.2 * even[0].abs());
+    // It starts along the strand and ends against it, like the arc.
+    let end = [roll[24][0] - roll[23][0], roll[24][1] - roll[23][1]];
+    assert!(end[1] < 0.0 && end[0].abs() < 0.2 * end[1].abs());
+    // Adaptive: smooth where it is tight.
+    let s = centre_line(vec![modifier(
+        "b",
+        ModifierType::Bend,
+        &[("angle", 250.0), ("start", 0.6), ("tighten", 1.0)],
+    )]);
+    let g = adaptive(&s);
+    let limit = Quality::Render.tolerance().max_angle as f32 + 0.5;
+    assert!(joints(&g, 0).iter().all(|(a, _)| *a <= limit));
+    assert!(all_finite(&g));
+}
+
+#[test]
+fn contain_can_take_the_card_as_its_frame() {
+    // A narrow strand whose wave is wider than its own box and wider than the card.
+    let wild = |params: &[(&str, f64)]| Strand {
+        spread: 0.2,
+        pos: 0.4,
+        ..strand(vec![
+            modifier(
+                "w",
+                ModifierType::Wave,
+                &[("amp", 0.9), ("freq", 1.5), ("phaseRand", 1.0)],
+            ),
+            modifier("k", ModifierType::Contain, params),
+        ])
+    };
+    // Across the card, from its left edge: 0 … 1.
+    let across = |s: &Strand| -> Vec<f64> {
+        gen(s)
+            .positions
+            .iter()
+            .map(|p| f64::from(p[0]) / W + s.pos)
+            .collect()
+    };
+    for mode in [0.0, 1.0] {
+        // Mode Cut looks at a hair in places: between two of them it may be out by a little.
+        let slack = if mode == 0.0 { 0.01 } else { 1e-6 };
+        let own = across(&wild(&[("mode", mode)]));
+        assert!(own.iter().all(|u| (u - 0.4).abs() <= 0.1 + slack));
+        let card = across(&wild(&[("mode", mode), ("frame", 1.0)]));
+        assert!(card.iter().all(|u| *u >= -slack && *u <= 1.0 + slack));
+        // It uses the room of the card, on both sides of its own box.
+        assert!(card.iter().any(|u| *u < 0.2) && card.iter().any(|u| *u > 0.8));
+        // The margin is a strip along both edges of the card.
+        let inset = across(&wild(&[("mode", mode), ("frame", 1.0), ("margin", 0.2)]));
+        assert!(inset.iter().all(|u| *u >= 0.1 - slack && *u <= 0.9 + slack));
+        assert!(inset.iter().any(|u| *u < 0.25) && inset.iter().any(|u| *u > 0.75));
+    }
+    // A rotated strand keeps its own box.
+    let turned = |frame: f64| Strand {
+        rot: 20.0,
+        ..wild(&[("mode", 1.0), ("frame", frame)])
+    };
+    assert_eq!(gen(&turned(1.0)), gen(&turned(0.0)));
+
+    // On a custom spline that runs close to the edge of its card.
+    let card = Card {
+        id: "c".into(),
+        w: 0.25,
+        h: 0.6,
+        ..Card::default()
+    };
+    let spline = CustomSpline {
+        id: "sp".into(),
+        pts: vec![
+            SplinePoint::new(0.25, 0.04, 0.0, 0.0, 0.0, 0.16),
+            SplinePoint::new(0.9, 0.48, -0.06, -0.16, 0.06, 0.16),
+            SplinePoint::new(0.3, 0.96, 0.14, -0.18, 0.0, 0.0),
+        ],
+        ..CustomSpline::default()
+    };
+    let on_curve = |params: &[(&str, f64)]| {
+        let s = Strand {
+            spread: 0.3,
+            ..strand(vec![
+                modifier(
+                    "w",
+                    ModifierType::Wave,
+                    &[("amp", 0.5), ("freq", 2.0), ("phaseRand", 1.0)],
+                ),
+                modifier("k", ModifierType::Contain, params),
+            ])
+        };
+        let ctx = StrandContext::on_spline(&card, &spline, &s);
+        generate_strand(&s, &ctx, Quality::Render)
+    };
+    let inside = |g: &StrandGeometry, margin: f64, slack: f64| {
+        g.positions.iter().all(|p| {
+            let (x, y) = (f64::from(p[0]), f64::from(p[1]));
+            x >= margin - slack
+                && x <= card.w - margin + slack
+                && y >= -slack
+                && y <= card.h + slack
+        })
+    };
+    // Bent into its own box, the strand reaches over the edge of the card with its curve.
+    assert!(!inside(&on_curve(&[("mode", 1.0)]), 0.0, 1e-5));
+    for mode in [0.0, 1.0] {
+        let slack = if mode == 0.0 { 0.01 * card.w } else { 1e-5 };
+        let held = on_curve(&[("mode", mode), ("frame", 1.0)]);
+        assert!(inside(&held, 0.0, slack) && all_finite(&held));
+        assert!(held.spline_count() > 20);
+        let inset = on_curve(&[("mode", mode), ("frame", 1.0), ("margin", 0.2)]);
+        assert!(inside(&inset, 0.1 * card.w, slack));
+    }
+    // Mode Bend keeps every hair whole and smooth.
+    let held = on_curve(&[("mode", 1.0), ("frame", 1.0)]);
+    assert_eq!(held.spline_count(), 40);
+    let limit = Quality::Render.tolerance().max_angle as f32 + 0.5;
+    for s in 0..held.spline_count() {
+        assert!(joints(&held, s).iter().all(|(a, _)| *a <= limit));
+    }
+}

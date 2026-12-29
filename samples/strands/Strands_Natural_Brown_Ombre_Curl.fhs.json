@@ -1,0 +1,6630 @@
+{
+ "format": "FastHairStrand",
+ "version": 5,
+ "doc": {
+  "grid": true,
+  "adaptive": true,
+  "steps": 24
+ },
+ "materials": [
+  {
+   "id": "m1",
+   "name": "Ombre",
+   "ratio": 1,
+   "orient": "h",
+   "open": true,
+   "bake": true,
+   "cards": [
+    {
+     "id": "n1",
+     "name": "Card_Base_Strip",
+     "cx": 0.1,
+     "cy": 0.5,
+     "w": 0.2,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n2",
+       "name": "Back",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 76,
+       "seed": 1703,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 82,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#1c120c",
+       "colTip": "#7a3c16",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.51,
+       "colorMode": "melanin",
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n3",
+         "type": "clump",
+         "visible": true,
+         "count": 12,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n4",
+         "type": "clump",
+         "visible": true,
+         "count": 7,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n5",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n6",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.229069849981192,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.13298436584352571,
+           "v": 0.04
+          },
+          {
+           "t": 0.3029843658435257,
+           "v": 1
+          },
+          {
+           "t": 0.47298436584352577,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n7",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.3239427676651505,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4423632915891167,
+           "v": 0.04
+          },
+          {
+           "t": 0.6123632915891167,
+           "v": 1
+          },
+          {
+           "t": 0.7823632915891168,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n8",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.035,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n9",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 0.7,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n10",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n11",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.6,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.9,
+         "freqRand": 0.4,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n12",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.2,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.76,
+           "v": 0
+          },
+          {
+           "t": 0.92,
+           "v": 0.6
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n13",
+         "type": "flyaway",
+         "visible": true,
+         "percent": 0.03,
+         "amp": 0.35,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n14",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n15",
+       "name": "Body",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 88,
+       "seed": 1707,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 82,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#33200f",
+       "colTip": "#b8692a",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.85,
+       "colorMode": "melanin",
+       "melanin": 0.41,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n16",
+         "type": "clump",
+         "visible": true,
+         "count": 12,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n17",
+         "type": "clump",
+         "visible": true,
+         "count": 7,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n18",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n19",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.229069849981192,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.13298436584352571,
+           "v": 0.04
+          },
+          {
+           "t": 0.3029843658435257,
+           "v": 1
+          },
+          {
+           "t": 0.47298436584352577,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n20",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.3239427676651505,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4423632915891167,
+           "v": 0.04
+          },
+          {
+           "t": 0.6123632915891167,
+           "v": 1
+          },
+          {
+           "t": 0.7823632915891168,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n21",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.035,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n22",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 0.7,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n23",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n24",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.6,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.9,
+         "freqRand": 0.4,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n25",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.2,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.76,
+           "v": 0
+          },
+          {
+           "t": 0.92,
+           "v": 0.6
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n26",
+         "type": "flyaway",
+         "visible": true,
+         "percent": 0.03,
+         "amp": 0.35,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n27",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n28",
+       "name": "Glints",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 27,
+       "seed": 1712,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 82,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.8049999999999999
+        },
+        {
+         "t": 0.5,
+         "v": 1.15
+        },
+        {
+         "t": 0.8,
+         "v": 0.575
+        }
+       ],
+       "colRoot": "#4a3018",
+       "colTip": "#d89a52",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.32,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n29",
+         "type": "clump",
+         "visible": true,
+         "count": 6,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n30",
+         "type": "clump",
+         "visible": true,
+         "count": 4,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n31",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n32",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.229069849981192,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.13298436584352571,
+           "v": 0.04
+          },
+          {
+           "t": 0.3029843658435257,
+           "v": 1
+          },
+          {
+           "t": 0.47298436584352577,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n33",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.3239427676651505,
+         "bias": 1,
+         "rand": 0.35,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.04,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4423632915891167,
+           "v": 0.04
+          },
+          {
+           "t": 0.6123632915891167,
+           "v": 1
+          },
+          {
+           "t": 0.7823632915891168,
+           "v": 0.04
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n34",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.035,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n35",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.03,
+         "freq": 0.7,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n36",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n37",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.6,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.9,
+         "freqRand": 0.4,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n38",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.2,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.76,
+           "v": 0
+          },
+          {
+           "t": 0.92,
+           "v": 0.6
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n39",
+         "type": "flyaway",
+         "visible": true,
+         "percent": 0.03,
+         "amp": 0.35,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n40",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n41",
+       "name": "Loose",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 48,
+       "seed": 1720,
+       "pos": 0.5,
+       "spread": 0.765,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 70,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.6649999999999999
+        },
+        {
+         "t": 0.5,
+         "v": 0.95
+        },
+        {
+         "t": 0.8,
+         "v": 0.475
+        }
+       ],
+       "colRoot": "#422a15",
+       "colTip": "#cd8944",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.351,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n42",
+         "type": "slant",
+         "visible": true,
+         "amount": 0.3,
+         "bow": 0.45,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n43",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0.12,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n44",
+       "name": "Strays",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 9,
+       "seed": 1717,
+       "pos": 0.5,
+       "spread": 0.9,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 66,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.91
+        },
+        {
+         "t": 0.5,
+         "v": 1.3
+        },
+        {
+         "t": 0.8,
+         "v": 0.65
+        }
+       ],
+       "colRoot": "#916535",
+       "colTip": "#e0ae75",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.12,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.288,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#636069",
+       "melaninVar": 0.1,
+       "mods": [
+        {
+         "id": "n45",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.17,
+         "freq": 0.45,
+         "phase": 0,
+         "phaseRand": 1,
+         "ampRand": 0.6,
+         "freqRand": 0.35,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n46",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.14,
+         "freq": 0.9,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n47",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.5,
+         "depth": 0.15,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": [
+      {
+       "id": "n48",
+       "name": "Crossing 1",
+       "visible": true,
+       "open": true,
+       "strands": [
+        {
+         "id": "n49",
+         "name": "Cross 1",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 6,
+         "seed": 1773,
+         "pos": 0.5,
+         "spread": 0.12,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 74,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.98
+          },
+          {
+           "t": 0.5,
+           "v": 1.4
+          },
+          {
+           "t": 0.8,
+           "v": 0.7
+          }
+         ],
+         "colRoot": "#33200f",
+         "colTip": "#b8692a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.85,
+         "colorMode": "melanin",
+         "melanin": 0.41,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n50",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.405,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n51",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n52",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.018,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n53",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.008,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n54",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.7200000000000001,
+           "bias": 1,
+           "rand": 0.2,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 1,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.76,
+             "v": 0
+            },
+            {
+             "t": 0.92,
+             "v": 0.6
+            }
+           ],
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n55",
+         "name": "Cross 1 glints",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 3,
+         "seed": 1776,
+         "pos": 0.5,
+         "spread": 0.12,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 74,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.84
+          },
+          {
+           "t": 0.5,
+           "v": 1.2
+          },
+          {
+           "t": 0.8,
+           "v": 0.6
+          }
+         ],
+         "colRoot": "#4a3018",
+         "colTip": "#d89a52",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.32,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n56",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.405,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n57",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n58",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.018,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n59",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.008,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n60",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.7200000000000001,
+           "bias": 1,
+           "rand": 0.2,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 1,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.76,
+             "v": 0
+            },
+            {
+             "t": 0.92,
+             "v": 0.6
+            }
+           ],
+           "curvePts": []
+          }
+         ]
+        }
+       ],
+       "pts": [
+        {
+         "u": 0.3493,
+         "v": 0,
+         "iu": 0,
+         "iv": 0,
+         "ou": 0,
+         "ov": 0.1328,
+         "corner": false
+        },
+        {
+         "u": 0.3493,
+         "v": 0.3984,
+         "iu": 0,
+         "iv": -0.1328,
+         "ou": 0,
+         "ov": 0.17,
+         "corner": false
+        },
+        {
+         "u": 0.8573,
+         "v": 0.7385,
+         "iu": 0,
+         "iv": -0.17,
+         "ou": 0,
+         "ov": 0.0805,
+         "corner": false
+        },
+        {
+         "u": 0.8573,
+         "v": 0.98,
+         "iu": 0,
+         "iv": -0.0805,
+         "ou": 0,
+         "ov": 0,
+         "corner": false
+        }
+       ]
+      },
+      {
+       "id": "n61",
+       "name": "Crossing 2",
+       "visible": true,
+       "open": true,
+       "strands": [
+        {
+         "id": "n62",
+         "name": "Cross 2",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 4,
+         "seed": 1780,
+         "pos": 0.5,
+         "spread": 0.12,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 80,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.98
+          },
+          {
+           "t": 0.5,
+           "v": 1.4
+          },
+          {
+           "t": 0.8,
+           "v": 0.7
+          }
+         ],
+         "colRoot": "#33200f",
+         "colTip": "#b8692a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.85,
+         "colorMode": "melanin",
+         "melanin": 0.41,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n63",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.405,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n64",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n65",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.018,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n66",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.008,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n67",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.7200000000000001,
+           "bias": 1,
+           "rand": 0.2,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 1,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.76,
+             "v": 0
+            },
+            {
+             "t": 0.92,
+             "v": 0.6
+            }
+           ],
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n68",
+         "name": "Cross 2 glints",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 2,
+         "seed": 1783,
+         "pos": 0.5,
+         "spread": 0.12,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 80,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.84
+          },
+          {
+           "t": 0.5,
+           "v": 1.2
+          },
+          {
+           "t": 0.8,
+           "v": 0.6
+          }
+         ],
+         "colRoot": "#4a3018",
+         "colTip": "#d89a52",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.32,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n69",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.405,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n70",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n71",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.018,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n72",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.008,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n73",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.7200000000000001,
+           "bias": 1,
+           "rand": 0.2,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 1,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.76,
+             "v": 0
+            },
+            {
+             "t": 0.92,
+             "v": 0.6
+            }
+           ],
+           "curvePts": []
+          }
+         ]
+        }
+       ],
+       "pts": [
+        {
+         "u": 0.3079,
+         "v": 0,
+         "iu": 0,
+         "iv": 0,
+         "ou": 0,
+         "ov": 0.0762,
+         "corner": false
+        },
+        {
+         "u": 0.3079,
+         "v": 0.2286,
+         "iu": 0,
+         "iv": -0.0762,
+         "ou": 0,
+         "ov": 0.1903,
+         "corner": false
+        },
+        {
+         "u": 0.8328,
+         "v": 0.6092,
+         "iu": 0,
+         "iv": -0.1903,
+         "ou": 0,
+         "ov": 0.1236,
+         "corner": false
+        },
+        {
+         "u": 0.8328,
+         "v": 0.98,
+         "iu": 0,
+         "iv": -0.1236,
+         "ou": 0,
+         "ov": 0,
+         "corner": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n74",
+     "name": "Card_Full_Curl",
+     "cx": 0.32,
+     "cy": 0.5,
+     "w": 0.24,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [],
+     "splines": [
+      {
+       "id": "n75",
+       "name": "Roll",
+       "visible": true,
+       "open": true,
+       "strands": [
+        {
+         "id": "n76",
+         "name": "Lock back",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 68,
+         "seed": 1503,
+         "pos": 0.5,
+         "spread": 0.4,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 93,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 1.0499999999999998
+          },
+          {
+           "t": 0.5,
+           "v": 1.5
+          },
+          {
+           "t": 0.8,
+           "v": 0.75
+          }
+         ],
+         "colRoot": "#1c120c",
+         "colTip": "#7a3c16",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.51,
+         "colorMode": "melanin",
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n77",
+           "type": "clump",
+           "visible": true,
+           "count": 8,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n78",
+           "type": "clump",
+           "visible": true,
+           "count": 5,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n79",
+           "type": "clump",
+           "visible": true,
+           "count": 3,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n80",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n81",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.016666666666666666,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n82",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.0125,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n83",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.006666666666666667,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n84",
+         "name": "Lock",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 88,
+         "seed": 1507,
+         "pos": 0.5,
+         "spread": 0.4,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.96,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 89,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 1.0499999999999998
+          },
+          {
+           "t": 0.5,
+           "v": 1.5
+          },
+          {
+           "t": 0.8,
+           "v": 0.75
+          }
+         ],
+         "colRoot": "#33200f",
+         "colTip": "#b8692a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.85,
+         "colorMode": "melanin",
+         "melanin": 0.41,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n85",
+           "type": "clump",
+           "visible": true,
+           "count": 11,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n86",
+           "type": "clump",
+           "visible": true,
+           "count": 7,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n87",
+           "type": "clump",
+           "visible": true,
+           "count": 3,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n88",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n89",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.016666666666666666,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n90",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.0125,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n91",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.006666666666666667,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n92",
+         "name": "Lock glints",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 24,
+         "seed": 1512,
+         "pos": 0.5,
+         "spread": 0.4,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.9,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 83,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.8049999999999999
+          },
+          {
+           "t": 0.5,
+           "v": 1.15
+          },
+          {
+           "t": 0.8,
+           "v": 0.575
+          }
+         ],
+         "colRoot": "#4a3018",
+         "colTip": "#d89a52",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.32,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n93",
+           "type": "clump",
+           "visible": true,
+           "count": 3,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n94",
+           "type": "clump",
+           "visible": true,
+           "count": 2,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n95",
+           "type": "clump",
+           "visible": true,
+           "count": 3,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n96",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n97",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.016666666666666666,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n98",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.0125,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n99",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.006666666666666667,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n100",
+         "name": "Lock loose",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 45,
+         "seed": 1520,
+         "pos": 0.5,
+         "spread": 0.4,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.97,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 74,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.77
+          },
+          {
+           "t": 0.5,
+           "v": 1.1
+          },
+          {
+           "t": 0.8,
+           "v": 0.55
+          }
+         ],
+         "colRoot": "#583b1e",
+         "colTip": "#da9e59",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.314,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#636069",
+         "melaninVar": 0.1,
+         "mods": [
+          {
+           "id": "n101",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.5,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.8,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.45,
+             "v": 0.2
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n102",
+           "type": "slant",
+           "visible": true,
+           "amount": 0.167,
+           "bow": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n103",
+         "name": "Lock halo",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 14,
+         "seed": 1526,
+         "pos": 0.5,
+         "spread": 0.18,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 30,
+         "tipStart": 80,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.63
+          },
+          {
+           "t": 0.5,
+           "v": 0.9
+          },
+          {
+           "t": 0.8,
+           "v": 0.45
+          }
+         ],
+         "colRoot": "#7c552c",
+         "colTip": "#dda86a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.12,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.298,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#636069",
+         "melaninVar": 0.1,
+         "mods": [
+          {
+           "id": "n104",
+           "type": "wave",
+           "visible": true,
+           "amp": 0.03333333333333333,
+           "freq": 0.6,
+           "phase": 0,
+           "phaseRand": 1,
+           "ampRand": 0.7,
+           "freqRand": 0.4,
+           "pos": 0.5,
+           "range": 2,
+           "per": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n105",
+           "type": "slant",
+           "visible": true,
+           "amount": 0.125,
+           "bow": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n106",
+           "type": "cut",
+           "visible": true,
+           "amount": 0.35,
+           "rand": 0.9,
+           "maxLen": 1,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        }
+       ],
+       "pts": [
+        {
+         "u": 0.5,
+         "v": 0,
+         "iu": 0,
+         "iv": 0,
+         "ou": 0.0173,
+         "ov": 0.0944,
+         "corner": false
+        },
+        {
+         "u": 0.5519,
+         "v": 0.2833,
+         "iu": -0.0247,
+         "iv": -0.0943,
+         "ou": 0.0247,
+         "ov": 0.0946,
+         "corner": false
+        },
+        {
+         "u": 0.6481,
+         "v": 0.5667,
+         "iu": -0.0247,
+         "iv": -0.0946,
+         "ou": 0.0247,
+         "ov": 0.0943,
+         "corner": false
+        },
+        {
+         "u": 0.7,
+         "v": 0.85,
+         "iu": 0.0075,
+         "iv": -0.0945,
+         "ou": -0.0011,
+         "ov": 0.0138,
+         "corner": false
+        },
+        {
+         "u": 0.6227,
+         "v": 0.8869,
+         "iu": 0.0419,
+         "iv": -0.0094,
+         "ou": -0.0386,
+         "ov": 0.0087,
+         "corner": false
+        },
+        {
+         "u": 0.4747,
+         "v": 0.9007,
+         "iu": 0.0529,
+         "iv": -0.0002,
+         "ou": -0.0485,
+         "ov": 0.0002,
+         "corner": false
+        },
+        {
+         "u": 0.3389,
+         "v": 0.8881,
+         "iu": 0.0365,
+         "iv": 0.0077,
+         "ou": -0.0332,
+         "ov": -0.007,
+         "corner": false
+        },
+        {
+         "u": 0.2797,
+         "v": 0.8597,
+         "iu": 0.005,
+         "iv": 0.0105,
+         "ou": -0.0045,
+         "ov": -0.0095,
+         "corner": false
+        },
+        {
+         "u": 0.3125,
+         "v": 0.8322,
+         "iu": -0.0233,
+         "iv": 0.0077,
+         "ou": 0.0208,
+         "ov": -0.0069,
+         "corner": false
+        },
+        {
+         "u": 0.403,
+         "v": 0.819,
+         "iu": -0.0302,
+         "iv": 0.0044,
+         "ou": 0,
+         "ov": 0,
+         "corner": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n107",
+     "name": "Card_Open_Curl",
+     "cx": 0.54,
+     "cy": 0.5,
+     "w": 0.2,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n108",
+       "name": "Lock back",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 44,
+       "seed": 1533,
+       "pos": 0.36,
+       "spread": 0.4,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 93,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#1c120c",
+       "colTip": "#7a3c16",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.51,
+       "colorMode": "melanin",
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n109",
+         "type": "clump",
+         "visible": true,
+         "count": 5,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n110",
+         "type": "clump",
+         "visible": true,
+         "count": 3,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n111",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n112",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.74,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n113",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n114",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.015,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n115",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n116",
+         "type": "bend",
+         "visible": true,
+         "angle": 170,
+         "start": 0.74,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n117",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n118",
+       "name": "Lock",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 56,
+       "seed": 1537,
+       "pos": 0.36,
+       "spread": 0.4,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.96,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 89,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#33200f",
+       "colTip": "#b8692a",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.85,
+       "colorMode": "melanin",
+       "melanin": 0.41,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n119",
+         "type": "clump",
+         "visible": true,
+         "count": 7,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n120",
+         "type": "clump",
+         "visible": true,
+         "count": 4,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n121",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n122",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.74,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n123",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n124",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.015,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n125",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n126",
+         "type": "bend",
+         "visible": true,
+         "angle": 170,
+         "start": 0.74,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n127",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n128",
+       "name": "Lock glints",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 18,
+       "seed": 1542,
+       "pos": 0.36,
+       "spread": 0.4,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.9,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 83,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.8049999999999999
+        },
+        {
+         "t": 0.5,
+         "v": 1.15
+        },
+        {
+         "t": 0.8,
+         "v": 0.575
+        }
+       ],
+       "colRoot": "#4a3018",
+       "colTip": "#d89a52",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.32,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n129",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n130",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n131",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n132",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.74,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n133",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.02,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n134",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.015,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n135",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n136",
+         "type": "bend",
+         "visible": true,
+         "angle": 170,
+         "start": 0.74,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n137",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n138",
+       "name": "Lock loose",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 29,
+       "seed": 1550,
+       "pos": 0.36,
+       "spread": 0.4,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.97,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 74,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.7
+        },
+        {
+         "t": 0.5,
+         "v": 1
+        },
+        {
+         "t": 0.8,
+         "v": 0.5
+        }
+       ],
+       "colRoot": "#422a15",
+       "colTip": "#cd8944",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.351,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n139",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.5,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.75,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.45,
+           "v": 0.2
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n140",
+         "type": "slant",
+         "visible": true,
+         "amount": 0.15,
+         "bow": 0.4,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n141",
+         "type": "bend",
+         "visible": true,
+         "angle": 170,
+         "start": 0.74,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.6,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n142",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n143",
+     "name": "Card_Airy_Curl",
+     "cx": 0.7150000000000001,
+     "cy": 0.5,
+     "w": 0.15000000000000002,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n144",
+       "name": "Lock back",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 19,
+       "seed": 1563,
+       "pos": 0.62,
+       "spread": 0.34,
+       "fan": 1,
+       "offV": 0,
+       "length": 1,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 93,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#1c120c",
+       "colTip": "#7a3c16",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.51,
+       "colorMode": "melanin",
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n145",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n146",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n147",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n148",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.78,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n149",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.026666666666666665,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n150",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.019999999999999997,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n151",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.010666666666666666,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n152",
+         "type": "bend",
+         "visible": true,
+         "angle": -120,
+         "start": 0.78,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.5,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n153",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n154",
+       "name": "Lock",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 27,
+       "seed": 1567,
+       "pos": 0.62,
+       "spread": 0.34,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.96,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 89,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.0499999999999998
+        },
+        {
+         "t": 0.5,
+         "v": 1.5
+        },
+        {
+         "t": 0.8,
+         "v": 0.75
+        }
+       ],
+       "colRoot": "#33200f",
+       "colTip": "#b8692a",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 0.85,
+       "colorMode": "melanin",
+       "melanin": 0.41,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n155",
+         "type": "clump",
+         "visible": true,
+         "count": 3,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n156",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n157",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n158",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.78,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n159",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.026666666666666665,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n160",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.019999999999999997,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n161",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.010666666666666666,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n162",
+         "type": "bend",
+         "visible": true,
+         "angle": -120,
+         "start": 0.78,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.5,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n163",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n164",
+       "name": "Lock glints",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 10,
+       "seed": 1572,
+       "pos": 0.62,
+       "spread": 0.34,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.9,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 83,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.8049999999999999
+        },
+        {
+         "t": 0.5,
+         "v": 1.15
+        },
+        {
+         "t": 0.8,
+         "v": 0.575
+        }
+       ],
+       "colRoot": "#4a3018",
+       "colTip": "#d89a52",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.32,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n165",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0.2,
+         "strengthTip": 0.05,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.12,
+           "v": 0.9
+          },
+          {
+           "t": 0.48,
+           "v": 1
+          },
+          {
+           "t": 0.64,
+           "v": 0.15
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n166",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 0.595,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 1,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.5,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.42,
+           "v": 0.05
+          },
+          {
+           "t": 0.62,
+           "v": 1
+          },
+          {
+           "t": 0.9,
+           "v": 0.85
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n167",
+         "type": "clump",
+         "visible": true,
+         "count": 2,
+         "strength": 0.9,
+         "bias": 1,
+         "rand": 0.25,
+         "centerRand": 0.45,
+         "translateX": 0,
+         "strengthRoot": 0.5,
+         "strengthTip": 0.6,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0.3,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.14,
+           "v": 0.5
+          },
+          {
+           "t": 0.55,
+           "v": 0.56
+          },
+          {
+           "t": 0.85,
+           "v": 0.58
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n168",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.3,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.84,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.4,
+           "v": 0.2
+          },
+          {
+           "t": 0.78,
+           "v": 0.55
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n169",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.026666666666666665,
+         "freq": 0.8,
+         "tipBias": 1,
+         "shared": 1,
+         "ampRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n170",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.019999999999999997,
+         "freq": 0.8,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n171",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.010666666666666666,
+         "freq": 3.2,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n172",
+         "type": "bend",
+         "visible": true,
+         "angle": -120,
+         "start": 0.78,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.5,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n173",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n174",
+       "name": "Lock loose",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 14,
+       "seed": 1580,
+       "pos": 0.62,
+       "spread": 0.34,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.97,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 7,
+       "tipStart": 74,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 0.7
+        },
+        {
+         "t": 0.5,
+         "v": 1
+        },
+        {
+         "t": 0.8,
+         "v": 0.5
+        }
+       ],
+       "colRoot": "#422a15",
+       "colTip": "#cd8944",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.3,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.351,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#4e4a54",
+       "mods": [
+        {
+         "id": "n175",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0.5,
+         "centerRand": 0,
+         "translateX": 0,
+         "strengthRoot": 0,
+         "strengthTip": 0.75,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [
+          {
+           "t": 0.45,
+           "v": 0.2
+          }
+         ],
+         "curvePts": []
+        },
+        {
+         "id": "n176",
+         "type": "slant",
+         "visible": true,
+         "amount": 0.15,
+         "bow": 0.4,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n177",
+         "type": "bend",
+         "visible": true,
+         "angle": -120,
+         "start": 0.78,
+         "end": 1,
+         "rand": 0.06,
+         "tighten": 0.5,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n178",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.3,
+         "depth": 0.15,
+         "margin": 0.08,
+         "rootMargin": 1,
+         "frame": 1,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    },
+    {
+     "id": "n179",
+     "name": "Card_Thin_Curl",
+     "cx": 0.845,
+     "cy": 0.5,
+     "w": 0.11,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [],
+     "splines": [
+      {
+       "id": "n180",
+       "name": "Roll",
+       "visible": true,
+       "open": true,
+       "strands": [
+        {
+         "id": "n181",
+         "name": "Lock back",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 8,
+         "seed": 1593,
+         "pos": 0.5,
+         "spread": 0.3,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 93,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 1.0499999999999998
+          },
+          {
+           "t": 0.5,
+           "v": 1.5
+          },
+          {
+           "t": 0.8,
+           "v": 0.75
+          }
+         ],
+         "colRoot": "#1c120c",
+         "colTip": "#7a3c16",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.51,
+         "colorMode": "melanin",
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n182",
+           "type": "clump",
+           "visible": true,
+           "count": 2,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n183",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n184",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n185",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n186",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.03636363636363637,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n187",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02727272727272728,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n188",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.014545454545454547,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n189",
+         "name": "Lock",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 13,
+         "seed": 1597,
+         "pos": 0.5,
+         "spread": 0.3,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.96,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 89,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 1.0499999999999998
+          },
+          {
+           "t": 0.5,
+           "v": 1.5
+          },
+          {
+           "t": 0.8,
+           "v": 0.75
+          }
+         ],
+         "colRoot": "#33200f",
+         "colTip": "#b8692a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 0.85,
+         "colorMode": "melanin",
+         "melanin": 0.41,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n190",
+           "type": "clump",
+           "visible": true,
+           "count": 2,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n191",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n192",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n193",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n194",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.03636363636363637,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n195",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02727272727272728,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n196",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.014545454545454547,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n197",
+         "name": "Lock glints",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 5,
+         "seed": 1602,
+         "pos": 0.5,
+         "spread": 0.3,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.9,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 83,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.8049999999999999
+          },
+          {
+           "t": 0.5,
+           "v": 1.15
+          },
+          {
+           "t": 0.8,
+           "v": 0.575
+          }
+         ],
+         "colRoot": "#4a3018",
+         "colTip": "#d89a52",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.32,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#4e4a54",
+         "mods": [
+          {
+           "id": "n198",
+           "type": "clump",
+           "visible": true,
+           "count": 2,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0.2,
+           "strengthTip": 0.05,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.12,
+             "v": 0.9
+            },
+            {
+             "t": 0.48,
+             "v": 1
+            },
+            {
+             "t": 0.64,
+             "v": 0.15
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n199",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.595,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 1,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.5,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.42,
+             "v": 0.05
+            },
+            {
+             "t": 0.62,
+             "v": 1
+            },
+            {
+             "t": 0.9,
+             "v": 0.85
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n200",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 0.9,
+           "bias": 1,
+           "rand": 0.25,
+           "centerRand": 0.45,
+           "translateX": 0,
+           "strengthRoot": 0.5,
+           "strengthTip": 0.6,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.14,
+             "v": 0.5
+            },
+            {
+             "t": 0.55,
+             "v": 0.56
+            },
+            {
+             "t": 0.85,
+             "v": 0.58
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n201",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.3,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.82,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.4,
+             "v": 0.2
+            },
+            {
+             "t": 0.7,
+             "v": 0.5
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n202",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.03636363636363637,
+           "freq": 0.8,
+           "tipBias": 1,
+           "shared": 1,
+           "ampRand": 0,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n203",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.02727272727272728,
+           "freq": 0.8,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n204",
+           "type": "frizz",
+           "visible": true,
+           "amp": 0.014545454545454547,
+           "freq": 3.2,
+           "tipBias": 1.2,
+           "shared": 0,
+           "ampRand": 0.6,
+           "pos": 0.5,
+           "range": 2,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n205",
+         "name": "Lock loose",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 6,
+         "seed": 1610,
+         "pos": 0.5,
+         "spread": 0.3,
+         "fan": 1,
+         "offV": 0,
+         "length": 0.97,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 7,
+         "tipStart": 74,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.77
+          },
+          {
+           "t": 0.5,
+           "v": 1.1
+          },
+          {
+           "t": 0.8,
+           "v": 0.55
+          }
+         ],
+         "colRoot": "#583b1e",
+         "colTip": "#da9e59",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.3,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.314,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#636069",
+         "melaninVar": 0.1,
+         "mods": [
+          {
+           "id": "n206",
+           "type": "clump",
+           "visible": true,
+           "count": 1,
+           "strength": 1,
+           "bias": 1,
+           "rand": 0.5,
+           "centerRand": 0,
+           "translateX": 0,
+           "strengthRoot": 0,
+           "strengthTip": 0.8,
+           "lengthRand": 0,
+           "curveRand": 0,
+           "wander": 0,
+           "wanderFreq": 1.5,
+           "colorVar": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "strengthPts": [
+            {
+             "t": 0.45,
+             "v": 0.2
+            }
+           ],
+           "curvePts": []
+          },
+          {
+           "id": "n207",
+           "type": "slant",
+           "visible": true,
+           "amount": 0.2,
+           "bow": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        },
+        {
+         "id": "n208",
+         "name": "Lock halo",
+         "visible": true,
+         "open": true,
+         "lock": false,
+         "count": 6,
+         "seed": 1616,
+         "pos": 0.5,
+         "spread": 0.12,
+         "fan": 1,
+         "offV": 0,
+         "length": 1,
+         "rot": 0,
+         "ampK": 1,
+         "rootEnd": 30,
+         "tipStart": 80,
+         "rootBias": 1,
+         "tipBias": 1,
+         "thickRoot": 0.25,
+         "thickTip": 0.1,
+         "thickRand": 0.4,
+         "thickPts": [
+          {
+           "t": 0.12,
+           "v": 0.63
+          },
+          {
+           "t": 0.5,
+           "v": 0.9
+          },
+          {
+           "t": 0.8,
+           "v": 0.45
+          }
+         ],
+         "colRoot": "#7c552c",
+         "colTip": "#dda86a",
+         "gradPos": 0.66,
+         "gradLen": 0.4,
+         "valVar": 0.12,
+         "hueVar": 0.03,
+         "spec": 1.02,
+         "colorMode": "melanin",
+         "melanin": 0.298,
+         "redness": 0.95,
+         "dye": "#ffdfc4",
+         "tintRoot": "#636069",
+         "melaninVar": 0.1,
+         "mods": [
+          {
+           "id": "n209",
+           "type": "wave",
+           "visible": true,
+           "amp": 0.048,
+           "freq": 0.6,
+           "phase": 0,
+           "phaseRand": 1,
+           "ampRand": 0.7,
+           "freqRand": 0.4,
+           "pos": 0.5,
+           "range": 2,
+           "per": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n210",
+           "type": "slant",
+           "visible": true,
+           "amount": 0.18,
+           "bow": 0,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          },
+          {
+           "id": "n211",
+           "type": "cut",
+           "visible": true,
+           "amount": 0.35,
+           "rand": 0.9,
+           "maxLen": 1,
+           "maskLeft": 0,
+           "maskRight": 1,
+           "curveLeft": 1,
+           "curveRight": 1,
+           "curvePts": []
+          }
+         ]
+        }
+       ],
+       "pts": [
+        {
+         "u": 0.55,
+         "v": 0,
+         "iu": 0,
+         "iv": 0,
+         "ou": -0.0164,
+         "ov": 0.0978,
+         "corner": false
+        },
+        {
+         "u": 0.5007,
+         "v": 0.2933,
+         "iu": 0.0235,
+         "iv": -0.0978,
+         "ou": -0.0235,
+         "ov": 0.0978,
+         "corner": false
+        },
+        {
+         "u": 0.4093,
+         "v": 0.5867,
+         "iu": 0.0235,
+         "iv": -0.0978,
+         "ou": -0.0235,
+         "ov": 0.0978,
+         "corner": false
+        },
+        {
+         "u": 0.36,
+         "v": 0.88,
+         "iu": -0.0051,
+         "iv": -0.0978,
+         "ou": 0.0003,
+         "ov": 0.0052,
+         "corner": false
+        },
+        {
+         "u": 0.4254,
+         "v": 0.8938,
+         "iu": -0.0352,
+         "iv": -0.0035,
+         "ou": 0.0323,
+         "ov": 0.0032,
+         "corner": false
+        },
+        {
+         "u": 0.5483,
+         "v": 0.8984,
+         "iu": -0.0433,
+         "iv": 0.0002,
+         "ou": 0.0394,
+         "ov": -0.0001,
+         "corner": false
+        },
+        {
+         "u": 0.6557,
+         "v": 0.893,
+         "iu": -0.0277,
+         "iv": 0.0031,
+         "ou": 0.0249,
+         "ov": -0.0028,
+         "corner": false
+        },
+        {
+         "u": 0.6947,
+         "v": 0.8821,
+         "iu": -0.0005,
+         "iv": 0.0039,
+         "ou": 0.0004,
+         "ov": -0.0035,
+         "corner": false
+        },
+        {
+         "u": 0.6583,
+         "v": 0.8724,
+         "iu": 0.0121,
+         "iv": 0.0032,
+         "ou": 0,
+         "ov": 0,
+         "corner": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n212",
+     "name": "Card_Single_Strands",
+     "cx": 0.95,
+     "cy": 0.5,
+     "w": 0.09999999999999998,
+     "h": 1,
+     "rot": 0,
+     "mirror": false,
+     "visible": true,
+     "open": true,
+     "strands": [
+      {
+       "id": "n213",
+       "name": "Single 1",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 1,
+       "seed": 1653,
+       "pos": 0.5,
+       "spread": 0.92,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.93,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 3,
+       "tipStart": 93,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.26
+        },
+        {
+         "t": 0.5,
+         "v": 1.8
+        },
+        {
+         "t": 0.8,
+         "v": 0.9
+        }
+       ],
+       "colRoot": "#9c6d3a",
+       "colTip": "#e1b17a",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.12,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.283,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#636069",
+       "melaninVar": 0.1,
+       "mods": [
+        {
+         "id": "n214",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0,
+         "centerRand": 0,
+         "translateX": -0.748,
+         "strengthRoot": 1,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n215",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.061,
+         "freq": 0.42,
+         "phase": 0.21,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n216",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.022,
+         "freq": 1.24,
+         "phase": 0.37,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n217",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n218",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.4,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n219",
+       "name": "Single 2",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 1,
+       "seed": 1656,
+       "pos": 0.5,
+       "spread": 0.92,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.99,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 3,
+       "tipStart": 88,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.26
+        },
+        {
+         "t": 0.5,
+         "v": 1.8
+        },
+        {
+         "t": 0.8,
+         "v": 0.9
+        }
+       ],
+       "colRoot": "#976937",
+       "colTip": "#e0b077",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.12,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.285,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#636069",
+       "melaninVar": 0.1,
+       "mods": [
+        {
+         "id": "n220",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0,
+         "centerRand": 0,
+         "translateX": -0.045,
+         "strengthRoot": 1,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n221",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.103,
+         "freq": 0.76,
+         "phase": 0.82,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n222",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.022,
+         "freq": 1.56,
+         "phase": 0.58,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n223",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n224",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.4,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      },
+      {
+       "id": "n225",
+       "name": "Single 3",
+       "visible": true,
+       "open": true,
+       "lock": false,
+       "count": 1,
+       "seed": 1659,
+       "pos": 0.5,
+       "spread": 0.92,
+       "fan": 1,
+       "offV": 0,
+       "length": 0.93,
+       "rot": 0,
+       "ampK": 1,
+       "rootEnd": 3,
+       "tipStart": 90,
+       "rootBias": 1,
+       "tipBias": 1,
+       "thickRoot": 0.25,
+       "thickTip": 0.1,
+       "thickRand": 0.4,
+       "thickPts": [
+        {
+         "t": 0.12,
+         "v": 1.26
+        },
+        {
+         "t": 0.5,
+         "v": 1.8
+        },
+        {
+         "t": 0.8,
+         "v": 0.9
+        }
+       ],
+       "colRoot": "#7c562d",
+       "colTip": "#dea86a",
+       "gradPos": 0.66,
+       "gradLen": 0.4,
+       "valVar": 0.12,
+       "hueVar": 0.03,
+       "spec": 1.02,
+       "colorMode": "melanin",
+       "melanin": 0.297,
+       "redness": 0.95,
+       "dye": "#ffdfc4",
+       "tintRoot": "#636069",
+       "melaninVar": 0.1,
+       "mods": [
+        {
+         "id": "n226",
+         "type": "clump",
+         "visible": true,
+         "count": 1,
+         "strength": 1,
+         "bias": 1,
+         "rand": 0,
+         "centerRand": 0,
+         "translateX": 0.719,
+         "strengthRoot": 1,
+         "strengthTip": 1,
+         "lengthRand": 0,
+         "curveRand": 0,
+         "wander": 0,
+         "wanderFreq": 1.5,
+         "colorVar": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "strengthPts": [],
+         "curvePts": []
+        },
+        {
+         "id": "n227",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.071,
+         "freq": 0.67,
+         "phase": 0.81,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n228",
+         "type": "wave",
+         "visible": true,
+         "amp": 0.022,
+         "freq": 1.14,
+         "phase": 0,
+         "phaseRand": 0,
+         "ampRand": 0,
+         "freqRand": 0,
+         "pos": 0.5,
+         "range": 2,
+         "per": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n229",
+         "type": "frizz",
+         "visible": true,
+         "amp": 0.008,
+         "freq": 3,
+         "tipBias": 1.2,
+         "shared": 0,
+         "ampRand": 0.6,
+         "pos": 0.5,
+         "range": 2,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        },
+        {
+         "id": "n230",
+         "type": "contain",
+         "visible": true,
+         "mode": 1,
+         "rand": 0.3,
+         "soft": 0.4,
+         "depth": 0.4,
+         "margin": 0,
+         "rootMargin": 1,
+         "frame": 0,
+         "maskLeft": 0,
+         "maskRight": 1,
+         "curveLeft": 1,
+         "curveRight": 1,
+         "curvePts": []
+        }
+       ]
+      }
+     ],
+     "splines": []
+    }
+   ]
+  }
+ ],
+ "scene": {
+  "meshFile": "Strands_Natural_Brown_Ombre_Curl.glb",
+  "shading": {
+   "Hair_Back": "pbr_hair",
+   "Hair_Outer": "pbr_hair",
+   "Hair_Strays": "pbr_hair",
+   "Hair_Top": "pbr_hair"
+  },
+  "slots": {},
+  "hair": {
+   "scatter": 0.6,
+   "specular": 0.6,
+   "roughness": 0.25,
+   "tangent": 0,
+   "backlit": 1,
+   "unlit": false
+  }
+ },
+ "bake": {
+  "res": 4096,
+  "ss": 2,
+  "pad": 8,
+  "fmt": "png",
+  "pack": "separate",
+  "out": "export/",
+  "pattern": "T_{project}_{id}{suffix}",
+  "ch": {
+   "albedo": true,
+   "alpha": true,
+   "spec": true,
+   "depth": true,
+   "normal": true,
+   "direction": true,
+   "roottip": true,
+   "id": true,
+   "ao": true
+  },
+  "suffix": {
+   "albedo": "_A",
+   "alpha": "_O",
+   "spec": "_S",
+   "depth": "_D",
+   "normal": "_N",
+   "direction": "_F",
+   "roottip": "_RT",
+   "id": "_ID",
+   "ao": "_AO"
+  }
+ }
+}

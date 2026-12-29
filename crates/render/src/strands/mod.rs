@@ -230,6 +230,8 @@ struct StrandUniform {
     root: [f32; 4],
     tip: [f32; 4],
     vary: [f32; 4],
+    pigment: [f32; 4],
+    dye: [f32; 4],
 }
 
 impl StrandUniform {
@@ -242,6 +244,8 @@ impl StrandUniform {
             root: [c[0], c[1], c[2], c[3]],
             tip: [c[4], c[5], c[6], c[7]],
             vary: [c[8], c[9], c[10], c[11]],
+            pigment: [c[12], c[13], c[14], c[15]],
+            dye: [c[16], c[17], c[18], c[19]],
         }
     }
 }
@@ -1495,7 +1499,7 @@ mod tests {
     #[test]
     fn uniform_sizes_match_the_shader_structs() {
         assert_eq!(std::mem::size_of::<FrameUniform>(), 48);
-        assert_eq!(std::mem::size_of::<StrandUniform>(), 80);
+        assert_eq!(std::mem::size_of::<StrandUniform>(), 112);
         assert_eq!(std::mem::size_of::<PostUniform>(), 48);
     }
 }

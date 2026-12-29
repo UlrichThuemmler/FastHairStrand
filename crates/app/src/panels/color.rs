@@ -3,23 +3,28 @@
 
 use egui::{Color32, Sense, Stroke, StrokeKind};
 use fhs_core::color::hex_color;
-use fhs_core::ranges::COLOR_PARAMS;
-use fhs_core::NodeKind;
-use serde_json::Value;
+use fhs_core::ranges::{COLOR_PARAMS, PIGMENT_PARAMS};
+use fhs_core::{ColorMode, NodeKind, StrandColor};
 
-use super::props::{empty, param, parse_color, preset_chips, slider};
+use super::props::{empty, param, parse_color, preset_chips, slider, slider_limited};
 use super::PanelState;
 use crate::i18n::tr;
 use crate::session::{PropTarget, Session};
 use crate::theme;
 use crate::ui::color_picker::{color_button, hex_field, RecentColors};
-use crate::ui::slider::row_label;
-use crate::ui::widgets::{note, section_heading};
+use crate::ui::slider::{row_label, row_label_hint};
+use crate::ui::widgets::{note, section_heading, segmented, Segment};
 
 /// Id of the hex field of a colour property. There is one Color tab, so the id does not
 /// depend on where the row is drawn.
 fn hex_field_id(key: &str) -> egui::Id {
     egui::Id::new(("color_hex", key))
+}
+
+/// Where the tests find the rectangle of the switch between colours and pigment.
+#[cfg(test)]
+fn mode_switch_id() -> egui::Id {
+    egui::Id::new("color_mode_switch")
 }
 
 /// A colour button with its popup and a hex field (`COL-5`, `COL-6`); both write `#rrggbb`
@@ -29,11 +34,11 @@ fn color_row(
     session: &mut Session,
     recent: &mut RecentColors,
     key: &str,
-    label: &str,
+    (label, hint): (&str, Option<&str>),
     current: &str,
 ) {
     ui.horizontal(|ui| {
-        row_label(ui, label);
+        row_label_hint(ui, label, hint);
         let color = parse_color(current);
         let rgb = [color.r(), color.g(), color.b()];
         let mut edit = color_button(ui, key, rgb, recent);
@@ -118,26 +123,81 @@ pub fn show(ui: &mut egui::Ui, session: &mut Session, state: &mut PanelState) {
     if count > 1 {
         note(ui, &texts.color_multi_note(count, &strand.name));
     }
-    color_row(
-        ui,
-        session,
-        &mut state.recent_colors,
-        "colRoot",
-        texts.field_root_color,
-        &strand.col_root,
-    );
-    color_row(
-        ui,
-        session,
-        &mut state.recent_colors,
-        "colTip",
-        texts.field_tip_color,
-        &strand.col_tip,
-    );
+    let values = strand.to_full_value();
+    let value = |key: &str| crate::session::number_of(&values, key);
+    let target = PropTarget::Color;
+
+    // The two ways of giving the colour (`COL-7`). Each keeps its values while the other
+    // one is shown, so the switch loses nothing.
+    let melanin = strand.color_mode == ColorMode::Melanin;
+    let mut mode = strand.color_mode;
+    let mut switched = false;
+    ui.horizontal(|ui| {
+        row_label(ui, texts.field_color_mode);
+        let segments = [
+            Segment::new(ColorMode::Colors, texts.color_mode_colors)
+                .tooltip(texts.color_mode_colors_tip),
+            Segment::new(ColorMode::Melanin, texts.color_mode_melanin)
+                .tooltip(texts.color_mode_melanin_tip),
+        ];
+        let control = ui.scope(|ui| segmented(ui, &mut mode, &segments, true));
+        switched = control.inner;
+        // Where the switch is, for the tests of this tab: the control has no id of its own.
+        #[cfg(test)]
+        ui.ctx()
+            .data_mut(|d| d.insert_temp(mode_switch_id(), control.response.rect));
+    });
+    if switched {
+        session.set_prop(&target, "colorMode", mode.key(), false);
+    }
+    if melanin {
+        let p = |key: &str| param(&PIGMENT_PARAMS, key);
+        slider_limited(ui, session, &target, p("melanin"), value("melanin"));
+        slider_limited(ui, session, &target, p("redness"), value("redness"));
+        let info = p("saturation");
+        slider_limited(ui, session, &target, info, value("saturation"));
+    }
+    // The colour fields of the way that is shown: key, label, tooltip, value.
+    let rows: Vec<(&str, &str, Option<&str>, &str)> = if melanin {
+        vec![
+            ("dye", texts.field_dye, Some(texts.dye_tip), &strand.dye),
+            (
+                "tintRoot",
+                texts.field_root_tint,
+                Some(texts.root_tint_tip),
+                &strand.tint_root,
+            ),
+            (
+                "tintTip",
+                texts.field_tip_tint,
+                Some(texts.tip_tint_tip),
+                &strand.tint_tip,
+            ),
+        ]
+    } else {
+        vec![
+            ("colRoot", texts.field_root_color, None, &strand.col_root),
+            ("colTip", texts.field_tip_color, None, &strand.col_tip),
+        ]
+    };
+    for (key, label, hint, current) in rows {
+        color_row(
+            ui,
+            session,
+            &mut state.recent_colors,
+            key,
+            (label, hint),
+            current,
+        );
+    }
+    // What the strand shows at its root and at its tip: the two colours, or the pigment
+    // under its dye and its tints.
+    let shown = StrandColor::from_strand(&strand);
+    let rgb = |c: [u8; 3]| Color32::from_rgb(c[0], c[1], c[2]);
     gradient_bar(
         ui,
-        parse_color(&strand.col_root),
-        parse_color(&strand.col_tip),
+        rgb(shown.swatch(false)),
+        rgb(shown.swatch(true)),
         strand.grad_pos,
         strand.grad_len,
     );
@@ -156,13 +216,14 @@ pub fn show(ui: &mut egui::Ui, session: &mut Session, state: &mut PanelState) {
         });
     });
 
-    let values = serde_json::to_value(&strand).unwrap_or(Value::Null);
-    let value = |key: &str| crate::session::number_of(&values, key);
-    let target = PropTarget::Color;
     let p = |key: &str| param(&COLOR_PARAMS, key);
     slider(ui, session, &target, p("gradPos"), value("gradPos"));
     slider(ui, session, &target, p("gradLen"), value("gradLen"));
     section_heading(ui, texts.heading_variation);
+    if melanin {
+        let info = param(&PIGMENT_PARAMS, "melaninVar");
+        slider_limited(ui, session, &target, info, value("melaninVar"));
+    }
     slider(ui, session, &target, p("valVar"), value("valVar"));
     slider(ui, session, &target, p("hueVar"), value("hueVar"));
     section_heading(ui, texts.heading_specular);
@@ -341,6 +402,205 @@ mod tests {
             tab.state.recent_colors.colors(),
             [[0x00, 0xff, 0x7f], [0xff, 0xaa, 0x00]],
             "used again: up, not twice"
+        );
+    }
+
+    impl Tab {
+        fn strand(&self, id: &str) -> fhs_core::Strand {
+            self.session.project().strand(id).unwrap().clone()
+        }
+
+        /// Clicks one half of the switch between colours and pigment.
+        fn switch_to(&mut self, mode: ColorMode) {
+            let rect: egui::Rect = self
+                .harness
+                .ctx
+                .data(|d| d.get_temp(mode_switch_id()))
+                .expect("the switch was drawn");
+            let x = match mode {
+                ColorMode::Colors => rect.left() + rect.width() * 0.25,
+                ColorMode::Melanin => rect.left() + rect.width() * 0.75,
+            };
+            self.click(egui::pos2(x, rect.center().y));
+        }
+
+        fn has_hex(&self, key: &str) -> bool {
+            self.harness.ctx.read_response(hex_field_id(key)).is_some()
+        }
+    }
+
+    /// `COL-7`: the switch at the top changes the way the colour is given for all selected
+    /// strands as one undo step; each way shows its own rows and keeps its values while
+    /// the other one is shown.
+    #[test]
+    fn the_switch_changes_the_way_and_keeps_the_values_of_both() {
+        let mut tab = Tab::new(&["n2", "n5"]);
+        tab.frame(vec![]);
+        assert!(tab.has_hex("colRoot") && tab.has_hex("colTip"));
+        let before = (tab.strand("n2"), tab.strand("n5"));
+        let steps = tab.session.editor.undo_len();
+
+        tab.switch_to(ColorMode::Melanin);
+        for id in ["n2", "n5"] {
+            assert_eq!(tab.strand(id).color_mode, ColorMode::Melanin, "{id}");
+        }
+        assert_eq!(tab.session.editor.undo_len(), steps + 1, "one undo step");
+        assert_eq!(
+            (tab.root("n2"), tab.tip("n5")),
+            (before.0.col_root.clone(), before.1.col_tip.clone()),
+            "the two colours stay with the strands"
+        );
+        // A click on the half that is already chosen does nothing.
+        let revision = tab.session.editor.revision();
+        tab.switch_to(ColorMode::Melanin);
+        assert_eq!(tab.session.editor.revision(), revision);
+
+        // The fields of the pigment write to both strands; dye and tints count as used.
+        tab.click(tab.hex_rect("dye").center());
+        tab.frame(vec![egui::Event::Paste("#ffd0a0".to_owned())]);
+        tab.frame(vec![key(egui::Key::Enter)]);
+        tab.frame(vec![]);
+        tab.click(tab.hex_rect("tintTip").center());
+        tab.frame(vec![egui::Event::Paste("fff0d8".to_owned())]);
+        tab.frame(vec![key(egui::Key::Enter)]);
+        tab.frame(vec![]);
+        for id in ["n2", "n5"] {
+            let strand = tab.strand(id);
+            assert_eq!(
+                (
+                    strand.dye.as_str(),
+                    strand.tint_tip.as_str(),
+                    strand.tint_root.as_str()
+                ),
+                ("#ffd0a0", "#fff0d8", "#ffffff"),
+                "{id}"
+            );
+        }
+        assert_eq!(tab.session.editor.undo_len(), steps + 3);
+        assert_eq!(
+            tab.state.recent_colors.colors(),
+            [[0xff, 0xf0, 0xd8], [0xff, 0xd0, 0xa0]]
+        );
+        assert!(tab.has_hex("tintRoot"));
+
+        // Back to colours: the pigment keeps what was set, the colours are as before.
+        tab.switch_to(ColorMode::Colors);
+        tab.frame(vec![]);
+        let now = tab.strand("n2");
+        assert_eq!(now.color_mode, ColorMode::Colors);
+        assert_eq!(
+            (now.dye.as_str(), now.col_root.as_str()),
+            ("#ffd0a0", before.0.col_root.as_str())
+        );
+        assert_eq!(
+            StrandColor::from_strand(&now).albedo(0.3, 0.2, -0.4, 1.0),
+            StrandColor::from_strand(&before.0).albedo(0.3, 0.2, -0.4, 1.0),
+            "and it looks as before"
+        );
+        tab.click(tab.hex_rect("colRoot").center());
+        tab.frame(vec![egui::Event::Paste("#123456".to_owned())]);
+        tab.frame(vec![key(egui::Key::Enter)]);
+        tab.frame(vec![]);
+        tab.switch_to(ColorMode::Melanin);
+        let now = tab.strand("n5");
+        assert_eq!(
+            (now.color_mode, now.col_root.as_str(), now.dye.as_str()),
+            (ColorMode::Melanin, "#123456", "#ffd0a0")
+        );
+        // Undo walks back through the switch like through every other change.
+        tab.session.undo();
+        assert_eq!(tab.strand("n5").color_mode, ColorMode::Colors);
+    }
+
+    /// `COL-7`: the sliders of the pigment are ordinary property rows (one coalesced run is
+    /// one undo step for all selected strands), and the tab draws in both ways.
+    #[test]
+    fn the_pigment_rows_draw_and_write_like_the_other_rows() {
+        let mut tab = Tab::new(&["n2", "n5"]);
+        tab.session
+            .set_prop(&PropTarget::Color, "colorMode", "melanin", false);
+        let steps = tab.session.editor.undo_len();
+        // A drag sends many values: one undo step.
+        for value in [0.52, 0.55, 0.61] {
+            assert!(tab
+                .session
+                .set_prop(&PropTarget::Color, "melanin", value, true));
+        }
+        tab.session.editor.break_coalescing();
+        assert!(tab
+            .session
+            .set_prop(&PropTarget::Color, "redness", 0.8, true));
+        assert_eq!(tab.session.editor.undo_len(), steps + 2);
+        for id in ["n2", "n5"] {
+            let strand = tab.strand(id);
+            assert_eq!((strand.melanin, strand.redness), (0.61, 0.8), "{id}");
+        }
+        // The core refuses a value outside the scale; the row never sends one.
+        assert!(!tab
+            .session
+            .set_prop(&PropTarget::Color, "melanin", 1.5, true));
+        assert_eq!(tab.strand("n2").melanin, 0.61);
+        tab.session.take_notes();
+
+        // The language is one for the whole program, and other tests draw at the same
+        // time: this one leaves it alone.
+        for mode in ColorMode::ALL {
+            tab.session
+                .set_prop(&PropTarget::Color, "colorMode", mode.key(), false);
+            tab.frame(vec![]);
+            tab.frame(vec![]);
+            let melanin = mode == ColorMode::Melanin;
+            for key in ["dye", "tintRoot", "tintTip"] {
+                assert_eq!(tab.has_hex(key), melanin, "{key} in {mode:?}");
+            }
+            for key in ["colRoot", "colTip"] {
+                assert_eq!(tab.has_hex(key), !melanin, "{key} in {mode:?}");
+            }
+        }
+    }
+
+    /// `COL-7`: the tab as a picture in both ways of giving the colour, for a look at it
+    /// where no window can be opened (`target/test-pictures/color_tab_*.png`). The two
+    /// pictures differ, and each shows the gradient bar in the colour of its way.
+    #[test]
+    fn the_tab_is_drawn_in_both_ways() {
+        use crate::ui::test_harness::{picture, save_picture};
+        let mut pictures = Vec::new();
+        for (name, mode) in [
+            ("colors", ColorMode::Colors),
+            ("melanin", ColorMode::Melanin),
+        ] {
+            let mut tab = Tab::new(&["n2"]);
+            for (key, value) in [
+                ("colorMode", serde_json::json!(mode.key())),
+                ("melanin", serde_json::json!(0.6)),
+                ("redness", serde_json::json!(0.8)),
+                ("tintTip", serde_json::json!("#ffe0b0")),
+            ] {
+                tab.session.set_prop(&PropTarget::Color, key, value, false);
+            }
+            let (session, state) = (&mut tab.session, &mut tab.state);
+            let drawn = picture(340.0, 620.0, 3, |ui| show(ui, session, state));
+            save_picture(&format!("color_tab_{name}"), &drawn);
+            pictures.push(drawn);
+        }
+        assert_ne!(pictures[0], pictures[1]);
+        // The pigment colour of Melanin 0.6, Redness 0.8 (88, 33, 22) fills the left part of
+        // the gradient bar. The tab of colours has it only on the chip of the preset Auburn.
+        let has = |picture: &image::RgbaImage, rgb: [u8; 3]| {
+            picture
+                .pixels()
+                .filter(|p| (0..3).all(|i| p.0[i].abs_diff(rgb[i]) <= 1))
+                .count()
+        };
+        let (colours, pigment) = (
+            has(&pictures[0], [88, 33, 22]),
+            has(&pictures[1], [88, 33, 22]),
+        );
+        assert!(pigment > colours + 1000, "{pigment} against {colours}");
+        // The tab of colours shows the root colour of the strand instead.
+        assert!(
+            has(&pictures[0], [0x2b, 0x1a, 0x10]) > has(&pictures[1], [0x2b, 0x1a, 0x10]) + 500
         );
     }
 

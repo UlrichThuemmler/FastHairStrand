@@ -649,9 +649,130 @@ pub struct Strand {
     pub hue_var: f64,
     /// Specular level.
     pub spec: f64,
+    /// How the colour is given (`COL-7`): by root and tip colour, or by pigment. The fields
+    /// below belong to the pigment; they keep their values while the mode is `Colors`, so
+    /// switching back and forth loses nothing. The project file leaves out each of them
+    /// while it has its starting value ([`Strand::to_full_value`] has them all).
+    #[serde(skip_serializing_if = "ColorMode::is_colors")]
+    pub color_mode: ColorMode,
+    /// Amount of pigment, 0 (white) … 1 (black).
+    #[serde(skip_serializing_if = "is_start_melanin")]
+    pub melanin: f64,
+    /// Share of the red pigment (pheomelanin) in the pigment, 0 … 1.
+    #[serde(skip_serializing_if = "is_start_redness")]
+    pub redness: f64,
+    /// Dye, `#rrggbb`: multiplied with the pigment colour. White = none.
+    #[serde(skip_serializing_if = "is_white")]
+    pub dye: String,
+    /// Tints over the pigment colour at the root and at the tip, `#rrggbb`; the root → tip
+    /// blend (`grad_pos`, `grad_len`) runs between them. White = none.
+    #[serde(skip_serializing_if = "is_white")]
+    pub tint_root: String,
+    #[serde(skip_serializing_if = "is_white")]
+    pub tint_tip: String,
+    /// Spread of the melanin from hair to hair, 0 … 1.
+    #[serde(skip_serializing_if = "is_start_melanin_var")]
+    pub melanin_var: f64,
+    /// How much of the colour of the pigment is left, 0 (a grey of the same brightness) … 1
+    /// (as the pigment gives it): for brown without a red cast (`COL-8`).
+    #[serde(skip_serializing_if = "is_start_saturation")]
+    pub saturation: f64,
     pub mods: Vec<Modifier>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+}
+
+/// How the colour of a strand is given (`COL-7`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum ColorMode {
+    /// Root colour and tip colour (`colRoot`, `colTip`).
+    #[default]
+    Colors,
+    /// Pigment: melanin, redness and dye, with two tints (`tintRoot`, `tintTip`).
+    Melanin,
+}
+
+impl ColorMode {
+    pub const ALL: [ColorMode; 2] = [ColorMode::Colors, ColorMode::Melanin];
+
+    /// The value in the project file.
+    pub fn key(self) -> &'static str {
+        match self {
+            ColorMode::Colors => "colors",
+            ColorMode::Melanin => "melanin",
+        }
+    }
+
+    fn is_colors(&self) -> bool {
+        *self == ColorMode::Colors
+    }
+}
+
+/// What the pigment fields of a strand are in a file that does not hold them. These values
+/// are part of the file format: a file written while a field had this value does not hold
+/// the field, so changing one of them would change what such files mean.
+pub const START_MELANIN: f64 = 0.5;
+pub const START_REDNESS: f64 = 0.2;
+pub const START_MELANIN_VAR: f64 = 0.2;
+pub const START_SATURATION: f64 = 1.0;
+pub const NO_TINT: &str = "#ffffff";
+
+fn is_start_melanin(v: &f64) -> bool {
+    *v == START_MELANIN
+}
+
+fn is_start_redness(v: &f64) -> bool {
+    *v == START_REDNESS
+}
+
+fn is_start_melanin_var(v: &f64) -> bool {
+    *v == START_MELANIN_VAR
+}
+
+fn is_start_saturation(v: &f64) -> bool {
+    *v == START_SATURATION
+}
+
+fn is_white(v: &String) -> bool {
+    v == NO_TINT
+}
+
+/// The strand fields of the pigment (`COL-7`), in the order of the Color tab. The project
+/// file leaves out those that have their starting value.
+pub const PIGMENT_KEYS: [&str; 8] = [
+    "colorMode",
+    "melanin",
+    "redness",
+    "dye",
+    "tintRoot",
+    "tintTip",
+    "melaninVar",
+    "saturation",
+];
+
+impl Strand {
+    /// The JSON form of the strand with every field, also the pigment fields the project
+    /// file leaves out while they have their starting values. For everything that reads a
+    /// property by its name: the property tabs, copied settings, the answers to scripts.
+    pub fn to_full_value(&self) -> Value {
+        let mut value = serde_json::to_value(self).expect("strand serialises to JSON");
+        if let Value::Object(map) = &mut value {
+            for (key, held) in [
+                ("colorMode", Value::from(self.color_mode.key())),
+                ("melanin", Value::from(self.melanin)),
+                ("redness", Value::from(self.redness)),
+                ("dye", Value::from(self.dye.as_str())),
+                ("tintRoot", Value::from(self.tint_root.as_str())),
+                ("tintTip", Value::from(self.tint_tip.as_str())),
+                ("melaninVar", Value::from(self.melanin_var)),
+                ("saturation", Value::from(self.saturation)),
+            ] {
+                map.entry(key).or_insert(held);
+            }
+        }
+        value
+    }
 }
 
 impl Default for Strand {
@@ -686,6 +807,14 @@ impl Default for Strand {
             val_var: 0.25,
             hue_var: 0.04,
             spec: 0.6,
+            color_mode: ColorMode::Colors,
+            melanin: START_MELANIN,
+            redness: START_REDNESS,
+            dye: NO_TINT.to_owned(),
+            tint_root: NO_TINT.to_owned(),
+            tint_tip: NO_TINT.to_owned(),
+            melanin_var: START_MELANIN_VAR,
+            saturation: START_SATURATION,
             mods: Vec::new(),
             extra: Map::new(),
         }

@@ -75,6 +75,15 @@ pub const COLOR_PARAMS: [ParamInfo; 5] = [
     p("spec", "Level", 0.0, 1.0, 0.001, 0.6),
 ];
 
+/// Color tab, the pigment (`COL-7`). Unlike most tables these are limits: the formula of the
+/// pigment is made for 0 … 1, and the strand commands refuse a value outside.
+pub const PIGMENT_PARAMS: [ParamInfo; 4] = [
+    p("melanin", "Melanin", 0.0, 1.0, 0.001, 0.5),
+    p("redness", "Redness", 0.0, 1.0, 0.001, 0.2),
+    p("melaninVar", "Melanin variation", 0.0, 1.0, 0.001, 0.2),
+    p("saturation", "Saturation", 0.0, 1.0, 0.001, 1.0),
+];
+
 /// Spline tab: a point of a custom spline.
 pub const POINT_PARAMS: [ParamInfo; 5] = [
     p("u", "Position U", -0.5, 1.5, 0.001, 0.5),
@@ -119,6 +128,7 @@ mod tests {
         check(&STRAND_IN_CARD_PARAMS, &STRAND_PROPS);
         check(&STRAND_ON_SPLINE_PARAMS, &STRAND_PROPS);
         check(&COLOR_PARAMS, &STRAND_PROPS);
+        check(&PIGMENT_PARAMS, &STRAND_PROPS);
         check(&POINT_PARAMS, &POINT_PROPS);
         check(&BAKE_PARAMS, &BAKE_PROPS);
         check(&HAIR_PARAMS, &HAIR_PROPS);
@@ -126,11 +136,13 @@ mod tests {
 
     #[test]
     fn defaults_agree_with_the_model() {
-        let strand = serde_json::to_value(Strand::default()).unwrap();
+        // The full form: the project file leaves out the pigment at its starting values.
+        let strand = Strand::default().to_full_value();
         for p in STRAND_SHAPE_PARAMS
             .iter()
             .chain(&STRAND_IN_CARD_PARAMS)
             .chain(&COLOR_PARAMS)
+            .chain(&PIGMENT_PARAMS)
         {
             assert_eq!(strand[p.key].as_f64(), Some(p.default), "{}", p.key);
         }

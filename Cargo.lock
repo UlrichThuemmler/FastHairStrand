@@ -809,7 +809,7 @@ dependencies = [
 
 [[package]]
 name = "fasthairstrand"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "eframe",
  "egui",
@@ -852,7 +852,7 @@ checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
 
 [[package]]
 name = "fhs-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "rayon",
  "serde",
@@ -862,7 +862,7 @@ dependencies = [
 
 [[package]]
 name = "fhs-mcp"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64",
  "fhs-core",
@@ -874,7 +874,7 @@ dependencies = [
 
 [[package]]
 name = "fhs-render"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64",
  "bytemuck",

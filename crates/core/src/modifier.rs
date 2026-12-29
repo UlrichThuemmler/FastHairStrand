@@ -355,6 +355,13 @@ modifier_types! {
     ///
     /// A file without `centerRand` was written before the centres could be placed: it keeps
     /// its random centres (1).
+    ///
+    /// Each clump can go its own way (`MOD-7`): `length_rand` ends the hairs of a clump
+    /// earlier by a random share per clump, `curve_rand` moves its strength curve along the
+    /// length (each clump gathers at its own height; root and tip keep their values), `wander` lets its centre sway
+    /// (amplitude in card widths, growing from the root; `wander_freq` in turns of the noise
+    /// per hair length), and `color_var` gives its hairs a brightness and hue random in
+    /// common (`COL-9`). All four are 0 in a new Clump and in every older file.
     Clump / ClumpParams = "clump", "Clump" {
         count: "count", "Clumps", 1.0, 40.0, 1.0, 6.0;
         strength: "strength", "Strength", 0.0, 1.0, 0.001, 0.7;
@@ -364,10 +371,19 @@ modifier_types! {
         translate_x: "translateX", "Translate X", -1.0, 1.0, 0.001, 0.0;
         strength_root: "strengthRoot", "Curve root", 0.0, 1.0, 0.001, 0.0;
         strength_tip: "strengthTip", "Curve tip", 0.0, 1.0, 0.001, 1.0;
+        length_rand: "lengthRand", "Length random", 0.0, 1.0, 0.001, 0.0;
+        curve_rand: "curveRand", "Curve random", 0.0, 1.0, 0.001, 0.0;
+        wander: "wander", "Clump sway", 0.0, 1.0, 0.001, 0.0;
+        wander_freq: "wanderFreq", "Sway frequency", 0.2, 8.0, 0.01, 1.5;
+        color_var: "colorVar", "Clump color", 0.0, 1.0, 0.001, 0.0;
         @curve strength_pts: "strengthPts", "Strength curve", "strengthRoot", "strengthTip", "Root", "Tip";
     }
     /// Sine wave across the strand. Amplitude in card widths. `freq_rand` gives every hair
-    /// its own wave length.
+    /// its own wave length. `per` says what the frequency counts its periods along (`MOD-8`):
+    /// each hair from its own root to its own tip (0, as always), the length of the strand
+    /// (1) or the length of the card (2). Along the strand or the card, hairs that start and
+    /// end at different heights stay in step; along the card, so do strands of different
+    /// length and place.
     Wave / WaveParams = "wave", "Wave / Curl" {
         amp: "amp", "Amplitude", 0.0, 4.0, 0.001, 0.03;
         freq: "freq", "Frequency", 0.2, 20.0, 0.01, 3.0;
@@ -377,6 +393,7 @@ modifier_types! {
         freq_rand: "freqRand", "Freq random", 0.0, 1.0, 0.001, 0.0;
         pos: "pos", "Position", 0.0, 1.0, 0.001, 0.5;
         range: "range", "Range", 0.0, 4.0, 0.001, 2.0;
+        per: "per", "Periods per", 0.0, 2.0, 1.0, 0.0, choices ["Hair", "Strand", "Card"];
     }
     /// Value noise across the strand. Amplitude in card widths. With `shared` at 0 every
     /// hair has its own noise; at 1 all hairs follow the same one and the strand kinks as a
@@ -395,10 +412,14 @@ modifier_types! {
         percent: "percent", "Strands", 0.0, 1.0, 0.001, 0.1;
         amp: "amp", "Amount", 0.0, 10.0, 0.001, 0.3;
     }
-    /// Shortens splines; above 1 more and more splines are removed completely.
+    /// Shortens splines; above 1 more and more splines are removed completely. `max_len`
+    /// limits how long a hair is at most, as a share of the strand length, shorter by a
+    /// random share (`rand`); 1 = no limit. With roots that start all along the strand (Root
+    /// zone) that gives short hairs scattered over its length (`MOD-9`).
     Cut / CutParams = "cut", "Length Cut" {
         amount: "amount", "Amount", 0.0, 10.0, 0.001, 0.25;
         rand: "rand", "Randomness", 0.0, 1.0, 0.001, 0.8;
+        max_len: "maxLen", "Max length", 0.02, 1.0, 0.001, 1.0;
     }
     /// Thins the splines out towards the tip.
     Taper / TaperParams = "taper", "Taper" {
@@ -406,12 +427,15 @@ modifier_types! {
         power: "power", "Power", 0.2, 4.0, 0.01, 1.2;
     }
     /// Bends the strand into a circular arc between Start and End; beyond End the hair runs
-    /// on straight. Angle in degrees over that stretch.
+    /// on straight. Angle in degrees over that stretch. `tighten` turns the arc into a spiral
+    /// (`MOD-10`): above 0 the turn grows towards End (at 1 it starts straight and ends twice
+    /// as tight), so that a lock rolls in at its end; below 0 it is tightest at Start.
     Bend / BendParams = "bend", "Bend" {
         angle: "angle", "Angle °", -360.0, 360.0, 0.1, 10.0;
         start: "start", "Start", 0.0, 0.99, 0.001, 0.0;
         end: "end", "End", 0.0, 1.0, 0.001, 1.0;
         rand: "rand", "Randomness", 0.0, 1.0, 0.001, 0.0;
+        tighten: "tighten", "Tighten", -1.0, 1.0, 0.001, 0.0;
     }
     /// Keeps the splines inside the box of the strand (`MOD-5`): the width of the strand and
     /// its length. Mode Cut ends a spline where it leaves the box, and shorter by a random
@@ -423,6 +447,12 @@ modifier_types! {
     /// reaches. With `rootMargin` off the roots stay where they are and the strand runs from
     /// its full width into the narrow box (over twice the stretch `soft` stands for, in both
     /// modes). It sees the hair as the modifiers above it left it.
+    ///
+    /// `frame` 1 takes the card as the box instead of the strand (`MOD-11`): a narrow strand
+    /// keeps the room of its card, and a strand on a custom spline is held inside the card
+    /// wherever its curve runs. The margin is then a share of half the card width that stays
+    /// free along both long edges; nothing is squeezed. A strand that is rotated in its card
+    /// keeps its own box.
     Contain / ContainParams = "contain", "Contain" {
         mode: "mode", "Mode", 0.0, 1.0, 1.0, 0.0, choices ["Cut", "Bend"];
         rand: "rand", "Cut random", 0.0, 1.0, 0.001, 0.3;
@@ -430,6 +460,16 @@ modifier_types! {
         depth: "depth", "Bend depth", 0.0, 1.0, 0.001, 0.15;
         margin: "margin", "Margin", 0.0, 1.0, 0.001, 0.0;
         root_margin: "rootMargin", "Margin at root", 0.0, 1.0, 1.0, 1.0, choices ["Off", "On"];
+        frame: "frame", "Frame", 0.0, 1.0, 1.0, 0.0, choices ["Strand", "Card"];
+    }
+    /// Gives every hair a slant of its own (`MOD-12`): it runs straight from its root to a
+    /// place up to `amount` card widths beside where it would have ended, to either side.
+    /// `bow` adds a long arc of its own to every hair, as a share of `amount`. For the hairs
+    /// of a lock that belong to no clump and cross the others; it stands below the clumps of
+    /// the stack, or they pull the hairs back.
+    Slant / SlantParams = "slant", "Slant" {
+        amount: "amount", "Amount", 0.0, 1.0, 0.001, 0.2;
+        bow: "bow", "Bow", 0.0, 1.0, 0.001, 0.3;
     }
 }
 
@@ -649,6 +689,7 @@ mod tests {
                 ("freqRand", 0.0),
                 ("pos", 0.5),
                 ("range", 2.0),
+                ("per", 0.0),
                 // The mask every modifier has.
                 ("maskLeft", 0.0),
                 ("maskRight", 1.0),
@@ -825,7 +866,8 @@ mod tests {
                 ("soft", 0.0, 1.0, 0.5),
                 ("depth", 0.0, 1.0, 0.15),
                 ("margin", 0.0, 1.0, 0.0),
-                ("rootMargin", 0.0, 1.0, 1.0)
+                ("rootMargin", 0.0, 1.0, 1.0),
+                ("frame", 0.0, 1.0, 0.0)
             ]
         );
     }
@@ -920,6 +962,8 @@ mod tests {
             "count": 1.0, "strength": 1.0, "bias": 1.4, "rand": 0.0,
             "centerRand": 0.0, "translateX": -0.5,
             "strengthRoot": 0.0, "strengthTip": 1.0,
+            "lengthRand": 0.0, "curveRand": 0.0, "wander": 0.0, "wanderFreq": 1.5,
+            "colorVar": 0.0,
             "maskLeft": 0.1, "maskRight": 0.9,
             "curveLeft": 1.0, "curveRight": 0.2,
             "strengthPts": [{"t": 0.5, "v": 0.2}],
@@ -933,7 +977,7 @@ mod tests {
         let at = |key: &str| text.find(&format!("\"{key}\"")).unwrap();
         assert!(at("rand") < at("centerRand") && at("curveRight") < at("strengthPts"));
         assert!(at("strengthPts") < at("curvePts"));
-        assert_eq!(m.values().len(), 14);
+        assert_eq!(m.values().len(), 19);
         assert_eq!(m.kind.curve("strengthPts").unwrap().len(), 1);
 
         // Set by key, with errors that say what is wrong.

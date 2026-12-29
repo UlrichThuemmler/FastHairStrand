@@ -928,9 +928,36 @@ fn hair_casts_a_shadow_through_its_alpha() {
     // Shadows off: the hair no longer changes the head.
     viewport.view.view_modes.shadows = false;
     let (with_hair, without_hair) = pair(&mut viewport);
-    let (means, _) = head_brightness(&[&with_hair, &without_hair]);
-    // What is left are the pixels at hair edges that still pass as "head".
-    assert!((means[0] - means[1]).abs() < 1.0, "{means:?}");
+    // Where there is hair, a third picture shows: the same with the hair unlit (black). A
+    // pixel that is the same in both holds no hair. (Dark hair with its white highlight is
+    // as grey as the head, `3D-11`, so the colour does not tell the two apart.)
+    for id in &hair {
+        viewport.view.set_mesh_hidden(*id, false);
+    }
+    viewport.renderer.set_hair_params(HairParams {
+        unlit: true,
+        ..HairParams::default()
+    });
+    let black_hair = viewport.render();
+    let (mut free, mut changed) = (0u64, 0u64);
+    for ((p, q), r) in with_hair
+        .chunks_exact(4)
+        .zip(black_hair.chunks_exact(4))
+        .zip(without_hair.chunks_exact(4))
+    {
+        if p == q {
+            free += 1;
+            changed += u64::from(p[0].abs_diff(r[0]));
+        }
+    }
+    assert!(
+        free > 20_000,
+        "most of the picture is free of hair ({free})"
+    );
+    assert!(
+        (changed as f64 / free as f64) < 0.1,
+        "{changed} steps over {free} pixels"
+    );
     eprintln!("head under hair {hair_shadow:.1}, under cards {card_shadow:.1}, open {open:.1}");
 }
 

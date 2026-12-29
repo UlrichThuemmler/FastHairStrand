@@ -708,7 +708,30 @@ fn preset_list_apply_and_save() {
     let list = f.call("preset_list", json!({}));
     assert_eq!(
         names(&list["colors"]),
-        ["Brown", "Blonde", "Black", "Red", "Grey", "Blue"]
+        [
+            "Brown",
+            "Blonde",
+            "Black",
+            "Red",
+            "Grey",
+            "Blue",
+            "Platinum",
+            "Golden Blonde",
+            "Light Brown",
+            "Medium Brown",
+            "Dark Brown",
+            "Jet Black",
+            "Auburn",
+            "Copper"
+        ]
+    );
+    // A pigment preset (`COL-7`) names its way of giving the colour.
+    assert_eq!(
+        list["colors"][12]["values"],
+        json!({
+            "colorMode": "melanin", "melanin": 0.6, "redness": 0.8,
+            "dye": "#ffffff", "tintRoot": "#ffffff", "tintTip": "#ffffff"
+        })
     );
     assert_eq!(
         list["colors"][1]["values"],
@@ -772,10 +795,10 @@ fn preset_list_apply_and_save() {
     let answer = f.call("preset_save", json!({ "kind": "color", "strand": "n2" }));
     assert_eq!(
         answer,
-        json!({ "kind": "color", "name": "Preset 7", "updated": false, "builtin": false, "persisted": false, "file": null })
+        json!({ "kind": "color", "name": "Preset 15", "updated": false, "builtin": false, "persisted": false, "file": null })
     );
     assert_eq!(
-        f.session.presets.colors[6].v.col_root.as_deref(),
+        f.session.presets.colors[14].v.col_root.as_deref(),
         Some("#8a6a3a")
     );
     let message = f.call_err("preset_save", json!({ "kind": "strand", "strand": "n1" }));
@@ -807,7 +830,7 @@ fn preset_list_apply_and_save() {
         "preset_save",
         json!({ "kind": "color", "strand": "n8", "name": "Lost" }),
     );
-    assert_eq!(f.session.presets.colors.len(), 6);
+    assert_eq!(f.session.presets.colors.len(), 14);
 }
 
 /// `COL-4`: `preset_save` with `overwrite` is "Update Preset": the preset of that name takes
@@ -828,7 +851,7 @@ fn preset_save_overwrites_a_preset_by_name() {
         (Some("Blonde"), Some(true)),
         "found without regard to case, its name stays"
     );
-    assert_eq!(f.session.presets.colors.len(), 6, "none was added");
+    assert_eq!(f.session.presets.colors.len(), 14, "none was added");
     let blonde = &f.session.presets.colors[1];
     assert_eq!(blonde.name, "Blonde");
     assert_eq!(blonde.v.col_root.as_deref(), Some("#102030"));
@@ -848,20 +871,20 @@ fn preset_save_overwrites_a_preset_by_name() {
         json!({ "kind": "color", "strand": "n2", "name": "Ash", "overwrite": true }),
     );
     assert_eq!(answer["updated"], false);
-    assert_eq!(f.session.presets.colors.len(), 7);
+    assert_eq!(f.session.presets.colors.len(), 15);
     // Without overwrite a second preset of the same name is added, as before.
     f.call(
         "preset_save",
         json!({ "kind": "color", "strand": "n2", "name": "Ash" }),
     );
-    assert_eq!(f.session.presets.colors.len(), 8);
+    assert_eq!(f.session.presets.colors.len(), 16);
     // Overwrite needs a name.
     let message = f.call_err(
         "preset_save",
         json!({ "kind": "color", "strand": "n2", "overwrite": true }),
     );
     assert!(message.contains("needs the \"name\""), "{message}");
-    assert_eq!(f.session.presets.colors.len(), 8);
+    assert_eq!(f.session.presets.colors.len(), 16);
 
     // Strand presets as well.
     let answer = f.call(
@@ -888,7 +911,7 @@ fn preset_save_overwrites_a_preset_by_name() {
     let root = f.session.project().strand("n2").unwrap().col_root.clone();
     assert_eq!(stored.colors[3].name, "Red");
     assert_eq!(stored.colors[3].v.col_root.as_deref(), Some(root.as_str()));
-    assert_eq!(stored.colors.len(), 6);
+    assert_eq!(stored.colors.len(), 14);
     // Red came with the program: the change is in the overrides file, and the answer and
     // preset_list say so. A preset of the user goes to the preset file.
     let overrides = fhs_core::PresetLibrary::overrides_path(&file);
@@ -905,14 +928,14 @@ fn preset_save_overwrites_a_preset_by_name() {
     assert!(std::fs::read_to_string(&file).unwrap().contains("Mine"));
     let list = f.call("preset_list", json!({}));
     assert_eq!(list["colors"][3]["builtin"], true);
-    assert_eq!(list["colors"][6]["builtin"], false);
+    assert_eq!(list["colors"][14]["builtin"], false);
     assert_eq!(list["file"], file.to_string_lossy().as_ref());
     assert_eq!(list["overrides_file"], overrides.to_string_lossy().as_ref());
     // Without the overrides file the original is back, and the user's preset stays.
     std::fs::remove_file(&overrides).unwrap();
     let reset = fhs_core::PresetLibrary::load_or_default(&file).unwrap();
     assert_eq!(reset.colors[3].v.col_root.as_deref(), Some("#4a140a"));
-    assert_eq!(reset.colors[6].name, "Mine");
+    assert_eq!(reset.colors[14].name, "Mine");
     f.session.presets_path = Some(file.with_file_name("missing").join("presets.json"));
     let before = f.session.presets.clone();
     f.call_err(
@@ -1438,6 +1461,205 @@ fn set_tools_answer_with_the_previous_values() {
         json!({ "ids": ["n3"], "props": { "strength": 0.25 } }),
     );
     assert!(answer["previous"]["n3"]["strength"].is_number());
+}
+
+/// `COL-7`: the colour by pigment through the tools: `strand_set` and `strand_add` take the
+/// fields, values outside 0–1 are refused with the reason, the outline names the way the
+/// colour is given with its values, and the presets know both ways.
+#[test]
+fn the_tools_know_the_colour_by_pigment() {
+    let mut f = Fixture::sample();
+    // The tool list explains the fields.
+    let tools = f.request("tools/list", json!({}));
+    let text = tools["result"]["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|tool| tool["name"] == "strand_set")
+        .map(|tool| tool.to_string())
+        .unwrap();
+    for word in [
+        "colorMode",
+        "melanin",
+        "redness",
+        "melaninVar",
+        "dye",
+        "tintRoot",
+        "tintTip",
+    ] {
+        assert!(text.contains(word), "strand_set explains {word}");
+    }
+
+    let answer = f.call(
+        "strand_set",
+        json!({ "ids": ["n2"], "props": {
+            "colorMode": "melanin", "melanin": 0.6, "redness": 0.8, "melaninVar": 0.2,
+            "dye": "#ffe8d0",
+        } }),
+    );
+    // What the strand held before, also where the project file does not store it.
+    assert_eq!(
+        answer["previous"]["n2"],
+        json!({
+            "colorMode": "colors", "melanin": 0.5, "redness": 0.2, "melaninVar": 0.2,
+            "dye": "#ffffff",
+        })
+    );
+    let strand = f.session.project().strand("n2").unwrap();
+    assert_eq!(strand.color_mode, fhs_core::ColorMode::Melanin);
+    assert_eq!((strand.melanin, strand.redness), (0.6, 0.8));
+
+    // The outline: each strand with the values of its own way.
+    let outline = f.call("get_state", json!({}));
+    let strands = &outline["outline"]["materials"][0]["cards"][0]["strands"];
+    assert_eq!(strands[0]["id"], "n2");
+    assert_eq!(strands[0]["colorMode"], "melanin");
+    assert_eq!(
+        (
+            &strands[0]["melanin"],
+            &strands[0]["redness"],
+            &strands[0]["melaninVar"]
+        ),
+        (&json!(0.6), &json!(0.8), &json!(0.2))
+    );
+    assert_eq!(
+        (
+            &strands[0]["dye"],
+            &strands[0]["tintRoot"],
+            &strands[0]["tintTip"]
+        ),
+        (&json!("#ffe8d0"), &json!("#ffffff"), &json!("#ffffff"))
+    );
+    assert!(strands[0].get("colRoot").is_none());
+    assert!(strands[0]["modifiers"].is_array());
+    assert_eq!(strands[1]["colorMode"], "colors");
+    assert!(strands[1]["colRoot"].is_string() && strands[1].get("melanin").is_none());
+    // The full project holds the fields under the names of the project file.
+    let full = f.call("get_state", json!({ "format": "full" }));
+    let text = full.to_string();
+    assert!(text.contains("\"colorMode\":\"melanin\"") && text.contains("\"redness\":0.8"));
+
+    // Outside the scale: an error that says which field and what range, and no change.
+    let undo = f.session.editor.undo_len();
+    for (key, value) in [
+        ("melanin", json!(1.4)),
+        ("redness", json!(-0.2)),
+        ("melaninVar", json!(3)),
+    ] {
+        let message = f.call_err(
+            "strand_set",
+            json!({ "ids": ["n2"], "props": { key: value } }),
+        );
+        assert!(
+            message.contains(&format!("\"{key}\" must be between 0 and 1")),
+            "{key}: {message}"
+        );
+    }
+    let message = f.call_err(
+        "strand_set",
+        json!({ "ids": ["n2"], "props": { "colorMode": "pigment" } }),
+    );
+    assert!(
+        message.contains("colors") && message.contains("melanin"),
+        "{message}"
+    );
+    let message = f.call_err(
+        "strand_set",
+        json!({ "ids": ["n2"], "props": { "tintTip": "light" } }),
+    );
+    assert!(
+        message.contains("\"tintTip\" must be a colour"),
+        "{message}"
+    );
+    assert_eq!(f.session.editor.undo_len(), undo);
+    assert_eq!(f.session.project().strand("n2").unwrap().melanin, 0.6);
+
+    // A new strand with a pigment.
+    let answer = f.call(
+        "strand_add",
+        json!({ "parent": { "kind": "card", "id": "n1" }, "name": "Light", "props": {
+            "colorMode": "melanin", "melanin": 0.2, "redness": 0.4, "tintTip": "#fff4e0",
+        } }),
+    );
+    let id = answer["created"][0]["id"]
+        .as_str()
+        .expect("id of the strand")
+        .to_owned();
+    let made = f.session.project().strand(&id).unwrap();
+    assert_eq!(
+        (made.color_mode, made.melanin),
+        (fhs_core::ColorMode::Melanin, 0.2)
+    );
+    assert_eq!(made.tint_tip, "#fff4e0");
+    f.call_err(
+        "strand_add",
+        json!({ "parent": { "kind": "card", "id": "n1" }, "props": { "melanin": 2 } }),
+    );
+
+    // Presets: a pigment preset switches a strand of colours over, a preset of colours
+    // switches back, and a saved preset holds the way of its strand.
+    f.call(
+        "preset_apply",
+        json!({ "kind": "color", "name": "Copper", "targets": [{ "kind": "strand", "id": "n5" }] }),
+    );
+    let strand = f.session.project().strand("n5").unwrap();
+    assert_eq!(
+        (strand.color_mode, strand.melanin, strand.redness),
+        (fhs_core::ColorMode::Melanin, 0.42, 1.0)
+    );
+    f.call(
+        "preset_apply",
+        json!({ "kind": "color", "name": "Blonde", "targets": [{ "kind": "strand", "id": "n5" }] }),
+    );
+    let strand = f.session.project().strand("n5").unwrap();
+    assert_eq!(
+        (strand.color_mode, strand.col_root.as_str(), strand.melanin),
+        (fhs_core::ColorMode::Colors, "#8a6a3a", 0.42)
+    );
+    let answer = f.call(
+        "preset_save",
+        json!({ "kind": "color", "strand": "n2", "name": "My auburn" }),
+    );
+    assert_eq!(answer["builtin"], false);
+    let list = f.call("preset_list", json!({}));
+    let saved = list["colors"].as_array().unwrap().last().unwrap().clone();
+    assert_eq!(saved["name"], "My auburn");
+    assert_eq!(saved["values"]["colorMode"], "melanin");
+    assert_eq!(
+        (&saved["values"]["melanin"], &saved["values"]["dye"]),
+        (&json!(0.6), &json!("#ffe8d0"))
+    );
+    assert!(saved["values"].get("colRoot").is_none());
+    // "Update Preset" on a built-in pigment preset.
+    f.call(
+        "strand_set",
+        json!({ "ids": ["n2"], "props": { "redness": 0.9 } }),
+    );
+    let answer = f.call(
+        "preset_save",
+        json!({ "kind": "color", "strand": "n2", "name": "Auburn", "overwrite": true }),
+    );
+    assert_eq!(
+        (&answer["updated"], &answer["builtin"]),
+        (&json!(true), &json!(true))
+    );
+    assert_eq!(f.session.presets.colors[12].v.redness, Some(0.9));
+
+    // Copied settings bring the way and its values to another strand.
+    f.call(
+        "settings_copy",
+        json!({ "from": { "kind": "strand", "id": "n2" }, "to": [{ "kind": "strand", "id": "n8" }] }),
+    );
+    let pasted = f.session.project().strand("n8").unwrap();
+    assert_eq!(
+        (
+            pasted.color_mode,
+            pasted.melanin,
+            pasted.redness,
+            pasted.dye.as_str()
+        ),
+        (fhs_core::ColorMode::Melanin, 0.6, 0.9, "#ffe8d0")
+    );
 }
 
 /// Several views go to several files, a free camera is passed on as given, and hair
@@ -2118,7 +2340,7 @@ fn settings_copy_keeps_to_the_type() {
             "type": "wave",
             "values": {
                 "amp": 0.025, "freq": 2.2, "phase": 0.0, "phaseRand": 1.0,
-                "ampRand": 0.5, "freqRand": 0.0, "pos": 0.5, "range": 2.0,
+                "ampRand": 0.5, "freqRand": 0.0, "pos": 0.5, "range": 2.0, "per": 0.0,
                 // The mask of the modifier goes with its settings.
                 "maskLeft": 0.0, "maskRight": 1.0, "curveLeft": 1.0, "curveRight": 1.0,
                 "curvePts": [],

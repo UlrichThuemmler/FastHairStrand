@@ -16,7 +16,7 @@ use rayon::prelude::*;
 
 use crate::geom::Vec2;
 use crate::model::{Card, CustomSpline, Interpolation, Modifier, ModifierKind, Strand, ThickPoint};
-use crate::modifier::{ClumpParams, MaskParams};
+use crate::modifier::{ClumpParams, ContainParams, MaskParams};
 use crate::rng::{hash1, hash_str, vnoise, Mulberry32};
 use crate::spline::SplineSamples;
 
@@ -260,6 +260,9 @@ pub struct PathPlacement {
     pub lateral: f64,
     /// Start of the strand as a fraction of the arc length.
     pub start: f64,
+    /// Length of the card in document units: with its width the frame of a Contain that
+    /// holds the hairs inside the card (`MOD-11`).
+    pub card_length: f64,
 }
 
 /// The surroundings a strand is generated in.
@@ -295,6 +298,7 @@ impl StrandContext {
             path: Some(PathPlacement {
                 lateral: (strand.pos - 0.5) * card.w,
                 start: strand.off_v,
+                card_length: card.h,
                 samples,
             }),
             interpolation: Interpolation::default(),
@@ -432,6 +436,11 @@ struct ModState<'a> {
     c: f64,
     /// Clump: centre this spline is pulled to, in card widths.
     clump: f64,
+    /// Clump: the power on the place along the hair at which the strength curve of the
+    /// spline's clump is read (below 1: it gathers earlier, above 1: later), and where in the
+    /// noise the sway of its centre begins (`MOD-7`).
+    curve_power: f64,
+    sway: f64,
     /// How much of the modifier reaches this spline, 0 … 1 (its mask, `MOD-4`).
     mask: f64,
     /// `hashStr(id) % 1000` of the modifier.
@@ -530,6 +539,9 @@ struct BendTable {
     /// Working memory.
     xs: Vec<f64>,
     ys: Vec<f64>,
+    /// How far each sample lies beyond a border that changes along the hair (the card as
+    /// the frame of a strand on a curve).
+    beyond: Vec<f64>,
     excess: Vec<f64>,
     work: Vec<f64>,
     sums: Vec<f64>,
@@ -538,28 +550,29 @@ struct BendTable {
 
 impl BendTable {
     /// The place `(x, y)` of the hair at `s`, in strand coordinates, moved into the box: `x`
-    /// between `-half` and `half`, `y` between 0 and `h`. A place inside a hair that never
-    /// leaves comes back unchanged.
-    fn hold(&self, s: f64, x: f64, y: f64, half: f64, h: f64) -> (f64, f64) {
+    /// between the two values of `across`, `y` between those of `along` (the box of the
+    /// strand: `-half … half` and `0 … h`). A place inside a hair that never leaves comes back
+    /// unchanged.
+    fn hold(&self, s: f64, x: f64, y: f64, across: (f64, f64), along: (f64, f64)) -> (f64, f64) {
         if !self.active {
             return (
-                hold_axis(x, -half, half, 0.0, 0.0),
-                hold_axis(y, 0.0, h, 0.0, 0.0),
+                hold_axis(x, across.0, across.1, 0.0, 0.0),
+                hold_axis(y, along.0, along.1, 0.0, 0.0),
             );
         }
         let u = s * self.scale;
         (
             hold_axis(
                 x,
-                -half,
-                half,
+                across.0,
+                across.1,
                 envelope_at(&self.x_lo, u),
                 envelope_at(&self.x_hi, u),
             ),
             hold_axis(
                 y,
-                0.0,
-                h,
+                along.0,
+                along.1,
                 envelope_at(&self.y_lo, u),
                 envelope_at(&self.y_hi, u),
             ),
@@ -784,7 +797,7 @@ fn stack_detail(strand: &Strand) -> f64 {
             }
             ModifierKind::Frizz(p) if p.amp != 0.0 => (p.freq.abs() * 2.0).max(window(p.range)),
             ModifierKind::Bend(p) if p.angle != 0.0 => {
-                p.angle.abs() * (1.0 + p.rand.abs()) / 360.0 * 8.0
+                p.angle.abs() * (1.0 + p.rand.abs()) / 360.0 * 8.0 * tightest(p.tighten)
             }
             ModifierKind::Clump(p) if p.strength != 0.0 => 2.0 * (p.strength_pts.len() + 1) as f64,
             _ => 0.0,
@@ -796,6 +809,42 @@ fn stack_detail(strand: &Strand) -> f64 {
         };
     }
     need
+}
+
+/// Bend: how much tighter than a circular arc of the same angle the spiral of `tighten` is
+/// where it turns most (1 for the arc).
+fn tightest(tighten: f64) -> f64 {
+    1.0 + finite_or(tighten, 0.0).abs().min(1.0)
+}
+
+/// Bend with `tighten`: the centre line of a spiral that turns by `total` radians over a
+/// stretch of length 1, at the share `u` of that stretch: how far it has gone across and
+/// along, and its direction there.
+///
+/// The direction is `total * ((1 - t) * u + t * u²)`: the turn per length grows evenly from
+/// `1 - t` times that of the circular arc at the start to `1 + t` times at the end. The place
+/// is the integral of its sine and cosine (Simpson's rule, in steps of at most 0.2 radians
+/// of turn).
+fn spiral(total: f64, tighten: f64, u: f64) -> (f64, f64, f64) {
+    let t = finite_or(tighten, 0.0).clamp(-1.0, 1.0);
+    let angle = |v: f64| total * ((1.0 - t) * v + t * v * v);
+    let end = angle(u);
+    let n = 2 * ((end.abs() * (1.0 + t.abs()) / 0.4).ceil() as usize).clamp(2, 256);
+    let step = u / n as f64;
+    let (mut across, mut along) = (0.0, 0.0);
+    for k in 0..=n {
+        let weight = if k == 0 || k == n {
+            1.0
+        } else if k % 2 == 1 {
+            4.0
+        } else {
+            2.0
+        };
+        let (sn, cs) = angle(step * k as f64).sin_cos();
+        across += weight * sn;
+        along += weight * cs;
+    }
+    (across * step / 3.0, along * step / 3.0, end)
 }
 
 /// The centres of a Clump across the strand, in card widths (`MOD-3`).
@@ -881,7 +930,7 @@ fn initial_grid(strand: &Strand, ctx: &StrandContext, most: usize) -> Vec<(f64, 
             ModifierKind::Bend(p) if p.angle != 0.0 => {
                 // Where the arc ends and the hair runs on straight.
                 breaks.push((p.end, false));
-                (p.angle.abs() * (1.0 + p.rand.abs()) / 360.0 * 8.0).max(2.0)
+                (p.angle.abs() * (1.0 + p.rand.abs()) / 360.0 * 8.0 * tightest(p.tighten)).max(2.0)
             }
             ModifierKind::Taper(p) => {
                 // The thickness has a corner where the taper starts.
@@ -905,6 +954,8 @@ fn initial_grid(strand: &Strand, ctx: &StrandContext, most: usize) -> Vec<(f64, 
                 2.0
             }
             ModifierKind::Flyaway(p) if p.amp != 0.0 && p.percent > 0.0 => 2.0,
+            // A straight slant needs nothing; its bow is one arc over the whole hair.
+            ModifierKind::Slant(p) if p.amount != 0.0 && p.bow != 0.0 => 2.0,
             _ => 0.0,
         };
         // Not a number or infinite: the limit.
@@ -1024,11 +1075,28 @@ impl Hair<'_> {
         for st in &self.states[..upto] {
             match st.kind {
                 ModifierKind::Clump(p) => {
-                    let shape = match st.shape {
-                        None => s,
-                        Some(curve) => curve.at(s).clamp(0.0, 1.0),
+                    // Each clump may gather at its own height (`curveRand`): its curve is read
+                    // earlier or later along the hair, root and tip stay what they are.
+                    let at = if p.curve_rand != 0.0 {
+                        finite_or(s.powf(st.curve_power), s).clamp(0.0, 1.0)
+                    } else {
+                        s
                     };
-                    x += (st.clump * fan * w - x)
+                    let shape = match st.shape {
+                        None => at,
+                        Some(curve) => curve.at(at).clamp(0.0, 1.0),
+                    };
+                    let mut centre = st.clump * fan * w;
+                    if p.wander != 0.0 {
+                        // The centre of the clump sways, more the further from the root.
+                        centre += amp
+                            * p.wander
+                            * w
+                            * s
+                            * (vnoise(s * p.wander_freq + st.sway) - 0.5)
+                            * 2.0;
+                    }
+                    x += (centre - x)
                         * p.strength
                         * shape.powf(p.bias)
                         * (1.0 - p.rand * st.b)
@@ -1036,11 +1104,20 @@ impl Hair<'_> {
                 }
                 ModifierKind::Wave(p) => {
                     let freq = p.freq * (1.0 + (st.c - 0.5) * 2.0 * p.freq_rand);
+                    // What the periods are counted along: the hair itself, the strand or
+                    // the card (on a custom spline: the whole curve).
+                    let place = if p.per >= 1.5 {
+                        strand.off_v + along / h * strand.length
+                    } else if p.per >= 0.5 {
+                        along / h
+                    } else {
+                        s
+                    };
                     x += amp
                         * p.amp
                         * w
                         * (1.0 + (st.a - 0.5) * 2.0 * p.amp_rand)
-                        * (TAU_MOCKUP * (freq * s - p.phase + st.b * p.phase_rand)).sin()
+                        * (TAU_MOCKUP * (freq * place - p.phase + st.b * p.phase_rand)).sin()
                         * wave_fade(s)
                         * mod_envelope(p.pos, p.range, s)
                         * st.mask;
@@ -1094,21 +1171,46 @@ impl Hair<'_> {
                         if kk.abs() >= 1e-9 {
                             // End at 1 is the arc without an end, as before End existed.
                             let beyond = if p.end < 1.0 { (y - s1).max(0.0) } else { 0.0 };
-                            let ka = kk * (y - beyond - s0);
-                            let (sn, cs) = ka.sin_cos();
-                            let nx = (1.0 - cs) / kk + x * cs + beyond * sn;
-                            y = s0 + sn / kk - x * sn + beyond * cs;
-                            x = nx;
+                            if p.tighten == 0.0 {
+                                let ka = kk * (y - beyond - s0);
+                                let (sn, cs) = ka.sin_cos();
+                                let nx = (1.0 - cs) / kk + x * cs + beyond * sn;
+                                y = s0 + sn / kk - x * sn + beyond * cs;
+                                x = nx;
+                            } else {
+                                // A spiral instead of the arc: the same turn in all, spread
+                                // unevenly over the stretch.
+                                let (across, on, turn) =
+                                    spiral(kk * len, p.tighten, (y - beyond - s0) / len);
+                                let (sn, cs) = turn.sin_cos();
+                                let nx = across * len + x * cs + beyond * sn;
+                                y = s0 + on * len - x * sn + beyond * cs;
+                                x = nx;
+                            }
                         }
                     }
                 }
+                ModifierKind::Slant(p) => {
+                    // Straight to a place beside the hair's own, and an arc on the way.
+                    x += amp
+                        * p.amount
+                        * w
+                        * ((st.a - 0.5) * 2.0 * s + p.bow * (st.b - 0.5) * 8.0 * s * (1.0 - s))
+                        * st.mask;
+                }
                 ModifierKind::Contain(p) => {
                     let (mut nx, mut ny) = (x, y);
+                    let card = self.card_framed(p);
                     // Mode Bend moves the hair into the box of the strand; mode Cut has
                     // shortened it before it is evaluated (`Hair::trim`).
                     if let Some(table) = self.tables.get(st.slot) {
-                        let half = (strand.spread * w).abs() / 2.0;
-                        (nx, ny) = table.hold(s, x, y, half, h);
+                        if card {
+                            let (across, on) = self.card_frame(p, y);
+                            (nx, ny) = table.hold(s, x, y, across, on);
+                        } else {
+                            let half = (strand.spread * w).abs() / 2.0;
+                            (nx, ny) = table.hold(s, x, y, (-half, half), (0.0, h));
+                        }
                     }
                     // The margin: the box Contain keeps the hair in is narrower on both
                     // sides, and the strand is squeezed into it across. Squeezing after
@@ -1117,7 +1219,8 @@ impl Hair<'_> {
                     // where it is and runs into the narrow box from there: smoothly, so it
                     // leaves its root in its own direction.
                     let margin = finite_or(p.margin, 0.0).clamp(0.0, 1.0);
-                    if margin != 0.0 {
+                    // With the card as the frame the margin is part of the frame itself.
+                    if margin != 0.0 && !card {
                         let share = match margin_run(p.soft, p.root_margin) {
                             Some(run) => {
                                 let d = ((self.tip_v - self.root_v) * s / run).abs();
@@ -1154,13 +1257,21 @@ impl Hair<'_> {
     /// first `upto` modifiers; `None` if it stays inside. The hair is looked at in
     /// [`EXIT_SAMPLES`] places, and the place between the last one inside and the first one
     /// outside is narrowed down.
-    fn exit(&self, upto: usize) -> Option<f64> {
+    fn exit(&self, upto: usize, p: &ContainParams) -> Option<f64> {
         let (w, h) = (self.ctx.width, self.ctx.length);
         let half = (self.strand.spread * w).abs() / 2.0;
+        let card = self.card_framed(p);
         // A hair that lies on the border is inside.
         let eps = 1e-7 * (w.abs() + h.abs()) + 1e-12;
         let outside = |u: f64| {
             let (x, y, _) = self.stack(u * self.trim, u, upto, (0.0, 0.0, 0.0));
+            if card {
+                let (across, on) = self.card_frame(p, y);
+                return x < across.0 - eps
+                    || x > across.1 + eps
+                    || y > on.1 + eps
+                    || y < on.0 - eps;
+            }
             x.abs() > half + eps || y > h + eps || y < -eps
         };
         if outside(0.0) {
@@ -1186,6 +1297,65 @@ impl Hair<'_> {
         None
     }
 
+    /// Contain: the card is the frame, not the box of the strand (`MOD-11`). A strand that
+    /// is rotated in its card keeps its own box: the edges of the card do not run along it.
+    fn card_framed(&self, p: &ContainParams) -> bool {
+        let card_length = match &self.ctx.path {
+            Some(path) => path.card_length,
+            None => self.ctx.length / self.strand.length,
+        };
+        p.frame >= 0.5
+            && (self.ctx.path.is_some() || self.strand.rot == 0.0)
+            && card_length.is_finite()
+            && card_length > 0.0
+            && self.ctx.width > 0.0
+    }
+
+    /// Contain with the card as the frame: where the hair may be at the place `y` along the
+    /// strand, in strand coordinates: from … to across, from … to along. The margin of the
+    /// modifier keeps a strip along both long edges of the card free.
+    ///
+    /// A strand in its card has the same limits everywhere: the edges of the card as seen
+    /// from the middle of the strand. On a custom spline the hair lies across the curve, so
+    /// the limits are where the line across the curve at `y` meets the edges of the card;
+    /// along the curve the strand keeps its own length.
+    fn card_frame(&self, p: &ContainParams, y: f64) -> ((f64, f64), (f64, f64)) {
+        let (strand, ctx) = (self.strand, self.ctx);
+        let (w, h) = (ctx.width, ctx.length);
+        let inset = finite_or(p.margin, 0.0).clamp(0.0, 1.0) * w / 2.0;
+        let Some(path) = &ctx.path else {
+            let card_length = h / strand.length;
+            let middle = strand.pos * w;
+            return (
+                (inset - middle, w - inset - middle),
+                (
+                    -strand.off_v * card_length,
+                    (1.0 - strand.off_v) * card_length,
+                ),
+            );
+        };
+        let at = path.samples.at(path.start + y / path.samples.total);
+        // The point `d` beside the curve is (at.x + at.ty * d, at.y - at.tx * d).
+        let (mut lo, mut hi) = (f64::NEG_INFINITY, f64::INFINITY);
+        for (from, step, low, high) in [
+            (at.x, at.ty, inset, w - inset),
+            (at.y, -at.tx, 0.0, path.card_length),
+        ] {
+            // An edge the line runs along does not limit it.
+            if step.abs() > 1e-6 {
+                let (a, b) = ((low - from) / step, (high - from) / step);
+                lo = lo.max(a.min(b));
+                hi = hi.min(a.max(b));
+            }
+        }
+        let half = (strand.spread * w).abs() / 2.0;
+        if !(lo.is_finite() && hi.is_finite() && lo < hi) {
+            // The curve itself is outside the card here: the box of the strand.
+            return ((-half, half), (0.0, h));
+        }
+        ((lo - path.lateral, hi - path.lateral), (0.0, h))
+    }
+
     /// Contain, mode Bend: looks at the hair as the first `upto` modifiers left it, from its
     /// root to where it ends now, and fills `table` with what it takes to hold it inside the
     /// box of the strand. `detail` is [`stack_detail`] of the strand.
@@ -1196,7 +1366,8 @@ impl Hair<'_> {
     /// interpolation, so the hair has the same shape in all of them. `depth` is how far the
     /// hair stays off the border where it comes closest, as a share of how far it would have
     /// left (0 = it touches).
-    fn bend_table(&self, upto: usize, soft: f64, depth: f64, detail: f64, table: &mut BendTable) {
+    fn bend_table(&self, upto: usize, p: &ContainParams, detail: f64, table: &mut BendTable) {
+        let (soft, depth) = (p.soft, p.depth);
         table.active = false;
         let (w, h) = (self.ctx.width, self.ctx.length);
         let half = (self.strand.spread * w).abs() / 2.0;
@@ -1233,25 +1404,46 @@ impl Hair<'_> {
             y_lo,
             xs,
             ys,
+            beyond,
             excess,
             work,
             sums,
             queue,
             ..
         } = table;
-        for (out, values, sign, limit) in [
-            (x_hi, &*xs, 1.0, half),
-            (x_lo, &*xs, -1.0, half),
-            (y_hi, &*ys, 1.0, h),
-            (y_lo, &*ys, -1.0, 0.0),
-        ] {
+        let mut side = |out: &mut Vec<f64>, values: &[f64], sign: f64, limit: f64| {
             if excess_beyond(values, sign, limit, excess) {
                 envelope(excess, *reach, extra, out, work, sums, queue);
                 *active = true;
             } else {
                 out.clear();
             }
+        };
+        if !self.card_framed(p) {
+            side(x_hi, xs, 1.0, half);
+            side(x_lo, xs, -1.0, half);
+            side(y_hi, ys, 1.0, h);
+            side(y_lo, ys, -1.0, 0.0);
+            return;
         }
+        // The card as the frame. On a custom spline its borders change along the hair: each
+        // sample is measured against the borders at its own place.
+        let (_, on) = self.card_frame(p, 0.0);
+        for (k, sign) in [(1usize, 1.0), (0, -1.0)] {
+            beyond.clear();
+            beyond.extend(xs.iter().zip(ys.iter()).map(|(x, y)| {
+                let (across, _) = self.card_frame(p, *y);
+                x - if k == 1 { across.1 } else { across.0 }
+            }));
+            side(
+                if k == 1 { &mut *x_hi } else { &mut *x_lo },
+                beyond,
+                sign,
+                0.0,
+            );
+        }
+        side(y_hi, ys, 1.0, on.1);
+        side(y_lo, ys, -1.0, -on.0);
     }
 
     /// The hair at UV length `t`. `last` are the strand coordinates and the thickness of a
@@ -1645,8 +1837,8 @@ pub fn generate_strand(strand: &Strand, ctx: &StrandContext, quality: Quality) -
                 1.0 - (1.0 - strand.tip_start / 100.0) * r.next_f64().powf(strand.tip_bias);
             let mut z = r.next_f64();
             let id = r.next_f64();
-            let val = (r.next_f64() - 0.5) * 2.0;
-            let hue = (r.next_f64() - 0.5) * 2.0;
+            let mut val = (r.next_f64() - 0.5) * 2.0;
+            let mut hue = (r.next_f64() - 0.5) * 2.0;
             let thick_mul = 1.0 + (r.next_f64() - 0.5) * 2.0 * strand.thick_rand;
             let root_v = finite_or(root_v, 0.0);
             tip_v = finite_or(tip_v, 1.0);
@@ -1662,22 +1854,46 @@ pub fn generate_strand(strand: &Strand, ctx: &StrandContext, quality: Quality) -
                     b: mr.next_f64(),
                     c: mr.next_f64(),
                     clump: 0.0,
+                    curve_power: 1.0,
+                    sway: 0.0,
                     mask: setup.mask.as_ref().map_or(1.0, |m| m.at(across)),
                     hs: setup.hs,
                     shape: setup.shape.as_ref(),
                     slot: usize::MAX,
                 };
                 match st.kind {
-                    ModifierKind::Clump(_) => {
+                    ModifierKind::Clump(p) => {
                         // Nearest centre; the mockup starts with distance 9, so centres
                         // further away than that are ignored.
                         let mut best_d = 9.0;
-                        for &cu in &setup.centres {
+                        let mut best = None;
+                        for (j, &cu) in setup.centres.iter().enumerate() {
                             let d = (cu - off).abs();
                             if d < best_d {
                                 best_d = d;
                                 st.clump = cu;
+                                best = Some(j);
                             }
+                        }
+                        // What the hairs of one clump have in common (`MOD-7`, `COL-9`).
+                        let own_way = p.length_rand != 0.0
+                            || p.curve_rand != 0.0
+                            || p.wander != 0.0
+                            || p.color_var != 0.0;
+                        if let (Some(j), true) = (best, own_way) {
+                            let own = |k: f64| hash1(j as f64 * 7.77 + seed * 0.731 + setup.hs + k);
+                            // Its hairs end earlier together.
+                            let keep = 1.0 - p.length_rand * own(11.0) * st.mask;
+                            if keep.is_finite() {
+                                tip_v = root_v + (tip_v - root_v) * keep.clamp(0.0, 1.0);
+                            }
+                            st.curve_power =
+                                finite_or(((own(23.0) - 0.5) * p.curve_rand * 3.0).exp(), 1.0);
+                            st.sway = own(37.0) * 100.0;
+                            // Its hairs share a brightness and a hue random.
+                            let share = finite_or(p.color_var * st.mask, 0.0).clamp(0.0, 1.0);
+                            val += ((own(41.0) - 0.5) * 2.0 - val) * share;
+                            hue += ((own(53.0) - 0.5) * 2.0 - hue) * share;
                         }
                     }
                     ModifierKind::Cut(p) => {
@@ -1686,6 +1902,14 @@ pub fn generate_strand(strand: &Strand, ctx: &StrandContext, quality: Quality) -
                             dead = true;
                         } else if k.is_finite() {
                             tip_v = root_v + (tip_v - root_v) * k;
+                        }
+                        if p.max_len < 1.0 {
+                            // No hair longer than this share of the strand, most shorter.
+                            let most = p.max_len * (1.0 - p.rand * st.c);
+                            let most = 1.0 + (most - 1.0) * st.mask;
+                            if most.is_finite() && tip_v - root_v > most {
+                                tip_v = root_v + most.max(0.0);
+                            }
                         }
                     }
                     // Flyaways lie on top of everything else.
@@ -1730,11 +1954,11 @@ pub fn generate_strand(strand: &Strand, ctx: &StrandContext, quality: Quality) -
                     let mut table = spare.pop().unwrap_or_default();
                     table.active = false;
                     if st.mask > 0.0 {
-                        hair.bend_table(k, p.soft, p.depth, detail, &mut table);
+                        hair.bend_table(k, p, detail, &mut table);
                     }
                     hair.tables.push(table);
                 } else if st.mask > 0.0 {
-                    if let Some(at) = hair.exit(k) {
+                    if let Some(at) = hair.exit(k, p) {
                         let kept = at * (1.0 - p.rand.clamp(0.0, 1.0) * st.a);
                         hair.trim *= 1.0 - (1.0 - kept) * st.mask;
                     }
@@ -1767,6 +1991,7 @@ pub fn generate_strand(strand: &Strand, ctx: &StrandContext, quality: Quality) -
                     };
                     if margin * st.mask == 0.0
                         || span.partial_cmp(&0.0) != Some(std::cmp::Ordering::Greater)
+                        || hair.card_framed(p)
                     {
                         continue;
                     }

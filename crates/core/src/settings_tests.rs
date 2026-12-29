@@ -42,10 +42,16 @@ fn rest_of_strand(strand: &Strand) -> Value {
 
 #[test]
 fn strand_settings_are_shape_and_colour_of_the_presets() {
-    let keys: Vec<&str> = SHAPE_KEYS.iter().chain(&COLOR_KEYS).copied().collect();
+    // Both ways of giving the colour are settings (`COL-7`).
+    let keys: Vec<&str> = SHAPE_KEYS
+        .iter()
+        .chain(&COLOR_KEYS)
+        .chain(&crate::model::PIGMENT_KEYS)
+        .copied()
+        .collect();
     assert_eq!(STRAND_SETTINGS.to_vec(), keys);
     // Every key is a field of a strand, and none of them places or names it.
-    let strand = serde_json::to_value(Strand::default()).unwrap();
+    let strand = Strand::default().to_full_value();
     for key in STRAND_SETTINGS {
         assert!(strand.get(key).is_some(), "{key}");
     }
@@ -81,7 +87,7 @@ fn copy_takes_the_settings_of_each_kind() {
     assert_eq!(
         Value::Object(wave.values().clone()),
         json!({"amp": 0.025, "freq": 2.2, "phase": 0.0, "phaseRand": 1.0, "ampRand": 0.5,
-            "freqRand": 0.0, "pos": 0.5, "range": 2.0,
+            "freqRand": 0.0, "pos": 0.5, "range": 2.0, "per": 0.0,
             // The mask goes with the settings of a modifier.
             "maskLeft": 0.0, "maskRight": 1.0, "curveLeft": 1.0, "curveRight": 1.0,
             "curvePts": []})
@@ -778,4 +784,99 @@ fn clump_settings_carry_position_mask_and_curve() {
     assert!(editor
         .apply(&paste(&settings, &[NodeRef::modifier("n6")]))
         .is_err());
+}
+
+/// `COL-7`: settings carry the way the colour is given and the values of both ways, also
+/// those the project file leaves out because they have their starting values.
+#[test]
+fn strand_settings_carry_the_pigment() {
+    let mut p = sample();
+    apply(
+        &mut p,
+        &Command::StrandSet {
+            ids: vec!["n2".into()],
+            props:
+                json!({"colorMode": "melanin", "melanin": 0.6, "redness": 0.8, "dye": "#ffe0c0"})
+                    .as_object()
+                    .unwrap()
+                    .clone(),
+            clamp_to_card: false,
+        },
+    )
+    .unwrap();
+    let source = p.strand("n2").unwrap().clone();
+    let settings = Settings::copy(&p, &NodeRef::strand("n2")).unwrap();
+    assert_eq!(settings.values().len(), STRAND_SETTINGS.len());
+    assert_eq!(settings.values()["colorMode"], "melanin");
+    assert_eq!(settings.values()["melanin"], 0.6);
+    // At their starting values, and so not in the project file, but copied all the same.
+    assert_eq!(settings.values()["tintRoot"], "#ffffff");
+    assert_eq!(settings.values()["melaninVar"], 0.2);
+    // Through text, as the system clipboard carries them.
+    let settings = Settings::from_json_str(&settings.to_json_string()).unwrap();
+
+    // The target had other pigment values and its own colours.
+    apply(
+        &mut p,
+        &Command::StrandSet {
+            ids: vec!["n8".into()],
+            props: json!({"melaninVar": 0.9, "tintRoot": "#000000", "melanin": 0.1})
+                .as_object()
+                .unwrap()
+                .clone(),
+            clamp_to_card: false,
+        },
+    )
+    .unwrap();
+    let before = p.strand("n8").unwrap().clone();
+    assert_eq!(before.color_mode, crate::model::ColorMode::Colors);
+    apply(&mut p, &paste(&settings, &[NodeRef::strand("n8")])).unwrap();
+    let after = p.strand("n8").unwrap();
+    assert_eq!(after.color_mode, crate::model::ColorMode::Melanin);
+    assert_eq!((after.melanin, after.redness), (0.6, 0.8));
+    assert_eq!(after.dye, "#ffe0c0");
+    assert_eq!(
+        (after.melanin_var, after.tint_root.as_str()),
+        (0.2, "#ffffff"),
+        "the starting values of the source replace what the target had"
+    );
+    assert_eq!(
+        (&after.col_root, &after.col_tip),
+        (&source.col_root, &source.col_tip),
+        "the colours of the other way come along"
+    );
+    assert_eq!(
+        crate::color::StrandColor::from_strand(after),
+        crate::color::StrandColor::from_strand(&source),
+        "the target shows the colour of the source"
+    );
+    assert_eq!(rest_of_strand(after), rest_of_strand(&before));
+
+    // Settings must not bring a value the commands refuse.
+    let mut values = settings.values().clone();
+    values.insert("melanin".into(), json!(2));
+    let wrong = Settings::new(SettingsKind::Strand, values);
+    // (On a copy: a command that fails leaves its target half done, the editor rolls back.)
+    let error = apply(&mut p.clone(), &paste(&wrong, &[NodeRef::strand("n8")])).unwrap_err();
+    assert!(message(error).contains("\"melanin\" must be between 0 and 1"));
+    // Settings copied by a version without the pigment (18 fields) still paste: the target
+    // keeps its way and its pigment.
+    let mut old = settings.values().clone();
+    for key in crate::model::PIGMENT_KEYS {
+        old.remove(key);
+    }
+    old.insert("spec".into(), json!(0.33));
+    apply(
+        &mut p,
+        &paste(
+            &Settings::new(SettingsKind::Strand, old),
+            &[NodeRef::strand("n8")],
+        ),
+    )
+    .unwrap();
+    let after = p.strand("n8").unwrap();
+    assert_eq!(
+        (after.color_mode, after.melanin, after.spec),
+        (crate::model::ColorMode::Melanin, 0.6, 0.33)
+    );
 }

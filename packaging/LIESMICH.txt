@@ -32,7 +32,10 @@ Erste Schritte
    Clumps quer zur Strand (-1 = linker Rand, 0 = Mitte, 1 = rechter Rand). Jeder Modifier
    hat eine „Maske“ zum Aufklappen: Sie bestimmt, auf welche Haare quer zur Strand er
    wirkt. Der Modifier „Contain“ am Ende des Stacks hält die Haare im Rahmen der Strand
-   (Kürzen schneidet sie am Rand ab, Biegen lenkt sie zurück).
+   (Kürzen schneidet sie am Rand ab, Biegen lenkt sie zurück). Im Reiter Color schaltet
+   „Farbe über“ zwischen zwei Farben (Farben) und dem Pigment des Haars um (Melanin:
+   Melanin 0 = weiß, 0,25 = blond, 0,5 = braun, 1 = schwarz; Rotanteil dreht Braun zu
+   Kupfer und Rot; Färbung und die beiden Tönungen liegen darüber).
 3. Ein Beispiel öffnet als unbenanntes Projekt, damit es nie überschrieben wird: Ctrl+S
    fragt nach einem eigenen Namen und Ort (der Kopf bleibt, wo er ist, und wird
    wiedergefunden).

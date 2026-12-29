@@ -48,7 +48,7 @@ pub const CARD_PROPS: [&str; 11] = [
     "name", "cx", "cy", "w", "h", "rot", "mirror", "visible", "open", "u", "v",
 ];
 /// Properties of a strand.
-pub const STRAND_PROPS: [&str; 28] = [
+pub const STRAND_PROPS: [&str; 36] = [
     "name",
     "visible",
     "open",
@@ -77,6 +77,14 @@ pub const STRAND_PROPS: [&str; 28] = [
     "valVar",
     "hueVar",
     "spec",
+    "colorMode",
+    "melanin",
+    "redness",
+    "dye",
+    "tintRoot",
+    "tintTip",
+    "melaninVar",
+    "saturation",
 ];
 /// Properties of a custom spline (its points have their own commands).
 pub const SPLINE_PROPS: [&str; 3] = ["name", "visible", "open"];
@@ -858,11 +866,33 @@ fn relock_size_only(card: &mut Card, old: &Card) {
     relock(card, &reference);
 }
 
-fn validate_strand(s: &Strand) -> Result<(), CommandError> {
-    for (key, value) in [("colRoot", &s.col_root), ("colTip", &s.col_tip)] {
+/// Checks a strand after `props` were written to it: every colour must be one, and the
+/// pigment values (`COL-7`) a command sets must lie in 0 … 1, the range their formula is
+/// made for. Only the values of this command are checked, so a strand that got another
+/// value from a file edited by hand can still be edited.
+fn validate_strand(s: &Strand, props: &Props) -> Result<(), CommandError> {
+    for (key, value) in [
+        ("colRoot", &s.col_root),
+        ("colTip", &s.col_tip),
+        ("dye", &s.dye),
+        ("tintRoot", &s.tint_root),
+        ("tintTip", &s.tint_tip),
+    ] {
         if parse_hex_color(value).is_none() {
             return Err(invalid(format!(
                 "\"{key}\" must be a colour like #2b1a10, found \"{value}\""
+            )));
+        }
+    }
+    for (key, value) in [
+        ("melanin", s.melanin),
+        ("redness", s.redness),
+        ("melaninVar", s.melanin_var),
+        ("saturation", s.saturation),
+    ] {
+        if props.contains_key(key) && !(0.0..=1.0).contains(&value) {
+            return Err(invalid(format!(
+                "\"{key}\" must be between 0 and 1, found {value}"
             )));
         }
     }
@@ -1449,7 +1479,7 @@ pub fn apply(p: &mut Project, cmd: &Command) -> Result<Outcome, CommandError> {
                 strand.count = 60;
             }
             patch(&mut strand, props, "strand")?;
-            validate_strand(&strand)?;
+            validate_strand(&strand, props)?;
             host.strands(p).push(strand);
             host.open(p);
             Ok(Outcome::created(NodeKind::Strand, vec![id]))
@@ -1467,7 +1497,7 @@ pub fn apply(p: &mut Project, cmd: &Command) -> Result<Outcome, CommandError> {
                 let (w, h) = (m.cards[loc.card].w, m.cards[loc.card].h);
                 let strand = m.strand_at_mut(loc);
                 patch(strand, props, "strand")?;
-                validate_strand(strand)?;
+                validate_strand(strand, props)?;
                 if *clamp && moves && loc.spline.is_none() {
                     let card = &mut m.cards[loc.card];
                     let mut b = strand_box(card, &card.strands[loc.index]);
@@ -1749,15 +1779,7 @@ pub fn apply(p: &mut Project, cmd: &Command) -> Result<Outcome, CommandError> {
             moved,
         } => paste(p, clipboard, targets, material, *moved),
         Command::PresetApplyColor { values, targets } => {
-            for (key, value) in [("colRoot", &values.col_root), ("colTip", &values.col_tip)] {
-                if let Some(v) = value {
-                    if parse_hex_color(v).is_none() {
-                        return Err(invalid(format!(
-                            "\"{key}\" must be a colour like #2b1a10, found \"{v}\""
-                        )));
-                    }
-                }
-            }
+            values.check().map_err(invalid)?;
             let ids = strand_targets(p, targets)?;
             if ids.is_empty() {
                 return Err(invalid("There are no strands yet."));
@@ -1876,7 +1898,7 @@ fn paste_settings(
                 SettingsKind::Strand => {
                     let strand = strand_mut(p, &target.id)?;
                     patch(strand, values, "strand")?;
-                    validate_strand(strand)?;
+                    validate_strand(strand, values)?;
                 }
                 SettingsKind::Card => {
                     // Like `CardSet`: a new size keeps locked strands where they are.

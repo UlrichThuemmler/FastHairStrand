@@ -4,7 +4,9 @@ use std::path::{Path, PathBuf};
 
 use fhs_core::commands::{self, Props, BAKE_PROPS};
 use fhs_core::snap::island_frame;
-use fhs_core::{Command, Material, NodeKind, NodeRef, Outcome, Project, Quality, Settings, Strand};
+use fhs_core::{
+    ColorMode, Command, Material, NodeKind, NodeRef, Outcome, Project, Quality, Settings, Strand,
+};
 use serde_json::{json, Map, Value};
 
 use super::inline::{inline_arg, inline_image, preview_note};
@@ -327,7 +329,9 @@ fn previous_values(project: &Project, tool: &str, args: &Args) -> Option<Value> 
     for id in ids.iter().filter_map(Value::as_str) {
         let entry = match tool {
             "card_set" => project.card(id).map(serde_json::to_value),
-            "strand_set" => project.strand(id).map(serde_json::to_value),
+            // The full form: the project file leaves out pigment fields at their
+            // starting values, but they are what the strand held all the same.
+            "strand_set" => project.strand(id).map(|strand| Ok(strand.to_full_value())),
             _ => project.modifier(id).map(serde_json::to_value),
         }?
         .ok()?;
@@ -340,17 +344,40 @@ fn previous_values(project: &Project, tool: &str, args: &Args) -> Option<Value> 
     Some(Value::Object(all))
 }
 
+/// A strand in the outline: with the colour values of the way its colour is given (`COL-7`),
+/// so that a reader sees what it shows without the values the other way keeps.
 fn strand_outline(strand: &Strand) -> Value {
-    json!({
+    let mut entry = json!({
         "id": strand.id,
         "name": strand.name,
         "visible": strand.visible,
         "lock": strand.lock,
         "count": strand.count,
-        "colRoot": strand.col_root,
-        "colTip": strand.col_tip,
-        "modifiers": strand.mods.iter().map(modifier_json).collect::<Vec<_>>(),
-    })
+        "colorMode": strand.color_mode.key(),
+    });
+    let colour = match strand.color_mode {
+        ColorMode::Colors => json!({
+            "colRoot": strand.col_root,
+            "colTip": strand.col_tip,
+        }),
+        ColorMode::Melanin => json!({
+            "melanin": strand.melanin,
+            "redness": strand.redness,
+            "dye": strand.dye,
+            "tintRoot": strand.tint_root,
+            "tintTip": strand.tint_tip,
+            "melaninVar": strand.melanin_var,
+            "saturation": strand.saturation,
+        }),
+    };
+    if let (Value::Object(entry), Value::Object(colour)) = (&mut entry, colour) {
+        entry.extend(colour);
+        entry.insert(
+            "modifiers".to_owned(),
+            strand.mods.iter().map(modifier_json).collect(),
+        );
+    }
+    entry
 }
 
 /// The cards of one material ID with ids and names, without the parameters.

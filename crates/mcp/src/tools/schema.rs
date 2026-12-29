@@ -148,13 +148,23 @@ fn strand_props_doc() -> String {
          root and tip: [{{\"t\": 0–1 along the strand, \"v\": thickness}}], empty = linear). \
          Thickness is in per mille of the short document side. Placement in a card: {in_card} \
          (pos and spread in card widths, offV and length in card lengths, 0 = root edge). \
-         Placement on a custom spline: {on_spline}. Colour: colRoot, colTip (\"#rrggbb\"); \
-         {colour}. Other: name, visible, lock (true: the strand keeps size and place when its \
-         card is resized), open, ampK. The ranges are slider ranges, not limits.",
+         Placement on a custom spline: {on_spline}. Colour: colorMode says how it is given. \
+         \"colors\" (default): colRoot, colTip (\"#rrggbb\"), blended from root to tip. \
+         \"melanin\": the colour follows from the pigment of the hair, {pigment} (melanin 0 = \
+         white, 0.25 = blonde, 0.5 = brown, 1 = black; redness 0 = brown tones, 1 = copper \
+         and red; melaninVar spreads the melanin from hair to hair; saturation below 1 takes \
+         colour out of the pigment, towards the grey of the same brightness: 0.5 turns its \
+         warm brown into a neutral one), times dye (\"#rrggbb\", \
+         white = none), times tintRoot blended to tintTip (\"#rrggbb\", white = none). These \
+         four numbers must lie in 0–1. Each way keeps its values while the other is active. \
+         Both ways: {colour} (gradPos and gradLen place the root → tip blend). Other: name, \
+         visible, lock (true: the strand keeps size and place when its card is resized), \
+         open, ampK. The other ranges are slider ranges, not limits.",
         shape = param_list(&ranges::STRAND_SHAPE_PARAMS),
         in_card = param_list(&ranges::STRAND_IN_CARD_PARAMS),
         on_spline = param_list(&ranges::STRAND_ON_SPLINE_PARAMS),
         colour = param_list(&ranges::COLOR_PARAMS),
+        pigment = param_list(&ranges::PIGMENT_PARAMS),
     )
 }
 
@@ -342,8 +352,10 @@ pub fn all_tools() -> Vec<Tool> {
             "Returns the current project together with its file path, whether it has unsaved \
              changes and whether undo / redo are possible. format \"outline\" (default) lists \
              the material IDs (texture sets, each with its own UV space) and below each the \
-             tree of cards, custom splines, strands (with their two colours colRoot and \
-             colTip) and modifiers with their ids, names and visibility. The cards are listed \
+             tree of cards, custom splines, strands (with their colour: colorMode \"colors\" \
+             with colRoot and colTip, or colorMode \"melanin\" with melanin, redness, dye, \
+             tintRoot, tintTip and melaninVar) and modifiers with their ids, names and \
+             visibility. The cards are listed \
              once, under their material ID; active marks the material ID the tools work in \
              and doc_size is its size. With a mesh loaded every card has meshes: the hair \
              meshes and material slots whose UVs lie on it, with the number of triangles \
@@ -672,8 +684,26 @@ pub fn all_tools() -> Vec<Tool> {
                  parameter existed, below 0 = towards the mirrored random places); translateX shifts all centres, -1 = left edge of the \
                  strand, 0 = middle, 1 = right edge; along the hair the pull follows the \
                  strength curve from strengthRoot through strengthPts to strengthTip, raised \
-                 to the power bias (1 = as drawn). Frizz: shared 1 lets all hairs follow the \
-                 same noise. Bend: beyond end the hair runs on straight. Contain keeps the \
+                 to the power bias (1 = as drawn). Each clump can go its own way: lengthRand \
+                 ends the hairs of a clump earlier by a random share per clump, curveRand \
+                 moves its strength curve along the length (each clump gathers at its own \
+                 height), wander lets its centre sway (amplitude in card widths, growing from \
+                 the root; wanderFreq = turns of the noise per hair length), colorVar gives \
+                 its hairs a brightness and hue random in common (streaks: raise valVar or \
+                 melaninVar of the strand to see them). A lock that fans out into pointed \
+                 tails is a strand with fan above 1 and a clump with a strength curve that \
+                 rises to 1, lengthRand and wander. Wave: per says what freq counts its \
+                 periods along, 0 = each hair from its own root to its own tip, 1 = the \
+                 length of the strand, 2 = the length of the card; with 1 or 2 hairs that \
+                 start and end at different heights stay in step. Frizz: shared 1 lets all \
+                 hairs follow the same noise. Cut: maxLen limits the length of a hair to a \
+                 share of the strand length (1 = no limit); with rootEnd 100 on the strand \
+                 that gives short hairs scattered over its length. Bend: beyond end the hair \
+                 runs on straight; tighten above 0 turns the arc into a spiral that is \
+                 tightest at end (a lock that rolls in), below 0 tightest at start. Slant \
+                 gives every hair a slant of its own, straight to a place up to amount card \
+                 widths beside its own, plus an arc of its own (bow, a share of amount); it \
+                 belongs below the clumps of the stack. Contain keeps the \
                  hairs inside the box of the strand (its width and length), as the modifiers \
                  above it left them: mode 0 cuts a hair where it leaves the box and earlier by \
                  a random share (rand), mode 1 turns it in before the border so that it stays \
@@ -682,7 +712,9 @@ pub fn all_tools() -> Vec<Tool> {
                  a share of how far it would have left, 0 = it touches); margin keeps a strip \
                  along both edges free in both modes, as a share of half the strand width, \
                  and squeezes the strand into the rest; with rootMargin 0 the roots stay \
-                 where they are and the hairs run into the margin from there. Every \
+                 where they are and the hairs run into the margin from there; frame 1 takes \
+                 the card as the box instead of the strand (also for a strand on a custom \
+                 spline; the margin is then a share of half the card width). Every \
                  modifier also has a mask: {}; {} ({}: points between {} and {}, \
                  [{{\"t\": 0–1, \"v\": 0–1}}], empty = a straight line). The mask says which \
                  hairs the modifier acts on, by where their roots lie across the strand (0 = \
@@ -743,7 +775,8 @@ pub fn all_tools() -> Vec<Tool> {
             "preset_list",
             "List presets",
             "Lists the presets of the program. Colour presets hold colour values of a strand \
-             (root and tip colour, gradient, variation, specular level). Strand presets hold \
+             (root and tip colour, or with colorMode \"melanin\" the pigment: melanin, redness, \
+             dye and tints; gradient, variation, specular level). Strand presets hold \
              the shape of a strand and its modifier stack, without placement and colour. \
              builtin marks the presets that came with the program; what the user changed \
              about those is stored in overrides_file, the user's own presets in file.",
@@ -753,7 +786,9 @@ pub fn all_tools() -> Vec<Tool> {
         tool(
             "preset_apply",
             "Apply preset",
-            "Applies a preset by name. A colour preset sets the colours of the target strands; \
+            "Applies a preset by name. A colour preset sets the colours of the target strands \
+             and the way they are given (colorMode: a preset of root and tip colour switches \
+             to \"colors\", a pigment preset to \"melanin\"); \
              a card or custom spline as target means all strands in it. A strand preset \
              replaces shape and modifiers of a target strand; on a card or custom spline it \
              adds a new strand with the preset's name (its id is in the answer).",
@@ -772,8 +807,9 @@ pub fn all_tools() -> Vec<Tool> {
         tool(
             "preset_save",
             "Save preset",
-            "Stores the colours (kind \"color\") or the shape and modifiers (kind \"strand\") \
-             of a strand as a preset of the program. Presets are not part of the project. \
+            "Stores the colours (kind \"color\": the values of the strand's colorMode, so \
+             either root and tip colour or the pigment) or the shape and modifiers (kind \
+             \"strand\") of a strand as a preset of the program. Presets are not part of the project. \
              Without overwrite a new preset is added, also when one of that name exists. With \
              overwrite the preset called name takes the values and keeps its name and place \
              (\"Update Preset\" of the Color and Strand tabs); if there is none of that name, \
@@ -1150,6 +1186,13 @@ mod tests {
             "shared (Shared noise, 0–1, default 0)",
             "end (End, 0–1, default 1)",
             "freqRand (Freq random, 0–1, default 0)",
+            "per (Periods per: 0 = Hair, 1 = Strand, 2 = Card, default 0)",
+            "lengthRand (Length random, 0–1, default 0)",
+            "colorVar (Clump color, 0–1, default 0)",
+            "maxLen (Max length, 0.02–1, default 1)",
+            "tighten (Tighten, -1–1, default 0)",
+            "frame (Frame: 0 = Strand, 1 = Card, default 0)",
+            "\"slant\" (Slant): amount (Amount, 0–1, default 0.2); bow (Bow, 0–1, default 0.3)",
         ] {
             assert!(clump.contains(part), "{part}");
         }
@@ -1160,7 +1203,9 @@ mod tests {
         );
         assert_eq!(
             find("modifier_add").input_schema["properties"]["kind"]["enum"],
-            json!(["clump", "wave", "frizz", "flyaway", "cut", "taper", "bend", "contain"])
+            json!([
+                "clump", "wave", "frizz", "flyaway", "cut", "taper", "bend", "contain", "slant"
+            ])
         );
         assert_eq!(
             find("render_preview").input_schema["properties"]["channel"]["enum"][0],

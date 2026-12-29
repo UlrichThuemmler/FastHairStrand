@@ -62,14 +62,14 @@ cargo run -p fhs-core --release --example draw_list -- samples/LongHair_A.fhs.js
 | `snap` | Snapping und UV-Inseln | `SnapTargets`, `snap_card_move`, `snap_card_edge`, `snap_group_edge`, `Guide`, `island_frame`, `nearest_island` |
 | `generate` | Strand-Erzeugung | `generate_strand`, `StrandContext`, `Quality`, `StrandGeometry`, `SplineAttrs`, `ThicknessProfile`, `mod_envelope` |
 | `ribbon` | Band-Tessellierung | `tessellate`, `RibbonMesh`, `RibbonVertex`, `VERTEX_LAYOUT`, `FLOATS_PER_VERTEX` |
-| `color` | Farbparameter, Kanal-Formeln | `StrandColor::{from_strand, gradient, albedo, to_uniform}`, `DisplayChannel`, `reference_pixel`, `parse_hex_color`, `parse_hex_input` (was ein Hex-Feld annimmt: `#rrggbb`, `rrggbb`, `#rgb`, `rgb`; `COL-5`), `hex_color` |
+| `color` | Farbparameter, Kanal-Formeln | `StrandColor::{from_strand, gradient, albedo, pigment, swatch, to_uniform}`, `pigment` (die Pigmentformel, `COL-7`), `DisplayChannel`, `reference_pixel`, `parse_hex_color`, `parse_hex_input` (was ein Hex-Feld annimmt: `#rrggbb`, `rrggbb`, `#rgb`, `rgb`; `COL-5`), `hex_color` |
 | `scene` | Draw-Liste und Zwischenspeicher | `GeometryCache::draw_list`, `StrandDraw`, `GeometryKey`, `DrawStats`, `build_strand` |
 | `commands` | Alle Projektänderungen | `Command`, `apply`, `Outcome`, `CommandError`, `Props`, `CARD_PROPS`, `STRAND_PROPS`, … |
 | `editor` | Sitzung mit Undo/Redo | `Editor::{apply, apply_coalesced, begin_gesture, restart_gesture, end_gesture, undo, redo, revision}` |
 | `clipboard` | Zwischenablage | `Clipboard::{copy, ids}`, `Command::Paste` (mit `moved`: Ausgeschnittenes behält Namen und Platz) |
 | `naming` | Namen von Kopien: höchstens ein Kopie-Zusatz (`OBJ-13`) | `copy_name`, `material_copy_name` (eindeutig: `Hair_copy`, `Hair_copy2`, …), `split_copy_name`, `MARKER_UNDERSCORE`, `MARKER_SPACE` |
 | `settings` | Einstellungen eines Eintrags kopieren (`OBJ-12`) | `Settings::{copy, copy_material, fits, kind, values}`, `SettingsKind`, `STRAND_SETTINGS`, `CARD_SETTINGS`, `SPLINE_SETTINGS`, `MATERIAL_SETTINGS`, `Command::SettingsPaste` |
-| `presets` | Farb- und Strand-Presets | `PresetLibrary` (`add_color`, `update_color`, `update_strand`: ein Preset an seinem Platz überschreiben, `COL-4`), `ColorValues` und `StrandShape` (`differs_from`: würde das Preset die Strand ändern?). Ablage in zwei Dateien (`OBJ-11`): `load_or_default` / `load_lenient` / `save` nehmen den Pfad von `presets.json` (eigene Presets) und lesen und schreiben daneben `overrides_path` (`presets-overrides.json`: Änderungen an mitgelieferten); `from_documents` / `to_documents` dasselbe ohne Dateien; `ColorPreset::builtin` / `StrandPreset::builtin` nennen das mitgelieferte Preset, das ein Eintrag ist |
+| `presets` | Farb- und Strand-Presets | `PresetLibrary` (`add_color`, `update_color`, `update_strand`: ein Preset an seinem Platz überschreiben, `COL-4`), `ColorValues` und `StrandShape` (`differs_from`: würde das Preset die Strand ändern?). Ein Farb-Preset hält die Werte einer Farbart (`ColorValues::mode`: die genannte, sonst `colors`, wenn es Root- oder Tip-Farbe hält; `ColorValues::pigment` baut ein Pigment-Preset, `swatch` die Farben für den Chip, `check` prüft Farben und Bereiche). Ablage in zwei Dateien (`OBJ-11`): `load_or_default` / `load_lenient` / `save` nehmen den Pfad von `presets.json` (eigene Presets) und lesen und schreiben daneben `overrides_path` (`presets-overrides.json`: Änderungen an mitgelieferten); `from_documents` / `to_documents` dasselbe ohne Dateien; `ColorPreset::builtin` / `StrandPreset::builtin` nennen das mitgelieferte Preset, das ein Eintrag ist |
 | `ranges` | Slider-Bereiche und Beschriftungen | `CARD_PARAMS`, `STRAND_SHAPE_PARAMS`, `STRAND_IN_CARD_PARAMS`, `STRAND_ON_SPLINE_PARAMS`, `COLOR_PARAMS`, `POINT_PARAMS` |
 | `rng` | Zufall und Rauschen des Mockups | `Mulberry32`, `hash1`, `hash_str`, `vnoise` |
 
@@ -134,6 +134,31 @@ k    = k * k * (3 - 2 * k)
 base = mix(root, tip, k) * (1 + val * val_var) * shade
 rgb  = base * (1 + hue * hue_var, 1, 1 - hue * hue_var)
 ```
+
+**Farbe über das Pigment** (`COL-7`): Eine Strand gibt ihre Farbe auf eine von zwei Arten an
+(`Strand::color_mode`, in der Datei `colorMode`): `colors` (Root- und Tip-Farbe, die Vorgabe)
+oder `melanin`. In der Art Melanin sind `root` und `tip` der Formel oben die beiden Tönungen
+(`tintRoot`, `tintTip`), und das Ergebnis wird mit der Pigmentfarbe des Haars multipliziert
+(`StrandColor::pigment(val)`):
+
+```text
+m       = clamp(melanin - val * melanin_var * 0.25, 0, 1)        je Haar
+c       = 8 * m²                                                  Konzentration
+sigma_a = c * ((1 - redness) * EUMELANIN + redness * (0.419 / 0.187) * PHEOMELANIN)
+linear  = 0.008 + 0.992 * exp(-2 * sigma_a)
+pigment = srgb(linear) * dye
+```
+
+Konstanten, Quellen und Begründung stehen im Modul `color::pigment` (`EUMELANIN`,
+`PHEOMELANIN`, `absorption`, `color`, `melanin_of_hair`, `srgb_encode`). Die Felder `melanin`,
+`redness`, `dye`, `tintRoot`, `tintTip`, `melaninVar` behalten ihre Werte, während die Art
+`colors` gilt, und umgekehrt. Die Projektdatei lässt jedes dieser Felder weg, solange es seinen
+Anfangswert hat (`START_MELANIN` 0,5, `START_REDNESS` 0,2, `START_MELANIN_VAR` 0,2, `NO_TINT`
+Weiß; diese Werte gehören damit zum Dateiformat und dürfen sich nicht ändern). Wer eine
+Eigenschaft einer Strand über ihren Namen liest, nimmt deshalb `Strand::to_full_value()` statt
+`serde_json::to_value`. Die Kommandos lehnen `melanin`, `redness` und `melaninVar` außerhalb
+von 0–1 ab (`ranges::PIGMENT_PARAMS` sind Grenzen, anders als die übrigen Tabellen).
+`cargo run -p fhs-core --example pigment_table` druckt die Farben für Melanin × Redness.
 
 `root`, `tip` sind sRGB-Werte 0–1, gerechnet wird wie im Mockup auf den kodierten Werten.
 `shade` ist 1 für Albedo und `0.58 + 0.42 * z` für die Ansicht „Shaded“. Die übrigen Kanäle stehen
@@ -426,6 +451,26 @@ dasselbe Kommando auf demselben Projekt ergibt dieselben Ids.
   den Modifiern über Contain den Rahmen verlässt; `Hair::trim` ist der Anteil, der bleibt. Das
   Haar wird dann mit `s = t · trim` für den Verlauf und `t` für die Dicke ausgewertet
   (`Hair::stack`), liegt also genau auf seinem alten Verlauf.
+- Contain mit der Card als Rahmen (`MOD-11`, `frame` 1): `Hair::card_frame` gibt die Grenzen in
+  Strand-Koordinaten. In der Card sind sie überall gleich (die Ränder der Card von der Mitte
+  der Strand aus gesehen), auf einer CustomSpline die Schnittpunkte der Linie quer zur Kurve
+  mit den Rändern der Card an der Stelle des Punkts; `bend_table` misst dort jeden Abtastpunkt
+  gegen seine eigenen Grenzen (`BendTable::beyond`). `margin` rückt die langen Ränder ein, es
+  wird nicht gestaucht. Eine gedrehte Strand in der Card behält ihre Box (`Hair::card_framed`).
+- Clump je Bündel (`MOD-7`, `COL-9`): Beim Zuordnen eines Haars zu seinem nächsten Zentrum
+  entstehen aus Seed, Modifier und Nummer des Zentrums die Zufallswerte des Bündels (`own`):
+  `lengthRand` kürzt `tip_v`, `curveRand` ist eine Potenz auf der Stelle, an der die Strength
+  curve gelesen wird (`curve_power`, Wurzel und Spitze bleiben), `wander` addiert zum Zentrum
+  `wander · w · s · (vnoise(s · wanderFreq + sway) − 0,5) · 2`, `colorVar` mischt `val` und
+  `hue` des Haars mit denen des Bündels.
+- Wave `per` (`MOD-8`): Die Phase zählt über `s` (Haar), `along / h` (Strand) oder
+  `offV + along / h · length` (Card). Length Cut `maxLen` (`MOD-9`): `tip_v` höchstens
+  `root_v + maxLen · (1 − rand · c)`. Bend `tighten` (`MOD-10`): statt des Kreisbogens die
+  Spirale mit dem Winkel `A · ((1 − t) · u + t · u²)`, ihr Ort numerisch integriert (`spiral`,
+  Simpson in Schritten von höchstens 0,2 rad); bei 0 der alte Zweig, bitgleich. Slant
+  (`MOD-12`): `amount · w · ((2a − 1) · s + bow · (2b − 1) · 4 · s · (1 − s))`.
+- Saturation des Pigments (`COL-8`): `pigment::saturate`, dieselbe Zeile im Shader
+  `strand.wgsl`; der Wert reist im freien vierten Platz von `pigment` der Uniforms.
 
 ### Abweichungen vom Mockup
 

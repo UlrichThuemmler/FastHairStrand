@@ -243,7 +243,7 @@ fn hair_lobes(f: Fibre, l: vec3<f32>, area: f32) -> vec3<f32> {
         let fp = (1.0 - fr) * (1.0 - fr);
         let tp = absorb(f.base, 0.5 * sqrt(max(1.0 - h * h * a * a, 0.0)) / cos_d);
         let np = exp(-3.65 * cos_phi - 3.98);
-        s += tp * (mp * np * fp * f.backlit);
+        s += tp * (mp * np * fp * f.backlit * through_share(f.base));
     }
 
     // TRT: wide, around the viewer's side.
@@ -258,6 +258,30 @@ fn hair_lobes(f: Fibre, l: vec3<f32>, area: f32) -> vec3<f32> {
     return max(s, vec3<f32>(0.0));
 }
 
+// How light the hair is, 0 = dark, 1 = light, from the linear luminance of its colour: dark
+// below 0.03 (black, dark brown), light from 0.3 on (blonde, copper, grey).
+fn lightness(base: vec3<f32>) -> f32 {
+    return smoothstep(0.03, 0.3, dot(base, vec3<f32>(0.2126, 0.7152, 0.0722)));
+}
+
+// The colour of the light that hair scatters between its fibres. In light hair the light
+// passes many fibres before it is absorbed and comes back lighter than a single fibre is: the
+// square root of its colour (the rule of the talk). Dark hair absorbs the light within a
+// fibre or two and sends back little more than its own colour (the power 0.85); with the
+// square root dark brown would come out as ash blonde (3D-11).
+fn scatter_color(base: vec3<f32>) -> vec3<f32> {
+    let own = max(base, vec3<f32>(0.0));
+    let w = lightness(base);
+    return pow(own, vec3<f32>(0.85)) * (1.0 - w) + sqrt(own) * w;
+}
+
+// How much of the light that crossed a fibre (TT) is seen: all of it in light hair, where it
+// is the glow of hair lit from behind; in dark hair the next fibre absorbs it, and what the
+// lobe would add lies over the hair as a light veil (3D-11).
+fn through_share(base: vec3<f32>) -> f32 {
+    return 0.25 + 0.75 * lightness(base);
+}
+
 // Stand-in for multiple scattering: a wrapped diffuse term around the fibre, tinted more
 // where less light arrives (`shadow` 0 = dark, 1 = open), because light that reaches a
 // shadowed hair has passed through other hairs.
@@ -268,7 +292,7 @@ fn hair_scatter(f: Fibre, l: vec3<f32>, shadow: f32) -> vec3<f32> {
     let diffuse = mix(wrapped, kajiya, 0.33) * f.scatter / PI;
     let luma = max(dot(f.base, vec3<f32>(0.2126, 0.7152, 0.0722)), 1e-4);
     let tint = pow(max(f.base / luma, vec3<f32>(1e-4)), vec3<f32>(1.0 - shadow));
-    return sqrt(max(f.base, vec3<f32>(0.0))) * tint * diffuse;
+    return scatter_color(f.base) * tint * diffuse;
 }
 
 // --- Light and shadow -------------------------------------------------------------------
@@ -440,7 +464,10 @@ fn fs_main(in: VsOut) -> FsOut {
             * horizon(n_out, l1) * mix(1.0, fibre.backlit, clamp(-dot(v, l1), 0.0, 1.0)));
         r += environment(l2, blur) * (0.25 * fresnel(sqrt(clamp(0.5 + 0.5 * dot(v, l2), 0.0, 1.0)))
             * horizon(n_out, l2) * mix(1.0, fibre.backlit, clamp(-dot(v, l2), 0.0, 1.0)));
-        ambient += r * (fibre.specular * 2.0);
+        // The sheen of the environment is doubled on light hair, where it would not be seen
+        // otherwise; on dark hair it would lie over the colour as a grey veil, and is halved
+        // (3D-11).
+        ambient += r * (fibre.specular * (0.5 + 1.5 * lightness(base)));
     }
     {
         // TT: all of it arrives from straight behind the fibre (phi = pi).
@@ -450,7 +477,7 @@ fn fs_main(in: VsOut) -> FsOut {
         let cos_d = max(cos(0.5 * abs(asin(fibre.sin_v) - asin(sin_l))), 0.05);
         let fr = fresnel(cos_d);
         ambient += environment(l, blur) * absorb(base, 0.5 / cos_d)
-            * ((1.0 - fr) * (1.0 - fr) * fibre.backlit * horizon(n_out, l));
+            * ((1.0 - fr) * (1.0 - fr) * fibre.backlit * horizon(n_out, l) * through_share(base));
     }
     {
         // TRT: from the viewer's side (phi = 0); its azimuthal function integrates to 0.76.
@@ -469,7 +496,7 @@ fn fs_main(in: VsOut) -> FsOut {
         let irradiance = sh_irradiance(rotate_y(n_s, -yaw)) * lighting.env_scale.rgb / PI;
         let luma = max(dot(base, vec3<f32>(0.2126, 0.7152, 0.0722)), 1e-4);
         let tint = pow(max(base / luma, vec3<f32>(1e-4)), vec3<f32>(1.0 - env_occlusion));
-        ambient += sqrt(base) * tint * irradiance * fibre.scatter;
+        ambient += scatter_color(base) * tint * irradiance * fibre.scatter;
     }
     color += ambient * env_occlusion;
 

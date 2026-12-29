@@ -4,7 +4,7 @@
 
 use super::*;
 use crate::geom::{strand_box_corners_doc, Vec2};
-use crate::model::{HairLook, MeshShading, ModifierKind, Orient, ThickPoint};
+use crate::model::{ColorMode, HairLook, MeshShading, ModifierKind, Orient, ThickPoint};
 use serde_json::json;
 
 const SAMPLE: &str = include_str!("../../../samples/LongHair_A.fhs.json");
@@ -2385,4 +2385,225 @@ fn clump_position_and_mask_curve_are_set_and_undone() {
     assert_eq!(added.kind.get("centerRand"), Some(0.0));
     assert_eq!(added.kind.get("translateX"), Some(0.5));
     assert_eq!(added.kind.curve("curvePts").unwrap().len(), 1);
+}
+
+/// `COL-7`: the pigment is set like every other property of a strand; values outside 0 … 1
+/// and colours that are none are refused, and switching the way the colour is given keeps
+/// the values of both ways.
+#[test]
+fn strands_take_the_pigment_properties() {
+    let mut p = sample();
+    let before = p.strand("n2").unwrap().clone();
+    run(
+        &mut p,
+        Command::StrandSet {
+            ids: ids(&["n2", "n5"]),
+            props: props(json!({
+                "colorMode": "melanin", "melanin": 0.6, "redness": 0.8, "melaninVar": 0.3,
+                "dye": "#ffe0c0", "tintRoot": "#d0d0d0", "tintTip": "#fff",
+            })),
+            clamp_to_card: false,
+        },
+    );
+    for id in ["n2", "n5"] {
+        let s = p.strand(id).unwrap();
+        assert_eq!(s.color_mode, ColorMode::Melanin);
+        assert_eq!((s.melanin, s.redness, s.melanin_var), (0.6, 0.8, 0.3));
+        assert_eq!(
+            (s.dye.as_str(), s.tint_root.as_str(), s.tint_tip.as_str()),
+            ("#ffe0c0", "#d0d0d0", "#fff")
+        );
+    }
+    // The colours of the other way are still there, and come back with the switch.
+    let s = p.strand("n2").unwrap();
+    assert_eq!(
+        (&s.col_root, &s.col_tip),
+        (&before.col_root, &before.col_tip)
+    );
+    run(&mut p, Command::strand_set(&["n2"], "colorMode", "colors"));
+    let s = p.strand("n2").unwrap();
+    assert_eq!(s.color_mode, ColorMode::Colors);
+    assert_eq!(
+        (s.melanin, s.redness, s.dye.as_str()),
+        (0.6, 0.8, "#ffe0c0")
+    );
+    assert_eq!(
+        crate::color::StrandColor::from_strand(s),
+        crate::color::StrandColor {
+            melanin: 0.6,
+            redness: 0.8,
+            melanin_var: 0.3,
+            dye: crate::color::StrandColor::from_strand(s).dye,
+            ..crate::color::StrandColor::from_strand(&before)
+        },
+        "in colours the strand looks as before"
+    );
+    run(&mut p, Command::strand_set(&["n2"], "colorMode", "melanin"));
+    assert_eq!(p.strand("n2").unwrap().melanin, 0.6);
+
+    // The ends of the scale are values, everything beyond is refused with the reason.
+    for (key, value) in [("melanin", 0.0), ("melanin", 1.0), ("redness", 1.0)] {
+        run(&mut p, Command::strand_set(&["n2"], key, value));
+    }
+    for (key, value) in [
+        ("melanin", json!(1.2)),
+        ("melanin", json!(-0.1)),
+        ("redness", json!(2)),
+        ("melaninVar", json!(1.001)),
+    ] {
+        let error = fails(&p, Command::strand_set(&["n2"], key, value.clone())).to_string();
+        assert!(
+            error.contains(&format!("\"{key}\" must be between 0 and 1"))
+                && error.contains("found"),
+            "{key} {value}: {error}"
+        );
+    }
+    for (key, value) in [
+        ("dye", json!("red")),
+        ("tintRoot", json!("#12345")),
+        ("tintTip", json!(5)),
+        ("colorMode", json!("spectral")),
+        ("colorMode", json!(1)),
+        ("melanin", json!("much")),
+    ] {
+        assert!(
+            matches!(
+                fails(&p, Command::strand_set(&["n2"], key, value.clone())),
+                CommandError::Invalid(_)
+            ),
+            "{key} {value}"
+        );
+    }
+    let error = fails(&p, Command::strand_set(&["n2"], "dye", "red")).to_string();
+    assert!(error.contains("\"dye\" must be a colour"), "{error}");
+    // Nothing of a refused command stays.
+    assert_eq!(p.strand("n2").unwrap().melanin, 1.0);
+
+    // A value from a file edited by hand does not lock the strand: only what a command
+    // sets is checked.
+    p.strand_mut("n5").unwrap().melanin = 3.0;
+    run(&mut p, Command::strand_set(&["n5"], "redness", 0.1));
+    run(&mut p, Command::strand_set(&["n5"], "count", 12));
+    assert!(matches!(
+        fails(&p, Command::strand_set(&["n5"], "melanin", 3.0)),
+        CommandError::Invalid(_)
+    ));
+
+    // A new strand takes the pigment with its other properties.
+    let made = run(
+        &mut p,
+        Command::StrandAdd {
+            parent: NodeRef::card("n1"),
+            name: Some("Pigment".into()),
+            props: props(json!({"colorMode": "melanin", "melanin": 0.25, "redness": 0.4})),
+        },
+    );
+    let id = &made.created[0].id;
+    let s = p.strand(id).unwrap();
+    assert_eq!(
+        (s.color_mode, s.melanin, s.redness),
+        (ColorMode::Melanin, 0.25, 0.4)
+    );
+    assert!(matches!(
+        fails(
+            &p,
+            Command::StrandAdd {
+                parent: NodeRef::card("n1"),
+                name: None,
+                props: props(json!({"melanin": 4})),
+            }
+        ),
+        CommandError::Invalid(_)
+    ));
+    // A copy of a strand has its pigment.
+    let copy = run(&mut p, Command::duplicate(NodeKind::Strand, &[id]));
+    let copy = p.strand(&copy.created[0].id).unwrap();
+    assert_eq!((copy.color_mode, copy.melanin), (ColorMode::Melanin, 0.25));
+    assert_unique_ids(&p);
+}
+
+/// `COL-7`: a colour preset sets the way the colour is given along with its values.
+#[test]
+fn colour_presets_carry_the_way_the_colour_is_given() {
+    let mut p = sample();
+    let lib = crate::presets::PresetLibrary::defaults();
+    let preset = |name: &str| {
+        lib.colors
+            .iter()
+            .find(|c| c.name == name)
+            .unwrap_or_else(|| panic!("preset {name}"))
+            .v
+            .clone()
+    };
+    let before = p.strand("n2").unwrap().clone();
+    run(
+        &mut p,
+        Command::PresetApplyColor {
+            values: preset("Auburn"),
+            targets: vec![NodeRef::card("n1")],
+        },
+    );
+    for id in ["n2", "n5"] {
+        let s = p.strand(id).unwrap();
+        assert_eq!(
+            (s.color_mode, s.melanin, s.redness),
+            (ColorMode::Melanin, 0.6, 0.8)
+        );
+        assert_eq!(
+            (s.dye.as_str(), s.tint_root.as_str()),
+            ("#ffffff", "#ffffff")
+        );
+    }
+    let s = p.strand("n2").unwrap();
+    assert_eq!(
+        (&s.col_root, s.grad_pos, s.val_var, s.melanin_var),
+        (
+            &before.col_root,
+            before.grad_pos,
+            before.val_var,
+            before.melanin_var
+        ),
+        "what the preset does not hold stays"
+    );
+    // A preset of root and tip colour, as every preset from before the pigment: back to
+    // colours.
+    run(
+        &mut p,
+        Command::PresetApplyColor {
+            values: preset("Red"),
+            targets: vec![NodeRef::strand("n2")],
+        },
+    );
+    let s = p.strand("n2").unwrap();
+    assert_eq!(
+        (s.color_mode, s.col_root.as_str()),
+        (ColorMode::Colors, "#4a140a")
+    );
+    assert_eq!(s.melanin, 0.6, "the pigment keeps its values");
+    assert_eq!(p.strand("n5").unwrap().color_mode, ColorMode::Melanin);
+    // Values a preset must not bring are refused before anything changes.
+    let mut wrong = preset("Auburn");
+    wrong.melanin = Some(1.5);
+    let error = fails(
+        &p,
+        Command::PresetApplyColor {
+            values: wrong,
+            targets: vec![NodeRef::strand("n2")],
+        },
+    );
+    assert!(error
+        .to_string()
+        .contains("\"melanin\" must be between 0 and 1"));
+    let mut wrong = preset("Auburn");
+    wrong.dye = Some("orange".into());
+    assert!(matches!(
+        fails(
+            &p,
+            Command::PresetApplyColor {
+                values: wrong,
+                targets: vec![NodeRef::strand("n2")],
+            }
+        ),
+        CommandError::Invalid(_)
+    ));
 }

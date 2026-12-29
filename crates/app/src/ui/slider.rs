@@ -325,7 +325,15 @@ pub fn value_slider(
 
 /// A row with a label and nothing else on the left, for controls that are not sliders.
 pub fn row_label(ui: &mut egui::Ui, label: &str) {
-    let (rect, _) = ui.allocate_exact_size(egui::vec2(LABEL_WIDTH, 22.0), Sense::hover());
+    row_label_hint(ui, label, None);
+}
+
+/// [`row_label`] with a tooltip on the label.
+pub fn row_label_hint(ui: &mut egui::Ui, label: &str, hint: Option<&str>) {
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(LABEL_WIDTH, 22.0), Sense::hover());
+    if let Some(hint) = hint {
+        response.on_hover_text(hint);
+    }
     ui.painter().text(
         rect.left_center(),
         Align2::LEFT_CENTER,

@@ -97,6 +97,29 @@ mit ihren Bereichen; sie kommt aus der Tabelle des Kerns.
 - Ein Schlüssel, den ein Typ nicht hat, gibt die Meldung mit der Liste der bekannten Schlüssel
   (auch wenn der Wert eine Liste ist).
 
+## Fächer, Einrollen, Schräglage, Welle je Card, Sättigung (`MOD-7` bis `MOD-12`, `COL-8`, `COL-9`)
+
+Alle neuen Parameter haben Vorgaben, mit denen ein Projekt aussieht wie zuvor; die Beschreibung
+von `modifier_add` nennt sie mit ihren Bereichen.
+
+- **Clump je Bündel:** `lengthRand` (eigene Länge), `curveRand` (bündelt auf eigener Höhe),
+  `wander` und `wanderFreq` (eigener Schwung), `colorVar` (eigener Ton, Strähnchen). Eine
+  Strähne, die in spitze Teilstränge auffächert:
+  `strand_set` mit `{"fan": 2.8, "spread": 0.3}`, dann
+  `{"kind": "clump", "strands": ["n2"], "props": {"count": 6, "strength": 1, "bias": 1, "strengthRoot": 0.1, "strengthTip": 0.98, "lengthRand": 0.45, "wander": 0.4, "colorVar": 0.6}}`.
+- **Wave:** `per` 0 = Perioden je Haar, 1 = über die Strand, 2 = über die Card (Haare und Strands
+  verschiedener Länge bleiben im Takt).
+- **Length Cut:** `maxLen` begrenzt die Haarlänge (Anteil der Strand-Länge). Kurze Härchen über
+  die Länge verstreut: `strand_set` mit `{"rootEnd": 80, "tipStart": 100}`, dann
+  `{"kind": "cut", "strands": ["n2"], "props": {"amount": 0, "maxLen": 0.22}}`.
+- **Bend:** `tighten` über 0 rollt die Strähne zum Ende hin ein:
+  `{"kind": "bend", "strands": ["n2"], "props": {"angle": 200, "start": 0.75, "tighten": 0.6}}`.
+- **Contain:** `frame` 1 nimmt die Card als Rahmen (auch für Strands auf einer CustomSpline).
+- **Neuer Typ `slant`:** eigene Schräglage (`amount`, Card-Breiten) und eigener Bogen (`bow`) je
+  Haar, für die Einzelhaare, die eine Strähne kreuzen. Unter die Clumps des Stacks setzen.
+- **Strand:** `saturation` (0–1, Art Melanin) nimmt Farbe aus dem Pigment: 0,5 macht aus dem
+  warmen Braun ein neutrales. Die Outline von `get_state` nennt es.
+
 ## Presets überschreiben und Namen von Kopien
 
 `preset_save` nimmt `overwrite: true` (`COL-4`, „Update Preset“ im Reiter Color): Das Preset mit
@@ -159,8 +182,18 @@ gefunden wurde), `meshes` (die sichtbaren), `hair`, `setup_ms`, `render_ms`, bei
 Für eine KI gebaut (Probe mit einem Agenten ohne Kenntnis des Codes):
 `project_open` nennt `mesh_file` und die Meshes; `card_set`, `strand_set` und
 `modifier_set` antworten unter `previous` mit den Werten, die sie ersetzt haben; die Outline
-von `get_state` nennt je Strand `colRoot` und `colTip`; `mesh_list` nennt je Mesh `bounds` und
-`slot_bounds`, bei Haar-Meshes je Slot `bounds`.
+von `get_state` nennt je Strand `colorMode` und die Farbwerte dieser Art (`colRoot` und
+`colTip`, oder `melanin`, `redness`, `dye`, `tintRoot`, `tintTip`, `melaninVar`); `mesh_list`
+nennt je Mesh `bounds` und `slot_bounds`, bei Haar-Meshes je Slot `bounds`.
+
+Farbe über das Pigment (`COL-7`): `strand_set` und `strand_add` nehmen `colorMode`
+(`"colors"` oder `"melanin"`), `melanin`, `redness`, `melaninVar` (je 0–1, ein Wert außerhalb
+ist ein Fehler, der Feld und Bereich nennt), `dye`, `tintRoot` und `tintTip` (`"#rrggbb"`,
+Weiß = keine). Jede Art behält ihre Werte, während die andere gilt. `preset_apply` setzt mit
+einem Farb-Preset auch die Art (ein Preset aus Root- und Tip-Farbe schaltet auf `colors`, ein
+Pigment-Preset wie `Auburn` auf `melanin`), `preset_save` speichert die Werte der Art der
+Strand, `preset_list` nennt sie unter `values`. Eine Beschreibung der Regler steht bei
+`strand_set`.
 
 Die Szene ist neben dem Fenster die des Fensters. Ohne Fenster ist es die Mesh-Datei, die das
 Projekt nennt (nach `mesh_import` oder aus der Projektdatei), gesucht wie im Fenster: wie

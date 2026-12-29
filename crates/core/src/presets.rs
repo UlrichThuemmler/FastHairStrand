@@ -24,12 +24,14 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
 
-use crate::color::parse_hex_color;
+use crate::color::{parse_hex_color, StrandColor};
 use crate::ids::IdAlloc;
 use crate::io::ProjectError;
-use crate::model::{Modifier, Strand, ThickPoint};
+use crate::model::{ColorMode, Modifier, Strand, ThickPoint, NO_TINT};
 
-/// The strand fields a colour preset can set (`COLKEYS` of the mockup).
+/// The strand fields a colour preset of root and tip colour can set (`COLKEYS` of the
+/// mockup). A preset of the pigment (`COL-7`) holds `model::PIGMENT_KEYS` in place of the two
+/// colours.
 pub const COLOR_KEYS: [&str; 7] = [
     "colRoot", "colTip", "gradPos", "gradLen", "valVar", "hueVar", "spec",
 ];
@@ -78,12 +80,30 @@ pub struct ColorValues {
     pub hue_var: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub spec: Option<f64>,
+    /// How the colour is given (`COL-7`). A preset without it that holds a root or a tip
+    /// colour is one of colours: see [`ColorValues::mode`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_mode: Option<ColorMode>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub melanin: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub redness: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dye: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tint_root: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tint_tip: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub melanin_var: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
 
 impl ColorValues {
-    /// Only root and tip colour, like the built-in presets.
+    /// Only root and tip colour, like the built-in presets of colours.
     pub fn colors(root: &str, tip: &str) -> Self {
         Self {
             col_root: Some(root.to_owned()),
@@ -92,18 +112,104 @@ impl ColorValues {
         }
     }
 
-    /// All colour fields of a strand ("Save colour as preset").
-    pub fn from_strand(s: &Strand) -> Self {
+    /// A pigment without dye and tints, like the built-in presets of the pigment
+    /// (`COL-7`).
+    pub fn pigment(melanin: f64, redness: f64) -> Self {
         Self {
-            col_root: Some(s.col_root.clone()),
-            col_tip: Some(s.col_tip.clone()),
+            color_mode: Some(ColorMode::Melanin),
+            melanin: Some(melanin),
+            redness: Some(redness),
+            dye: Some(NO_TINT.to_owned()),
+            tint_root: Some(NO_TINT.to_owned()),
+            tint_tip: Some(NO_TINT.to_owned()),
+            ..Self::default()
+        }
+    }
+
+    /// The colour of a strand ("Save colour as preset"): the fields of the way its colour
+    /// is given, and the ones both ways share (blend, variation, specular). The values the
+    /// strand keeps for the other way are not part of the preset, so applying it leaves
+    /// them alone. A preset of colours is written without `colorMode`, as before there
+    /// was a second way.
+    pub fn from_strand(s: &Strand) -> Self {
+        let shared = Self {
             grad_pos: Some(s.grad_pos),
             grad_len: Some(s.grad_len),
             val_var: Some(s.val_var),
             hue_var: Some(s.hue_var),
             spec: Some(s.spec),
-            extra: Map::new(),
+            ..Self::default()
+        };
+        match s.color_mode {
+            ColorMode::Colors => Self {
+                col_root: Some(s.col_root.clone()),
+                col_tip: Some(s.col_tip.clone()),
+                ..shared
+            },
+            ColorMode::Melanin => Self {
+                color_mode: Some(ColorMode::Melanin),
+                melanin: Some(s.melanin),
+                redness: Some(s.redness),
+                dye: Some(s.dye.clone()),
+                tint_root: Some(s.tint_root.clone()),
+                tint_tip: Some(s.tint_tip.clone()),
+                melanin_var: Some(s.melanin_var),
+                saturation: Some(s.saturation),
+                ..shared
+            },
         }
+    }
+
+    /// The way of giving the colour a strand has after this preset: the one the preset
+    /// names; without one, colours if the preset holds a root or a tip colour (every
+    /// preset from before there was a second way); otherwise `None`, the strand keeps its
+    /// own.
+    pub fn mode(&self) -> Option<ColorMode> {
+        self.color_mode.or_else(|| {
+            (self.col_root.is_some() || self.col_tip.is_some()).then_some(ColorMode::Colors)
+        })
+    }
+
+    /// Checks the values as the property commands check those of a strand: colours must be
+    /// colours, the pigment values lie in 0 … 1.
+    pub fn check(&self) -> Result<(), String> {
+        for (key, value) in [
+            ("colRoot", &self.col_root),
+            ("colTip", &self.col_tip),
+            ("dye", &self.dye),
+            ("tintRoot", &self.tint_root),
+            ("tintTip", &self.tint_tip),
+        ] {
+            if let Some(v) = value {
+                if parse_hex_color(v).is_none() {
+                    return Err(format!(
+                        "\"{key}\" must be a colour like #2b1a10, found \"{v}\""
+                    ));
+                }
+            }
+        }
+        for (key, value) in [
+            ("melanin", self.melanin),
+            ("redness", self.redness),
+            ("melaninVar", self.melanin_var),
+            ("saturation", self.saturation),
+        ] {
+            if value.is_some_and(|v| !(0.0..=1.0).contains(&v)) {
+                return Err(format!(
+                    "\"{key}\" must be between 0 and 1, found {}",
+                    value.unwrap_or_default()
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// The colours at root and tip a default strand shows with this preset, for a swatch.
+    pub fn swatch(&self) -> ([u8; 3], [u8; 3]) {
+        let mut strand = Strand::default();
+        self.apply_to(&mut strand);
+        let color = StrandColor::from_strand(&strand);
+        (color.swatch(false), color.swatch(true))
     }
 
     /// `true` if applying these values would change the strand: one of the fields the
@@ -118,25 +224,41 @@ impl ColorValues {
                 }
             })
         };
-        color_differs(&self.col_root, &s.col_root)
+        self.mode().is_some_and(|mode| mode != s.color_mode)
+            || color_differs(&self.col_root, &s.col_root)
             || color_differs(&self.col_tip, &s.col_tip)
+            || color_differs(&self.dye, &s.dye)
+            || color_differs(&self.tint_root, &s.tint_root)
+            || color_differs(&self.tint_tip, &s.tint_tip)
             || [
                 (self.grad_pos, s.grad_pos),
                 (self.grad_len, s.grad_len),
                 (self.val_var, s.val_var),
                 (self.hue_var, s.hue_var),
                 (self.spec, s.spec),
+                (self.melanin, s.melanin),
+                (self.redness, s.redness),
+                (self.melanin_var, s.melanin_var),
+                (self.saturation, s.saturation),
             ]
             .into_iter()
             .any(|(mine, theirs)| mine.is_some_and(|mine| mine != theirs))
     }
 
     pub fn apply_to(&self, s: &mut Strand) {
-        if let Some(v) = &self.col_root {
-            s.col_root = v.clone();
+        if let Some(mode) = self.mode() {
+            s.color_mode = mode;
         }
-        if let Some(v) = &self.col_tip {
-            s.col_tip = v.clone();
+        for (src, dst) in [
+            (&self.col_root, &mut s.col_root),
+            (&self.col_tip, &mut s.col_tip),
+            (&self.dye, &mut s.dye),
+            (&self.tint_root, &mut s.tint_root),
+            (&self.tint_tip, &mut s.tint_tip),
+        ] {
+            if let Some(v) = src {
+                dst.clone_from(v);
+            }
         }
         for (src, dst) in [
             (self.grad_pos, &mut s.grad_pos),
@@ -144,6 +266,10 @@ impl ColorValues {
             (self.val_var, &mut s.val_var),
             (self.hue_var, &mut s.hue_var),
             (self.spec, &mut s.spec),
+            (self.melanin, &mut s.melanin),
+            (self.redness, &mut s.redness),
+            (self.melanin_var, &mut s.melanin_var),
+            (self.saturation, &mut s.saturation),
         ] {
             if let Some(v) = src {
                 *dst = v;
@@ -297,6 +423,11 @@ pub struct StrandPreset {
 
 /// `format` of a `presets.json` that holds only the presets of the user.
 const OWN_FORMAT: u32 = 2;
+
+/// The number of built-in colour presets a `presets.json` without `"format"` can hold: the
+/// versions that wrote such files had these and no more. A built-in preset that came later
+/// is not "deleted" just because such a file does not list it.
+const LEGACY_COLORS: usize = 6;
 
 /// What `presets.json` holds in format 2: the presets the user made.
 #[derive(Serialize, Deserialize, Default)]
@@ -596,14 +727,32 @@ impl PresetLibrary {
           {"name":"Wavy","v":{"count":150,"seed":6,"fan":1,"rootEnd":0,"tipStart":90,"rootBias":1,"tipBias":1,"thickRoot":2,"thickTip":0.6,"thickRand":0.3,
             "mods":[{"type":"wave","amp":0.04,"freq":2.4,"phaseRand":0.35,"ampRand":0.3},{"type":"clump","count":5,"strength":0.5,"bias":1.4,"rand":0.3}]}}
         ]"#;
+        // Pigment presets (`COL-7`): name, melanin, redness. They come after the presets of
+        // colours and have names of their own; `LEGACY_COLORS` counts on that.
+        const PIGMENTS: [(&str, f64, f64); 8] = [
+            ("Platinum", 0.1, 0.1),
+            ("Golden Blonde", 0.25, 0.4),
+            ("Light Brown", 0.4, 0.2),
+            ("Medium Brown", 0.5, 0.15),
+            ("Dark Brown", 0.7, 0.1),
+            ("Jet Black", 0.95, 0.0),
+            ("Auburn", 0.6, 0.8),
+            ("Copper", 0.42, 1.0),
+        ];
+        let color = |name: &str, v: ColorValues| ColorPreset {
+            name: name.to_owned(),
+            v,
+            builtin: Some(name.to_owned()),
+        };
         Self {
             colors: COLORS
                 .iter()
-                .map(|(name, root, tip)| ColorPreset {
-                    name: (*name).to_owned(),
-                    v: ColorValues::colors(root, tip),
-                    builtin: Some((*name).to_owned()),
-                })
+                .map(|(name, root, tip)| color(name, ColorValues::colors(root, tip)))
+                .chain(
+                    PIGMENTS
+                        .iter()
+                        .map(|(name, m, r)| color(name, ColorValues::pigment(*m, *r))),
+                )
                 .collect(),
             strands: serde_json::from_str::<Vec<StrandPreset>>(STRANDS)
                 .expect("built-in strand presets are valid JSON")
@@ -661,10 +810,12 @@ impl PresetLibrary {
         let (own_colors, own_strands) = if own.format >= OWN_FORMAT {
             (own.colors, own.strands)
         } else {
-            let (builtin_colors, own_colors) = split_legacy(own.colors, &defaults.colors);
+            let known = LEGACY_COLORS.min(defaults.colors.len());
+            let (builtin_colors, own_colors) = split_legacy(own.colors, &defaults.colors[..known]);
             let (builtin_strands, own_strands) = split_legacy(own.strands, &defaults.strands);
             if overrides.is_none() {
-                kept.colors = legacy_overrides(&builtin_colors, &defaults.colors);
+                let known = LEGACY_COLORS.min(defaults.colors.len());
+                kept.colors = legacy_overrides(&builtin_colors, &defaults.colors[..known]);
                 kept.strands = legacy_overrides(&builtin_strands, &defaults.strands);
             }
             (own_colors, own_strands)
@@ -846,7 +997,7 @@ mod tests {
     #[test]
     fn defaults_match_the_mockup() {
         let lib = PresetLibrary::defaults();
-        assert_eq!(lib.colors.len(), 6);
+        assert_eq!(lib.colors.len(), 6 + PIGMENTS);
         assert_eq!(lib.colors[1].name, "Blonde");
         assert_eq!(lib.colors[1].v.col_tip.as_deref(), Some("#f1dcae"));
         assert_eq!(lib.colors[1].v.grad_pos, None);
@@ -874,8 +1025,8 @@ mod tests {
             mods: vec![Modifier::new("n77", ModifierType::Bend)],
             ..Strand::default()
         };
-        assert_eq!(lib.add_color("", &strand), 6);
-        assert_eq!(lib.colors[6].name, "Preset 7");
+        assert_eq!(lib.add_color("", &strand), 14);
+        assert_eq!(lib.colors[14].name, "Preset 15");
         assert_eq!(lib.add_strand("  ", &strand), 3);
         assert_eq!(lib.strands[3].name, "Source");
         assert_eq!(lib.add_strand(" Mine ", &strand), 4);
@@ -897,7 +1048,7 @@ mod tests {
         // The mockup's stored library loads as it is, unknown fields included.
         let mock = r##"{"colors":[{"name":"X","v":{"colRoot":"#000000","colTip":"#ffffff","future":1}}],"strands":[],"version":2}"##;
         let lib = PresetLibrary::from_json_str(mock).unwrap();
-        assert_eq!(lib.colors[0].v.extra["future"], 1);
+        assert_eq!(lib.colors.last().unwrap().v.extra["future"], 1);
         assert_eq!(lib.extra["version"], 2);
         assert!(PresetLibrary::from_json_str("{").is_err());
         assert!(PresetLibrary::from_json_str(r#"{"colors": 5}"#).is_err());
@@ -920,21 +1071,24 @@ mod tests {
             mods: vec![Modifier::new("n5", ModifierType::Wave)],
             ..Strand::default()
         };
+        // The file is of the old layout: the pigment presets, which it cannot know, stand
+        // between its built-in preset and the preset of the user.
+        let mine = 1 + PIGMENTS;
         // Differs: the colours of the strand are not those of the preset.
-        assert!(lib.colors[1].v.differs_from(&strand));
-        let updated = lib.update_color(1, &strand).expect("preset");
+        assert!(lib.colors[mine].v.differs_from(&strand));
+        let updated = lib.update_color(mine, &strand).expect("preset");
         assert_eq!(updated.name, "Mine");
         assert_eq!(updated.v.col_root.as_deref(), Some("#112233"));
         assert_eq!(updated.v.col_tip.as_deref(), Some("#445566"));
         // All colour fields, like a preset saved anew; unknown fields stay.
         assert_eq!((updated.v.grad_pos, updated.v.spec), (Some(0.3), Some(0.9)));
         assert_eq!(updated.v.extra["future"], 1);
-        assert_eq!(lib.colors.len(), 2, "no preset was added");
+        assert_eq!(lib.colors.len(), mine + 1, "no preset was added");
         assert_eq!(
             lib.colors[0],
             PresetLibrary::from_json_str(mock).unwrap().colors[0]
         );
-        assert!(!lib.colors[1].v.differs_from(&strand));
+        assert!(!lib.colors[mine].v.differs_from(&strand));
         // A preset that holds only two colours does not mind the other fields.
         strand.col_root = "#2B1A10".into();
         strand.col_tip = "#b08352".into();
@@ -944,10 +1098,10 @@ mod tests {
         );
         strand.grad_len = 0.9;
         assert!(!lib.colors[0].v.differs_from(&strand));
-        assert!(lib.colors[1].v.differs_from(&strand));
+        assert!(lib.colors[mine].v.differs_from(&strand));
         strand.col_tip = "#b08353".into();
         assert!(lib.colors[0].v.differs_from(&strand));
-        assert!(lib.update_color(2, &strand).is_none());
+        assert!(lib.update_color(mine + 1, &strand).is_none());
 
         // Strand presets: shape and modifiers, without ids.
         let updated = lib.update_strand(0, &strand).expect("preset");
@@ -967,6 +1121,40 @@ mod tests {
         lib.colors.iter().map(|p| p.name.as_str()).collect()
     }
 
+    /// Number of the built-in pigment presets (`COL-7`). They follow the six presets of
+    /// colours, and a file of the old layout never lists them.
+    const PIGMENTS: usize = 8;
+
+    /// The names of the pigment presets, for lists of expected names.
+    fn pigment_names() -> Vec<&'static str> {
+        vec![
+            "Platinum",
+            "Golden Blonde",
+            "Light Brown",
+            "Medium Brown",
+            "Dark Brown",
+            "Jet Black",
+            "Auburn",
+            "Copper",
+        ]
+    }
+
+    /// `names` with the pigment presets put in after the first `at` of them.
+    fn with_pigments(names: &[&'static str], at: usize) -> Vec<&'static str> {
+        let mut all = names[..at].to_vec();
+        all.extend(pigment_names());
+        all.extend(&names[at..]);
+        all
+    }
+
+    /// The library a version without pigment presets started with: what a file of the old
+    /// layout was written from.
+    fn legacy_defaults() -> PresetLibrary {
+        let mut lib = PresetLibrary::defaults();
+        lib.colors.truncate(LEGACY_COLORS);
+        lib
+    }
+
     fn strand_names(lib: &PresetLibrary) -> Vec<&str> {
         lib.strands.iter().map(|p| p.name.as_str()).collect()
     }
@@ -984,7 +1172,7 @@ mod tests {
     /// presets, deleted ones and the user's own.
     #[test]
     fn an_old_preset_file_is_taken_over() {
-        let mut old = PresetLibrary::defaults();
+        let mut old = legacy_defaults();
         let strand = Strand {
             name: "Pony".into(),
             col_root: "#1b1512".into(),
@@ -1007,20 +1195,27 @@ mod tests {
         assert!(!text.contains("format"));
 
         let lib = PresetLibrary::from_json_str(&text).unwrap();
+        // The pigment presets came with a later version: the old file does not list
+        // them, and that does not delete them.
         assert_eq!(
             color_names(&lib),
-            ["Brown", "Blonde", "Black", "Red", "Blue", "Pony", "Blonde"]
+            with_pigments(
+                &["Brown", "Blonde", "Black", "Red", "Blue", "Pony", "Blonde"],
+                5
+            )
         );
         assert_eq!(strand_names(&lib), ["Thin wisps", "Wavy", "Pony"]);
         // Nothing is lost: every preset has the values of the old file.
-        for (new, old) in lib.colors.iter().zip(&old.colors) {
+        let taken_over = lib.colors[..5].iter().chain(&lib.colors[5 + PIGMENTS..]);
+        for (new, old) in taken_over.zip(&old.colors) {
             assert_eq!((&new.name, &new.v), (&old.name, &old.v));
         }
         for (new, old) in lib.strands.iter().zip(&old.strands) {
             assert_eq!((&new.name, &new.v), (&old.name, &old.v));
         }
-        let builtin: Vec<bool> = (0..7).map(|i| lib.is_builtin_color(i)).collect();
-        assert_eq!(builtin, [true, true, true, true, true, false, false]);
+        let builtin: Vec<bool> = (0..7 + PIGMENTS).map(|i| lib.is_builtin_color(i)).collect();
+        assert_eq!(builtin[..5 + PIGMENTS], [true; 5 + PIGMENTS]);
+        assert_eq!(builtin[5 + PIGMENTS..], [false, false]);
         assert!(lib.is_builtin_strand(1) && !lib.is_builtin_strand(2));
 
         // Stored again, each preset is in its file.
@@ -1060,9 +1255,9 @@ mod tests {
         // Without the overrides the originals are back, and the user's presets stay.
         let reset = PresetLibrary::from_documents(Some(&documents.own), None).unwrap();
         let defaults = PresetLibrary::defaults();
-        assert_eq!(reset.colors[..6], defaults.colors[..]);
+        assert_eq!(reset.colors[..6 + PIGMENTS], defaults.colors[..]);
         assert_eq!(reset.strands[..3], defaults.strands[..]);
-        assert_eq!(reset.colors[6..], lib.colors[5..]);
+        assert_eq!(reset.colors[6 + PIGMENTS..], lib.colors[5 + PIGMENTS..]);
         assert_eq!(reset.strands[3..], lib.strands[2..]);
         assert!(!reset.to_documents().has_overrides);
     }
@@ -1071,10 +1266,12 @@ mod tests {
     /// version that wrote it knew.
     #[test]
     fn an_old_file_without_changes_has_no_overrides() {
-        let mut old = PresetLibrary::defaults();
+        let mut old = legacy_defaults();
         old.add_color("Mine", &Strand::default());
         let lib = PresetLibrary::from_json_str(&legacy_text(&old)).unwrap();
-        assert_eq!(lib, old);
+        let mut now = PresetLibrary::defaults();
+        now.add_color("Mine", &Strand::default());
+        assert_eq!(lib, now);
         let documents = lib.to_documents();
         assert!(!documents.has_overrides);
         assert!(!documents.own.contains("Brown"));
@@ -1084,7 +1281,7 @@ mod tests {
             "rootBias":1,"tipBias":1.6,"thickRoot":1.3,"thickTip":0.4,"thickRand":0.4,
             "mods":[{"type":"frizz","amp":0.06,"freq":5,"tipBias":1},{"type":"wave","amp":0.04,"freq":2,"phaseRand":1,"ampRand":0.5}]}}]}"##;
         let lib = PresetLibrary::from_json_str(short).unwrap();
-        assert_eq!(color_names(&lib), ["Brown"]);
+        assert_eq!(color_names(&lib), with_pigments(&["Brown"], 1));
         assert_eq!(lib.colors[0], PresetLibrary::defaults().colors[0]);
         assert_eq!(lib.strands[0], PresetLibrary::defaults().strands[1]);
         // No file at all: the built-in presets.
@@ -1130,7 +1327,7 @@ mod tests {
         let lib = PresetLibrary::from_documents(None, Some(later)).unwrap();
         assert_eq!(
             color_names(&lib),
-            ["Brown", "Blonde", "Black", "Red", "Grey", "Sky"]
+            with_pigments(&["Brown", "Blonde", "Black", "Red", "Grey", "Sky"], 6)
         );
         assert_eq!(lib.colors[5].builtin.as_deref(), Some("Blue"));
         assert_eq!(lib.colors[5].v, PresetLibrary::defaults().colors[5].v);
@@ -1146,12 +1343,15 @@ mod tests {
 
         // An old file next to an overrides file: the overrides are the newer word about
         // the built-in presets, the old file gives the user's own.
-        let mut old = PresetLibrary::defaults();
+        let mut old = legacy_defaults();
         old.add_color("Mine", &strand);
         let lib = PresetLibrary::from_documents(Some(&legacy_text(&old)), Some(later)).unwrap();
         assert_eq!(
             color_names(&lib),
-            ["Brown", "Blonde", "Black", "Red", "Grey", "Sky", "Mine"]
+            with_pigments(
+                &["Brown", "Blonde", "Black", "Red", "Grey", "Sky", "Mine"],
+                6
+            )
         );
         assert!(PresetLibrary::from_documents(None, Some("{")).is_err());
     }
@@ -1297,5 +1497,214 @@ mod tests {
     fn integer_fields_accept_floats() {
         let shape: StrandShape = serde_json::from_str(r#"{"count": 12.0, "seed": 3.2}"#).unwrap();
         assert_eq!((shape.count, shape.seed), (Some(12), Some(3)));
+    }
+
+    /// `COL-7`: a colour preset remembers the way the colour is given and the values of
+    /// that way; the values the strand keeps for the other way are not its business.
+    #[test]
+    fn a_colour_preset_remembers_the_pigment() {
+        let source = Strand {
+            color_mode: ColorMode::Melanin,
+            melanin: 0.35,
+            redness: 0.6,
+            melanin_var: 0.5,
+            dye: "#ffd0b0".into(),
+            tint_root: "#c0c0c0".into(),
+            col_root: "#123456".into(),
+            spec: 0.9,
+            ..Strand::default()
+        };
+        let values = ColorValues::from_strand(&source);
+        assert_eq!(values.mode(), Some(ColorMode::Melanin));
+        assert_eq!(
+            (values.melanin, values.redness, values.melanin_var),
+            (Some(0.35), Some(0.6), Some(0.5))
+        );
+        assert_eq!(values.dye.as_deref(), Some("#ffd0b0"));
+        assert_eq!(values.tint_tip.as_deref(), Some("#ffffff"));
+        assert_eq!(
+            (values.col_root.as_deref(), values.col_tip.as_deref()),
+            (None, None)
+        );
+        assert_eq!(
+            values.spec,
+            Some(0.9),
+            "blend, variation and specular are shared"
+        );
+        let json = serde_json::to_value(&values).unwrap();
+        assert_eq!(json["colorMode"], "melanin");
+        for key in crate::model::PIGMENT_KEYS {
+            assert!(json.get(key).is_some(), "{key}");
+        }
+        assert!(json.get("colRoot").is_none());
+        assert_eq!(serde_json::from_value::<ColorValues>(json).unwrap(), values);
+
+        // Applied: the target takes the pigment and keeps its own two colours.
+        let mut target = Strand {
+            col_root: "#abcdef".into(),
+            ..Strand::default()
+        };
+        assert!(values.differs_from(&target));
+        values.apply_to(&mut target);
+        assert_eq!(target.color_mode, ColorMode::Melanin);
+        assert_eq!((target.melanin, target.redness), (0.35, 0.6));
+        assert_eq!(
+            (target.dye.as_str(), target.col_root.as_str()),
+            ("#ffd0b0", "#abcdef")
+        );
+        assert!(!values.differs_from(&target));
+        // The way alone is a difference, and so is each pigment value.
+        target.color_mode = ColorMode::Colors;
+        assert!(values.differs_from(&target));
+        target.color_mode = ColorMode::Melanin;
+        target.redness = 0.61;
+        assert!(values.differs_from(&target));
+        target.redness = 0.6;
+        target.dye = "#FFD0B0".into();
+        assert!(!values.differs_from(&target), "case does not count");
+
+        // A preset of colours is written as before the pigment, and switches back.
+        let colours = ColorValues::from_strand(&Strand::default());
+        let json = serde_json::to_value(&colours).unwrap();
+        for key in crate::model::PIGMENT_KEYS {
+            assert!(json.get(key).is_none(), "{key}");
+        }
+        assert_eq!(colours.mode(), Some(ColorMode::Colors));
+        assert!(colours.differs_from(&target));
+        colours.apply_to(&mut target);
+        assert_eq!(target.color_mode, ColorMode::Colors);
+        assert_eq!(
+            (target.melanin, target.col_root.as_str()),
+            (0.35, "#2b1a10")
+        );
+        // A preset without colours and without a way leaves the way alone.
+        let only = ColorValues {
+            spec: Some(0.1),
+            ..ColorValues::default()
+        };
+        assert_eq!(only.mode(), None);
+        target.color_mode = ColorMode::Melanin;
+        only.apply_to(&mut target);
+        assert_eq!((target.color_mode, target.spec), (ColorMode::Melanin, 0.1));
+
+        // What a preset must not hold.
+        assert!(values.check().is_ok() && colours.check().is_ok());
+        let wrong = ColorValues {
+            redness: Some(-0.5),
+            ..values.clone()
+        };
+        assert!(wrong
+            .check()
+            .unwrap_err()
+            .contains("\"redness\" must be between 0 and 1"));
+        let wrong = ColorValues {
+            tint_tip: Some("pale".into()),
+            ..values.clone()
+        };
+        assert!(wrong.check().unwrap_err().contains("\"tintTip\""));
+
+        // "Update Preset" with a strand of the other way turns the preset around.
+        let mut lib = PresetLibrary::defaults();
+        let updated = lib.update_color(0, &source).expect("preset").clone();
+        assert_eq!(updated.name, "Brown");
+        assert_eq!(updated.v.mode(), Some(ColorMode::Melanin));
+        assert_eq!(updated.v.col_root, None);
+        let documents = lib.to_documents();
+        let overrides: Value = serde_json::from_str(&documents.overrides).unwrap();
+        assert_eq!(overrides["colors"][0]["v"]["colorMode"], "melanin");
+        let back = PresetLibrary::from_documents(Some(&documents.own), Some(&documents.overrides))
+            .unwrap();
+        assert_eq!(back, lib);
+    }
+
+    /// `COL-7`: the pigment presets that come with the program.
+    #[test]
+    fn the_builtin_pigment_presets() {
+        let lib = PresetLibrary::defaults();
+        assert_eq!(color_names(&lib)[6..], pigment_names()[..]);
+        for preset in &lib.colors[..6] {
+            assert_eq!(
+                preset.v.color_mode, None,
+                "{}: as it always was",
+                preset.name
+            );
+            assert_eq!(preset.v.mode(), Some(ColorMode::Colors));
+            let json = serde_json::to_value(&preset.v).unwrap();
+            assert_eq!(json.as_object().unwrap().len(), 2, "{}", preset.name);
+        }
+        let mut last = 256;
+        for preset in &lib.colors[6..12] {
+            assert_eq!(preset.v.mode(), Some(ColorMode::Melanin), "{}", preset.name);
+            assert!(preset.v.check().is_ok() && preset.builtin.is_some());
+            // From Platinum to Jet Black they get darker.
+            let (root, tip) = preset.v.swatch();
+            assert_eq!(root, tip, "no tint: one colour from root to tip");
+            let red = i32::from(root[0]);
+            assert!(red < last, "{}: {root:?}", preset.name);
+            last = red;
+        }
+        // Auburn and Copper are red: clearly more red than green.
+        for preset in &lib.colors[12..] {
+            let (root, _) = preset.v.swatch();
+            assert!(root[0] > root[1] * 3 / 2, "{}: {root:?}", preset.name);
+        }
+        assert_eq!(lib.colors[12].v.swatch().0, [88, 33, 22]);
+        // A preset of colours shows its two colours.
+        assert_eq!(lib.colors[0].v.swatch(), ([43, 26, 16], [176, 131, 82]));
+        // Their names are their own: none hides a preset of colours.
+        let mut names = color_names(&lib);
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), lib.colors.len());
+        assert!(!lib.to_documents().has_overrides);
+    }
+
+    /// A `presets.json` of the old layout was written before the pigment presets existed:
+    /// that it does not list them does not delete them, and a preset of the user with one
+    /// of their names stays a preset of the user.
+    #[test]
+    fn an_old_file_does_not_delete_the_pigment_presets() {
+        let old = r##"{"colors":[
+            {"name":"Brown","v":{"colRoot":"#2b1a10","colTip":"#b08352"}},
+            {"name":"Blonde","v":{"colRoot":"#8a6a3a","colTip":"#f1dcae"}},
+            {"name":"Black","v":{"colRoot":"#060606","colTip":"#3a3632"}},
+            {"name":"Red","v":{"colRoot":"#4a140a","colTip":"#d2703a"}},
+            {"name":"Grey","v":{"colRoot":"#55575c","colTip":"#e4e6ea"}},
+            {"name":"Blue","v":{"colRoot":"#0e1f4a","colTip":"#59c4e8"}},
+            {"name":"Auburn","v":{"colRoot":"#5a2a12","colTip":"#a8623a"}}
+        ],"strands":[]}"##;
+        let lib = PresetLibrary::from_json_str(old).unwrap();
+        assert_eq!(
+            color_names(&lib),
+            with_pigments(
+                &["Brown", "Blonde", "Black", "Red", "Grey", "Blue", "Auburn"],
+                6
+            )
+        );
+        let own = lib.colors.last().unwrap();
+        assert_eq!(
+            (own.builtin.as_deref(), own.v.mode()),
+            (None, Some(ColorMode::Colors))
+        );
+        assert_eq!(own.v.col_root.as_deref(), Some("#5a2a12"));
+        assert_eq!(lib.colors[12].builtin.as_deref(), Some("Auburn"));
+        assert_eq!(lib.colors[12].v.mode(), Some(ColorMode::Melanin));
+        let documents = lib.to_documents();
+        let overrides: Value = serde_json::from_str(&documents.overrides).unwrap();
+        assert_eq!(overrides["colors"], serde_json::json!([]));
+        let own: Value = serde_json::from_str(&documents.own).unwrap();
+        assert_eq!(own["colors"].as_array().unwrap().len(), 1);
+        // Deleting a pigment preset is remembered like any other deletion.
+        let mut lib = lib;
+        lib.remove_color(6);
+        let documents = lib.to_documents();
+        let overrides: Value = serde_json::from_str(&documents.overrides).unwrap();
+        assert_eq!(
+            overrides["colors"],
+            serde_json::json!([{"preset": "Platinum", "deleted": true}])
+        );
+        let back = PresetLibrary::from_documents(Some(&documents.own), Some(&documents.overrides))
+            .unwrap();
+        assert_eq!(back, lib);
     }
 }

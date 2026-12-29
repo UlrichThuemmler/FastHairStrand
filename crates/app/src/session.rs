@@ -1956,10 +1956,21 @@ impl Session {
         let strands: Vec<String> = targets.iter().flat_map(|t| self.strands_of(t)).collect();
         // The two colours of the preset count as used (`COL-6`). The tip goes first, so
         // that the root colour ends up on top of the list, like in the tab.
-        let used: Vec<[u8; 3]> = [&values.col_tip, &values.col_root]
-            .into_iter()
-            .filter_map(|color| color.as_deref().and_then(fhs_core::color::parse_hex_color))
-            .collect();
+        // A pigment preset (`COL-7`) brings its dye and its tints, unless they are white
+        // ("none"); the colour of the pigment itself is nothing a colour field can take.
+        let used: Vec<[u8; 3]> = match values.mode() {
+            Some(fhs_core::ColorMode::Melanin) => {
+                [&values.tint_tip, &values.tint_root, &values.dye]
+                    .into_iter()
+                    .filter_map(|color| color.as_deref().and_then(fhs_core::color::parse_hex_color))
+                    .filter(|color| *color != [255, 255, 255])
+                    .collect()
+            }
+            _ => [&values.col_tip, &values.col_root]
+                .into_iter()
+                .filter_map(|color| color.as_deref().and_then(fhs_core::color::parse_hex_color))
+                .collect(),
+        };
         if self.apply(&Command::PresetApplyColor { values, targets }) {
             // From now on this is the current preset of these strands (`COL-4`).
             for strand in strands {

@@ -118,7 +118,7 @@ fn preset_library_file() {
     std::fs::remove_file(&overrides).unwrap();
     let reset = PresetLibrary::load_or_default(&path).unwrap();
     let defaults = PresetLibrary::defaults();
-    assert_eq!(reset.colors[..6], defaults.colors[..]);
+    assert_eq!(reset.colors[..defaults.colors.len()], defaults.colors[..]);
     assert_eq!(reset.strands[..3], defaults.strands[..]);
     assert_eq!(reset.colors.last().unwrap().name, "Highlights");
     assert_eq!(reset.strands.last().unwrap().name, "Clumps");
@@ -138,7 +138,24 @@ fn preset_library_file() {
     assert_eq!(std::fs::read_to_string(&path).unwrap(), old);
     assert!(!overrides.exists());
     let names: Vec<&str> = lib.colors.iter().map(|p| p.name.as_str()).collect();
-    assert_eq!(names, ["Brown", "Red", "Pony"]);
+    // The pigment presets came with a later version than such a file: it does not list
+    // them, and they are there all the same.
+    assert_eq!(
+        names,
+        [
+            "Brown",
+            "Red",
+            "Platinum",
+            "Golden Blonde",
+            "Light Brown",
+            "Medium Brown",
+            "Dark Brown",
+            "Jet Black",
+            "Auburn",
+            "Copper",
+            "Pony"
+        ]
+    );
     assert_eq!(lib.colors[1].v.col_tip.as_deref(), Some("#00ff00"));
     assert!(lib.strands.is_empty());
     lib.add_color("Second", project.strand("n5").unwrap());
